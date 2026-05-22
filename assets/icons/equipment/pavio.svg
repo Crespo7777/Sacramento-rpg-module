@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pavio (10m)">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="72%"><stop offset="0" stop-color="#3a2517"/><stop offset=".78" stop-color="#100806"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#d8b16b"/><stop offset="1" stop-color="#3a210e"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1ead9"/><stop offset=".5" stop-color="#8d8271"/><stop offset="1" stop-color="#19130f"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a96531"/><stop offset=".55" stop-color="#5b2b18"/><stop offset="1" stop-color="#170907"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <path d="M154 312c0-92 160-92 160 0 0 60-94 60-94 12 0-29 42-31 56-10" fill="none" stroke="#d8b16b" stroke-width="20" stroke-linecap="round"/><path d="M316 289c42-45 68-84 82-145" fill="none" stroke="#8d8271" stroke-width="18" stroke-linecap="round"/><path d="M399 104c34 38 24 74-2 105-31-29-40-67 2-105Z" fill="#ffde76" stroke="#8b1713" stroke-width="8"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Placas de metal</title>
+  <desc id="desc">Layered metal armor plates tied over a dark backing.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="70%">
+      <stop offset="0" stop-color="#34241c"/>
+      <stop offset=".78" stop-color="#0f0807"/>
+      <stop offset="1" stop-color="#030201"/>
+    </radialGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2e4c8"/>
+      <stop offset=".35" stop-color="#a79980"/>
+      <stop offset=".72" stop-color="#443d36"/>
+      <stop offset="1" stop-color="#151210"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <path d="M151 92h210l36 64-25 282H140l-25-282Z" fill="#160d09" stroke="#c89b55" stroke-width="12" stroke-linejoin="round"/>
+  <g stroke="#ead6a5" stroke-width="9" stroke-linejoin="round">
+    <path d="M142 132h228l-12 70H154Z" fill="url(#plate)"/>
+    <path d="M154 205h204l-12 70H166Z" fill="url(#plate)"/>
+    <path d="M166 278h180l-12 70H178Z" fill="url(#plate)"/>
+    <path d="M178 351h156l-10 59H188Z" fill="url(#plate)"/>
+  </g>
+  <path d="M180 151h152M190 224h132M201 297h110M210 368h92" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+  <g fill="#d5a35c" stroke="#3a210e" stroke-width="4">
+    <circle cx="161" cy="170" r="8"/><circle cx="351" cy="170" r="8"/>
+    <circle cx="174" cy="243" r="8"/><circle cx="338" cy="243" r="8"/>
+    <circle cx="187" cy="316" r="8"/><circle cx="325" cy="316" r="8"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Canção da Emoção">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="72%"><stop offset="0" stop-color="#3a2517"/><stop offset=".78" stop-color="#100806"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#d8b16b"/><stop offset="1" stop-color="#3a210e"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9d78"/><stop offset=".55" stop-color="#9f2f21"/><stop offset="1" stop-color="#2a0807"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8edf7"/><stop offset=".5" stop-color="#55758e"/><stop offset="1" stop-color="#121a24"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7e889"/><stop offset=".55" stop-color="#587a32"/><stop offset="1" stop-color="#17220c"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <path d="M306 112v212c0 44-38 74-82 56-32-12-40-50-14-72 20-18 50-16 70 0V150l110-28v72l-84 22" fill="url(#brass)" stroke="#3a210e" stroke-width="12" stroke-linejoin="round"/><path d="M132 190c38-38 70-38 108 0M132 252c38-38 70-38 108 0" stroke="#fff0b8" stroke-width="12" stroke-linecap="round"/>
+</svg>

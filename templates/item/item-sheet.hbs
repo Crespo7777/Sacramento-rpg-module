@@ -1,0 +1,180 @@
+<form class="sacramento-rpg sheet item" autocomplete="off">
+  <header class="sheet-header item-header">
+    <img class="profile-img item-art" src="{{item.img}}" data-edit="img" title="{{item.name}}" width="56" height="56" />
+    <div class="header-fields item-title-stack">
+      <h1 class="charname">
+        <input name="name" type="text" value="{{item.name}}" placeholder="{{localize "SACRAMENTO.ItemNamePlaceholder"}}" />
+      </h1>
+      <div class="item-meta-row">
+        <span class="item-type-label">{{localize (concat "SACRAMENTO.ItemType" itemType)}}</span>
+
+        {{#if (eq itemType "weapon")}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.Damage"}} {{systemData.damage}}</span>
+        <span class="item-summary-chip">{{localize "SACRAMENTO.AmmoShort"}} {{systemData.ammoCurrent}}/{{systemData.ammoMax}}</span>
+        {{#if isEmbedded}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.QuantityShort"}} {{systemData.quantity}}</span>
+        {{/if}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.Space"}} {{systemData.space}}</span>
+        {{/if}}
+
+        {{#if (eq itemType "armor")}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.Reduction"}} {{systemData.reduction}}</span>
+        <span class="item-summary-chip">{{localize "SACRAMENTO.Limit"}} {{systemData.limit}}</span>
+        {{#if isEmbedded}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.QuantityShort"}} {{systemData.quantity}}</span>
+        {{/if}}
+        <span class="item-summary-chip">Pen. Mov. {{systemData.penaltyMovement}}</span>
+        <span class="item-summary-chip">{{localize "SACRAMENTO.PenaltyActions"}} {{systemData.penaltyActions}}</span>
+        {{/if}}
+
+        {{#if (eq itemType "gear")}}
+        {{#if isEmbedded}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.Quantity"}} {{systemData.quantity}}</span>
+        {{/if}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.Space"}} {{systemData.space}}</span>
+        <span class="item-summary-chip">{{localize "SACRAMENTO.Price"}} {{systemData.price}}</span>
+        {{/if}}
+
+        {{#if (eq itemType "consumable")}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.Uses"}} {{systemData.uses.value}}/{{systemData.uses.max}}</span>
+        {{#if isEmbedded}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.QuantityShort"}} {{systemData.quantity}}</span>
+        {{/if}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.Space"}} {{systemData.space}}</span>
+        <span class="item-summary-chip">{{localize "SACRAMENTO.Price"}} {{systemData.price}}</span>
+        {{/if}}
+
+        {{#if (eq itemType "skill")}}
+        {{#if (eq systemData.skillType "combat")}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.SkillCombat"}}</span>
+        {{else}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.SkillProfession"}}</span>
+        {{/if}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.Price"}} {{systemData.price}}</span>
+        {{/if}}
+
+        {{#if (eq itemType "signcard")}}
+        <span class="item-summary-chip">{{localize "SACRAMENTO.SignCardSource"}}: {{systemData.source}}</span>
+        <span class="item-summary-chip">{{#if systemData.used}}{{localize "SACRAMENTO.SignCardUsed"}}{{else}}{{localize "SACRAMENTO.Available"}}{{/if}}</span>
+        {{/if}}
+      </div>
+    </div>
+  </header>
+
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item" data-tab="details"><i class="fas fa-tags"></i> {{localize "SACRAMENTO.Details"}}</a>
+    {{#if (or systemData.description editable)}}
+    <a class="item" data-tab="description"><i class="fas fa-scroll"></i> {{localize "SACRAMENTO.Description"}}</a>
+    {{/if}}
+  </nav>
+
+  <section class="sheet-body item-body">
+    <div class="tab" data-tab="details" data-group="primary">
+      <section class="panel-frame">
+        <div class="panel-title-bar">
+          <span class="panel-title"><i class="fas fa-tags"></i> {{localize "SACRAMENTO.ItemDetails"}}</span>
+        </div>
+        <div class="panel-body item-form-grid">
+          {{#if (eq itemType "weapon")}}
+          <div class="form-group"><label>{{localize "SACRAMENTO.Type"}}</label>
+            <select name="system.weaponType">
+              <option value="firearm" {{#if (eq systemData.weaponType "firearm")}}selected{{/if}}>{{localize "SACRAMENTO.WeaponFirearm"}}</option>
+              <option value="melee" {{#if (eq systemData.weaponType "melee")}}selected{{/if}}>{{localize "SACRAMENTO.WeaponMelee"}}</option>
+              <option value="explosive" {{#if (eq systemData.weaponType "explosive")}}selected{{/if}}>{{localize "SACRAMENTO.WeaponExplosive"}}</option>
+              <option value="thrown" {{#if (eq systemData.weaponType "thrown")}}selected{{/if}}>{{localize "SACRAMENTO.WeaponThrown"}}</option>
+            </select>
+          </div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.Damage"}}</label><input type="number" name="system.damage" value="{{systemData.damage}}" min="0" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.DamageType"}}</label>
+            <select name="system.damageType">
+              <option value="vida" {{#if (eq systemData.damageType "vida")}}selected{{/if}}>{{localize "SACRAMENTO.DamageVida"}}</option>
+              <option value="dor" {{#if (eq systemData.damageType "dor")}}selected{{/if}}>{{localize "SACRAMENTO.DamageDor"}}</option>
+            </select>
+          </div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.AmmoMax"}}</label><input type="number" name="system.ammoMax" value="{{systemData.ammoMax}}" min="0" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.AmmoCurrent"}}</label><input type="number" name="system.ammoCurrent" value="{{systemData.ammoCurrent}}" min="0" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.ReloadActions"}}</label><input type="number" name="system.reloadActions" value="{{systemData.reloadActions}}" min="0" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.Range"}}</label>
+            <select name="system.range">
+              <option value="curto" {{#if (eq systemData.range "curto")}}selected{{/if}}>{{localize "SACRAMENTO.RangeCurto"}}</option>
+              <option value="medio" {{#if (eq systemData.range "medio")}}selected{{/if}}>{{localize "SACRAMENTO.RangeMedio"}}</option>
+              <option value="longo" {{#if (eq systemData.range "longo")}}selected{{/if}}>{{localize "SACRAMENTO.RangeLongo"}}</option>
+            </select>
+          </div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.Price"}}</label><input type="number" name="system.price" value="{{systemData.price}}" min="0" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.Space"}}</label><input type="number" name="system.space" value="{{systemData.space}}" min="0" /></div>
+          {{#if isEmbedded}}
+          <div class="form-group"><label>{{localize "SACRAMENTO.Quantity"}}</label><input type="number" name="system.quantity" value="{{systemData.quantity}}" min="1" /></div>
+          <div class="form-group toggle-form"><label>{{localize "SACRAMENTO.Equipped"}}</label><input type="checkbox" name="system.equipped" {{#if systemData.equipped}}checked{{/if}} /></div>
+          {{/if}}
+          {{/if}}
+
+          {{#if (eq itemType "armor")}}
+          <div class="form-group"><label>{{localize "SACRAMENTO.Reduction"}}</label><input type="number" name="system.reduction" value="{{systemData.reduction}}" min="0" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.Limit"}}</label><input type="number" name="system.limit" value="{{systemData.limit}}" min="0" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.PenaltyMovement"}}</label><input type="number" name="system.penaltyMovement" value="{{systemData.penaltyMovement}}" min="0" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.PenaltyActions"}}</label><input type="number" name="system.penaltyActions" value="{{systemData.penaltyActions}}" min="0" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.Price"}}</label><input type="number" name="system.price" value="{{systemData.price}}" min="0" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.Space"}}</label><input type="number" name="system.space" value="{{systemData.space}}" min="0" /></div>
+          {{#if isEmbedded}}
+          <div class="form-group"><label>{{localize "SACRAMENTO.Quantity"}}</label><input type="number" name="system.quantity" value="{{systemData.quantity}}" min="1" /></div>
+          <div class="form-group toggle-form"><label>{{localize "SACRAMENTO.Equipped"}}</label><input type="checkbox" name="system.equipped" {{#if systemData.equipped}}checked{{/if}} /></div>
+          {{/if}}
+          {{/if}}
+
+          {{#if (eq itemType "gear")}}
+          <div class="form-group"><label>{{localize "SACRAMENTO.Price"}}</label><input type="number" name="system.price" value="{{systemData.price}}" min="0" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.Space"}}</label><input type="number" name="system.space" value="{{systemData.space}}" min="0" /></div>
+          {{#if isEmbedded}}
+          <div class="form-group"><label>{{localize "SACRAMENTO.Quantity"}}</label><input type="number" name="system.quantity" value="{{systemData.quantity}}" min="1" /></div>
+          {{/if}}
+          {{/if}}
+
+          {{#if (eq itemType "consumable")}}
+          <div class="form-group full-width"><label>{{localize "SACRAMENTO.Effect"}}</label><input type="text" name="system.effect" value="{{systemData.effect}}" /></div>
+          <div class="form-group uses-field"><label>{{localize "SACRAMENTO.Uses"}}</label><input type="number" name="system.uses.value" value="{{systemData.uses.value}}" min="0" /> <span>/</span> <input type="number" name="system.uses.max" value="{{systemData.uses.max}}" min="1" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.Price"}}</label><input type="number" name="system.price" value="{{systemData.price}}" min="0" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.Space"}}</label><input type="number" name="system.space" value="{{systemData.space}}" min="0" /></div>
+          {{#if isEmbedded}}
+          <div class="form-group"><label>{{localize "SACRAMENTO.Quantity"}}</label><input type="number" name="system.quantity" value="{{systemData.quantity}}" min="1" /></div>
+          {{/if}}
+          {{/if}}
+
+          {{#if (eq itemType "skill")}}
+          <div class="form-group"><label>{{localize "SACRAMENTO.Type"}}</label>
+            <select name="system.skillType">
+              <option value="combat" {{#if (eq systemData.skillType "combat")}}selected{{/if}}>{{localize "SACRAMENTO.SkillCombat"}}</option>
+              <option value="profession" {{#if (eq systemData.skillType "profession")}}selected{{/if}}>{{localize "SACRAMENTO.SkillProfession"}}</option>
+            </select>
+          </div>
+          <div class="form-group full-width"><label>{{localize "SACRAMENTO.Effect"}}</label><input type="text" name="system.effect" value="{{systemData.effect}}" /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.Price"}}</label><input type="number" name="system.price" value="{{systemData.price}}" min="0" /></div>
+          {{/if}}
+
+          {{#if (eq itemType "signcard")}}
+          <div class="form-group full-width"><label>{{localize "SACRAMENTO.SignCardSource"}}</label><input type="text" name="system.source" value="{{systemData.source}}" placeholder="{{localize "SACRAMENTO.SignCardSourcePlaceholder"}}" /></div>
+          <div class="form-group toggle-form"><label>{{localize "SACRAMENTO.SignCardUsed"}}</label><input type="checkbox" name="system.used" {{#if systemData.used}}checked{{/if}} /></div>
+          <div class="form-group"><label>{{localize "SACRAMENTO.Price"}}</label><input type="number" name="system.price" value="{{systemData.price}}" min="0" /></div>
+          {{/if}}
+        </div>
+      </section>
+    </div>
+
+    {{#if (or systemData.description editable)}}
+    <div class="tab" data-tab="description" data-group="primary">
+      <section class="panel-frame bio-panel">
+        <div class="panel-title-bar">
+          <span class="panel-title"><i class="fas fa-scroll"></i> {{localize "SACRAMENTO.Description"}}</span>
+        </div>
+        <div class="panel-body item-description-body">
+          {{#if editable}}
+          <textarea class="item-description-input" name="system.description">{{systemData.description}}</textarea>
+          {{else}}
+          <div class="item-description-display">{{{systemData.description}}}</div>
+          {{/if}}
+        </div>
+      </section>
+    </div>
+    {{/if}}
+  </section>
+</form>

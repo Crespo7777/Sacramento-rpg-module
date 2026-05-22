@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Colete de couro reforcado</title>
+  <desc id="desc">Reinforced leather vest with brass rivets.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#472719"/>
+      <stop offset=".78" stop-color="#120806"/>
+      <stop offset="1" stop-color="#030201"/>
+    </radialGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#865034"/>
+      <stop offset=".42" stop-color="#472619"/>
+      <stop offset="1" stop-color="#1a0d08"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1d18a"/>
+      <stop offset="1" stop-color="#8c5a24"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <path d="M163 112 221 82h70l58 30 47 87-49 24 17 198H148l17-198-49-24Z" fill="url(#leather)" stroke="url(#edge)" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M221 82 256 169l35-87 31 340H190Z" fill="#190d08" stroke="#b78446" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M184 156c37 17 72 24 144 0M178 238h156M172 314h168" fill="none" stroke="#27120b" stroke-width="16" stroke-linecap="round" opacity=".7"/>
+  <path d="M184 156c37 17 72 24 144 0M178 238h156M172 314h168" fill="none" stroke="#d09b58" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#f1cf7d" stroke="#553112" stroke-width="4">
+    <circle cx="197" cy="202" r="10"/><circle cx="315" cy="202" r="10"/>
+    <circle cx="197" cy="278" r="10"/><circle cx="315" cy="278" r="10"/>
+    <circle cx="197" cy="354" r="10"/><circle cx="315" cy="354" r="10"/>
+  </g>
+</svg>

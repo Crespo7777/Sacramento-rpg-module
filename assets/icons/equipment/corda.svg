@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Corda">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="72%"><stop offset="0" stop-color="#3a2517"/><stop offset=".78" stop-color="#100806"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <linearGradient id="rope" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c981"/><stop offset=".55" stop-color="#a06a35"/><stop offset="1" stop-color="#3b210d"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <circle cx="256" cy="250" r="139" fill="none" stroke="#2a1308" stroke-width="66"/>
+  <circle cx="256" cy="250" r="139" fill="none" stroke="url(#rope)" stroke-width="44"/>
+  <circle cx="256" cy="250" r="78" fill="#120806" stroke="#d8b16b" stroke-width="11"/>
+  <path d="M351 352c50 31 50 78 20 93-39 20-79-5-83-49" fill="none" stroke="#2a1308" stroke-width="58" stroke-linecap="round"/>
+  <path d="M351 352c50 31 50 78 20 93-39 20-79-5-83-49" fill="none" stroke="url(#rope)" stroke-width="36" stroke-linecap="round"/>
+  <path d="M150 171c51 31 158 31 211 0M126 250c73 47 187 47 260 0M151 328c50 31 157 31 209 0" fill="none" stroke="#ffe0a0" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+</svg>

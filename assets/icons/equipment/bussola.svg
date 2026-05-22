@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Bussola">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="72%"><stop offset="0" stop-color="#3a2517"/><stop offset=".78" stop-color="#100806"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <radialGradient id="dial" cx="45%" cy="35%" r="75%"><stop offset="0" stop-color="#f8e7b3"/><stop offset=".6" stop-color="#b98947"/><stop offset="1" stop-color="#33200e"/></radialGradient>
+    <linearGradient id="needle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff695d"/><stop offset="1" stop-color="#6b0e0e"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <circle cx="256" cy="264" r="158" fill="#100806" stroke="#d8b16b" stroke-width="16"/>
+  <circle cx="256" cy="264" r="123" fill="url(#dial)" stroke="#3a210e" stroke-width="8"/>
+  <path d="M256 115v38M256 375v38M107 264h38M367 264h38" stroke="#2a1308" stroke-width="10" stroke-linecap="round"/>
+  <path d="m255 151 38 117-38 108-38-108Z" fill="#120806" stroke="#2a1308" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m255 151 38 117-38-7Z" fill="url(#needle)"/>
+  <path d="m255 376-38-108 38 7Z" fill="#f7e4b0"/>
+  <circle cx="256" cy="264" r="15" fill="#1a0c07" stroke="#ffe0a0" stroke-width="6"/>
+  <path d="M219 86h74l-10 48h-54Z" fill="#d8b16b" stroke="#3a210e" stroke-width="8" stroke-linejoin="round"/>
+</svg>

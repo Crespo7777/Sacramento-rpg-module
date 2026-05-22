@@ -1,0 +1,219 @@
+
+import { bonusValue, getTargetData, renderRollCard } from "../helpers/chat.mjs";
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function renderInfoRows(details = []) {
+  const rows = details.filter(detail => detail.value !== undefined && detail.value !== null && detail.value !== "");
+  if (!rows.length) return "";
+
+  return `
+    <div class="sr-item-info-grid">
+      ${rows.map(detail => `
+        <div class="sr-item-info-row">
+          <span>${escapeHTML(detail.label)}</span>
+          <strong>${escapeHTML(detail.value)}</strong>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderItemInfoCard({ item, subtitle = "", description = "", details = [], state = "" } = {}) {
+  const img = item?.img ? escapeHTML(item.img) : "icons/svg/item-bag.svg";
+  return `
+    <div class="sacramento-item-card ${escapeHTML(state)}">
+      <div class="sr-item-card-head">
+        <img class="sr-item-card-art" src="${img}" alt="${escapeHTML(item?.name || "")}" />
+        <div class="sr-item-card-title-block">
+          ${subtitle ? `<span class="sr-item-card-kicker">${escapeHTML(subtitle)}</span>` : ""}
+          <h3>${escapeHTML(item?.name || "")}</h3>
+        </div>
+      </div>
+      ${renderInfoRows(details)}
+      ${description ? `<div class="sr-item-card-description">${description}</div>` : ""}
+    </div>
+  `;
+}
+
+function itemTypeLabel(item) {
+  const key = `SACRAMENTO.ItemType${item.type}`;
+  return game.i18n?.localize?.(key) ?? item.type;
+}
+
+export class SacramentoItem extends Item {
+
+    prepareData() {
+    super.prepareData();
+  }
+
+    async roll(options = {}) {
+    const itemData = this.system;
+    const actor = this.actor;
+    if (!actor) return null;
+
+    switch (this.type) {
+      case "weapon":
+        return this._rollWeaponAttack(options);
+      case "consumable":
+        return this._useConsumable(options);
+      default:
+        return this._showItemCard();
+    }
+  }
+
+    async _rollWeaponAttack(options = {}) {
+    const actor = this.actor;
+    const itemData = this.system;
+    const isNPC = actor.type === "npc";
+    const bonus = isNPC ? (actor.system.ndc ?? 1) : (actor.system.antecedentes?.violencia?.value ?? 0);
+    const bonusLabel = isNPC ? "NdC" : "Violência";
+    if (itemData.weaponType === "firearm" && itemData.ammoCurrent <= 0) {
+      ui.notifications.warn(game.i18n.localize("SACRAMENTO.NoAmmo"));
+      return null;
+    }
+
+    const roll = new Roll("1d6 + @bonus", { bonus });
+    await roll.evaluate();
+
+    const d6 = roll.dice[0].results[0].result;
+    const autoFail = d6 === 1;
+    let ammoAfter = itemData.ammoCurrent;
+    if (itemData.weaponType === "firearm") {
+      ammoAfter = Math.max(0, itemData.ammoCurrent - 1);
+      await this.update({ "system.ammoCurrent": ammoAfter });
+    }
+
+    const damageLabel = itemData.damageType === "vida" ? "Vida" : "Dor";
+    const target = getTargetData();
+    let verdict = "";
+    let success = null;
+    if (autoFail) {
+      success = false;
+      verdict = "Falha automática (1)";
+    } else if (target) {
+      success = roll.total >= target.defense;
+      verdict = `${success ? "ACERTOU" : "ERROU"} (Defesa ${target.defense})`;
+    }
+
+    const details = [
+      { label: "Dano", value: `${itemData.damage} ${damageLabel}` },
+    ];
+    if (itemData.weaponType === "firearm") {
+      details.push({ label: "Munição", value: `${ammoAfter}/${itemData.ammoMax}` });
+    }
+    if (target) {
+      details.unshift({ label: "Alvo", value: target.name });
+    }
+
+    const chatData = {
+      speaker: ChatMessage.getSpeaker({ actor }),
+      flavor: target
+        ? `${actor.name} ataca ${target.name} com ${this.name}`
+        : `${actor.name} prepara ${this.name}`,
+      content: renderRollCard({
+        title: this.name,
+        subtitle: target ? `${actor.name} → ${target.name}` : `${actor.name} → sem alvo`,
+        total: roll.total,
+        breakdown: [
+          { label: "d6", value: d6 },
+          { label: bonusLabel, value: bonusValue(bonus) },
+        ],
+        verdict,
+        success,
+        details,
+        actions: success === true && target?.uuid ? [{
+          id: `damage-${this.id}-${Date.now()}`,
+          type: "damage",
+          className: "sr-apply-damage",
+          label: `Aplicar ${itemData.damage} ${damageLabel}`,
+          targetUuid: target.uuid,
+          targetName: target.name,
+          damage: itemData.damage,
+          damageType: itemData.damageType,
+          sourceType: itemData.weaponType,
+        }] : [],
+        extraClass: "weapon-roll",
+      }),
+    };
+
+    await roll.toMessage(chatData);
+    return roll;
+  }
+
+    async _useConsumable(options = {}) {
+    const itemData = this.system;
+    if (itemData.uses.value <= 0) {
+      ui.notifications.warn(game.i18n.localize("SACRAMENTO.NoUses"));
+      return null;
+    }
+
+    await this.update({ "system.uses.value": itemData.uses.value - 1 });
+
+    const chatData = {
+      speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+      content: renderItemInfoCard({
+        item: this,
+        subtitle: "Consumível usado",
+        description: itemData.effect || itemData.description || "",
+        details: [
+          { label: "Usos restantes", value: `${itemData.uses.value - 1}/${itemData.uses.max}` },
+          { label: "Quantidade", value: itemData.quantity },
+          { label: "Espaço", value: itemData.space },
+        ],
+        state: "consumable-roll",
+      }),
+    };
+
+    await ChatMessage.create(chatData);
+  }
+
+    async _showItemCard() {
+    const itemData = this.system;
+    const details = [];
+
+    if (this.type === "armor") {
+      details.push(
+        { label: "Redução", value: itemData.reduction },
+        { label: "Limite", value: itemData.limit },
+        { label: "Pen. Movimento", value: itemData.penaltyMovement },
+        { label: "Pen. Ações", value: itemData.penaltyActions },
+      );
+    } else if (this.type === "gear") {
+      details.push(
+        { label: "Preço", value: itemData.price },
+        { label: "Espaço", value: itemData.space },
+        { label: "Quantidade", value: itemData.quantity },
+      );
+    } else if (this.type === "skill") {
+      details.push(
+        { label: "Tipo", value: itemData.skillType === "combat" ? "Combate" : "Profissão" },
+        { label: "Preço", value: itemData.price },
+      );
+    } else if (this.type === "signcard") {
+      details.push(
+        { label: "Origem", value: itemData.source },
+        { label: "Estado", value: itemData.used ? "Usada" : "Disponível" },
+        { label: "Preço", value: itemData.price },
+      );
+    }
+
+    const chatData = {
+      speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+      content: renderItemInfoCard({
+        item: this,
+        subtitle: itemTypeLabel(this),
+        description: itemData.description || itemData.effect || "",
+        details,
+      }),
+    };
+    await ChatMessage.create(chatData);
+  }
+}

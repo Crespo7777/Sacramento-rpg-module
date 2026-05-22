@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Coldre de ombro para explosivos">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="72%"><stop offset="0" stop-color="#3a2116"/><stop offset=".76" stop-color="#100806"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <linearGradient id="strap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d512d"/><stop offset=".55" stop-color="#3b1d0f"/><stop offset="1" stop-color="#130804"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8b58"/><stop offset=".5" stop-color="#9d2519"/><stop offset="1" stop-color="#3b0908"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <path d="M98 112c124 47 225 145 316 291M415 111C291 158 190 256 99 402" fill="none" stroke="#1b0b05" stroke-width="58" stroke-linecap="round"/>
+  <path d="M98 112c124 47 225 145 316 291M415 111C291 158 190 256 99 402" fill="none" stroke="url(#strap)" stroke-width="38" stroke-linecap="round"/>
+  <g stroke="#2a1209" stroke-width="7">
+    <rect x="174" y="177" width="51" height="150" rx="15" fill="url(#red)"/>
+    <rect x="242" y="168" width="51" height="168" rx="15" fill="url(#red)"/>
+    <rect x="310" y="188" width="51" height="136" rx="15" fill="url(#red)"/>
+  </g>
+  <path d="M178 221h44M246 216h44M314 226h44" stroke="#f5c474" stroke-width="8" stroke-linecap="round"/>
+  <path d="M200 172c8-34 28-48 59-45M268 164c9-39 38-54 82-39" fill="none" stroke="#e0c070" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 10"/>
+  <circle cx="355" cy="123" r="9" fill="#ffdb77"/>
+</svg>

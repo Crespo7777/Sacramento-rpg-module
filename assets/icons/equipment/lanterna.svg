@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Lanterna">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="54%" r="48%"><stop offset="0" stop-color="#ffe9a1"/><stop offset=".42" stop-color="#d9792a"/><stop offset=".8" stop-color="#3a1608"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dfad"/><stop offset=".44" stop-color="#9a7548"/><stop offset="1" stop-color="#25170d"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffeab0"/><stop offset=".55" stop-color="#c36a28"/><stop offset="1" stop-color="#1a0b05"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#glow)"/>
+  <path d="M183 155c0-71 146-71 146 0" fill="none" stroke="#d8b16b" stroke-width="14" stroke-linecap="round"/>
+  <path d="M188 159h136l25 44-18 207H181l-18-207Z" fill="#130907" stroke="#d8b16b" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M204 211h104l-10 153h-84Z" fill="url(#glass)" stroke="#f4d38d" stroke-width="8"/>
+  <path d="M224 360h64l18 55H206Z" fill="url(#metal)" stroke="#3a210e" stroke-width="8"/>
+  <path d="M201 159h110M172 203h168M183 410h146" stroke="#ffe0a0" stroke-width="9" stroke-linecap="round"/>
+  <path d="M256 250c31 43 26 80 0 110-27-29-31-67 0-110Z" fill="#fff1a8" opacity=".78"/>
+</svg>

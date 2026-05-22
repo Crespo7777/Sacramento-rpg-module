@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Bainha">
+  <defs>
+    <radialGradient id="bg" cx="48%" cy="36%" r="72%"><stop offset="0" stop-color="#3a2116"/><stop offset=".78" stop-color="#110806"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a66b38"/><stop offset=".5" stop-color="#553018"/><stop offset="1" stop-color="#160a05"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a2"/><stop offset="1" stop-color="#8b5621"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <path d="M308 70 141 372c-16 30-4 69 28 82l17 7c32 13 69-5 80-38L377 101Z" fill="#090504" stroke="#d8b16b" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M321 101 166 383c-8 14-2 32 13 38l18 8c15 6 33-2 38-18l101-295Z" fill="url(#leather)" stroke="#40200c" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M292 74h88l-14 58h-101Z" fill="url(#gold)" stroke="#3b210c" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M202 278h82M184 315h88M165 352h94" stroke="#d9a45d" stroke-width="9" stroke-linecap="round"/>
+  <path d="M241 173 180 333" stroke="#2b1508" stroke-width="11" stroke-linecap="round" opacity=".55"/>
+</svg>

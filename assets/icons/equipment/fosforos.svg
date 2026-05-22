@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Fosforos">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="72%"><stop offset="0" stop-color="#3a2116"/><stop offset=".78" stop-color="#100806"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7c07a"/><stop offset=".55" stop-color="#8b4a25"/><stop offset="1" stop-color="#281006"/></linearGradient>
+    <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4a2"/><stop offset=".45" stop-color="#f47a25"/><stop offset="1" stop-color="#9c1710"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <rect x="115" y="228" width="282" height="151" rx="18" fill="url(#box)" stroke="#f1cf84" stroke-width="12"/>
+  <rect x="149" y="260" width="214" height="55" rx="10" fill="#1a0b05" opacity=".7"/>
+  <path d="M174 288h164" stroke="#d9a45d" stroke-width="9" stroke-linecap="round" stroke-dasharray="16 14"/>
+  <g stroke="#e7c07a" stroke-width="17" stroke-linecap="round">
+    <path d="M168 214 255 99"/><path d="M223 220 310 105"/><path d="M280 219 367 104"/>
+  </g>
+  <g fill="#a91c16" stroke="#2a1209" stroke-width="5">
+    <circle cx="255" cy="99" r="17"/><circle cx="310" cy="105" r="17"/><circle cx="367" cy="104" r="17"/>
+  </g>
+  <path d="M126 398h260" stroke="#d8b16b" stroke-width="10" stroke-linecap="round"/>
+</svg>

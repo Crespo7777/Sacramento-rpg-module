@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Violino">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="72%"><stop offset="0" stop-color="#3a2517"/><stop offset=".78" stop-color="#100806"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#d8b16b"/><stop offset="1" stop-color="#3a210e"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1ead9"/><stop offset=".5" stop-color="#8d8271"/><stop offset="1" stop-color="#19130f"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a96531"/><stop offset=".55" stop-color="#5b2b18"/><stop offset="1" stop-color="#170907"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <path d="M212 150c42 10 49 50 23 77 41 17 37 82-8 94-31 8-38-23-64-12-11-25 19-37 10-67-12-43 0-80 39-92Z" fill="url(#wood)" stroke="#d8b16b" stroke-width="11" transform="rotate(-20 203 237)"/><path d="M264 182 382 100" stroke="url(#wood)" stroke-width="22" stroke-linecap="round"/><path d="M140 394 376 158" stroke="#f2d28a" stroke-width="8" stroke-linecap="round"/><path d="M190 202 300 330" stroke="#fff0b8" stroke-width="5"/>
+</svg>

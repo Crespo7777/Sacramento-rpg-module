@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tônico milagroso">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="72%"><stop offset="0" stop-color="#3a2d16"/><stop offset=".78" stop-color="#100806"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e1aa"/><stop offset=".46" stop-color="#c3944e"/><stop offset="1" stop-color="#5e3515"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe0c8"/><stop offset=".5" stop-color="#8d7b66"/><stop offset="1" stop-color="#1b120d"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3deb5"/><stop offset="1" stop-color="#8b6336"/></linearGradient>
+    <linearGradient id="herb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fcf76"/><stop offset=".55" stop-color="#4f7b38"/><stop offset="1" stop-color="#10250e"/></linearGradient>
+    <linearGradient id="greenLiquid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8e986"/><stop offset=".55" stop-color="#4c9f57"/><stop offset="1" stop-color="#12351b"/></linearGradient>
+    <linearGradient id="redLiquid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a4a"/><stop offset="1" stop-color="#9e211d"/></linearGradient>
+    <linearGradient id="blueLiquid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7d8ff"/><stop offset=".55" stop-color="#427fb8"/><stop offset="1" stop-color="#10253f"/></linearGradient>
+    <linearGradient id="purpleLiquid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c38cff"/><stop offset=".55" stop-color="#7430a6"/><stop offset="1" stop-color="#1b0a2b"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c7"/><stop offset=".56" stop-color="#d8b66f"/><stop offset="1" stop-color="#6f4820"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5f2c"/><stop offset=".58" stop-color="#4b2812"/><stop offset="1" stop-color="#120703"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+
+  <path d="M218 91h76v59l50 43v176c0 25-20 45-45 45h-86c-25 0-45-20-45-45V193l50-43Z" fill="url(#glass)" stroke="#d8b16b" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M229 162h54v192c0 18-10 30-27 30s-27-12-27-30Z" fill="url(#greenLiquid)" opacity=".7"/>
+  <path d="M224 75h64v29h-64Z" fill="url(#wood)" stroke="#d8b16b" stroke-width="8"/>
+  <path d="M256 198l14 29 32 5-23 23 5 32-28-15-28 15 5-32-23-23 32-5Z" fill="#ffd65a" stroke="#6d431b" stroke-width="7"/>
+  <path d="M148 330l45-20 17 52-45 20Z" fill="#141414" stroke="#d8b16b" stroke-width="7"/>
+  <path d="M318 332l45-20 17 52-45 20Z" fill="#8f1f1b" stroke="#d8b16b" stroke-width="7"/>
+  <path d="M238 308h36M238 342h36" stroke="#ffe0a0" stroke-linecap="round" opacity=".35" stroke-width="5"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sabre (Espada)">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="72%"><stop offset="0" stop-color="#3a2517"/><stop offset=".78" stop-color="#100806"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4ead1"/><stop offset=".48" stop-color="#8a8175"/><stop offset="1" stop-color="#15110f"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b96d33"/><stop offset=".55" stop-color="#5b2b18"/><stop offset="1" stop-color="#170907"/></linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".48" stop-color="#d8b16b"/><stop offset="1" stop-color="#3a210e"/></linearGradient>
+    <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a4"/><stop offset=".55" stop-color="#e36b24"/><stop offset="1" stop-color="#7a120d"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <path d="M150 385 357 98c35 99-20 206-134 306Z" fill="url(#steel)" stroke="#d8b16b" stroke-width="12" stroke-linejoin="round"/><path d="M132 399h116" stroke="url(#brass)" stroke-width="22" stroke-linecap="round"/><path d="M188 413l-45 45" stroke="url(#wood)" stroke-width="30" stroke-linecap="round"/>
+</svg>

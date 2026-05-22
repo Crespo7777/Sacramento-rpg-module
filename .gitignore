@@ -1,0 +1,45 @@
+# Ambientes Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.py
+
+# Scripts de desenvolvimento e build locais
+build_release.ps1
+sync_*.mjs
+
+# Material original pesado (PDFs, DOCX, HTMLs gigantes) e referências de livros
+Livros/
+Ficha/
+Tokens/
+ArquivosAuxilio/
+testes/
+
+# Pastas temporárias e de build do sistema
+tmp/
+dist/
+build/
+out/
+
+# Compactados de release (evita commitar arquivos de distribuição pesados)
+*.zip
+*.7z
+*.tar.gz
+*.rar
+
+# Arquivos do Sistema Operacional
+.DS_Store
+Thumbs.db
+
+# Ambiente Node (se for usar no futuro para build)
+node_modules/
+.env
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

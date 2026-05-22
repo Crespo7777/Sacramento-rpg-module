@@ -1,0 +1,158 @@
+<form class="sacramento-rpg sheet actor mount mount-sheet-v2" autocomplete="off">
+  <header class="mount-v2-header">
+    <div class="mount-v2-portrait">
+      <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" />
+      <div class="mount-v2-portrait-badge"><i class="fas fa-horse"></i></div>
+    </div>
+
+    <div class="mount-v2-identity">
+      <div class="mount-v2-title-row">
+        <h1 class="mount-v2-name">
+          <input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "SACRAMENTO.MountNamePlaceholder"}}" />
+        </h1>
+      </div>
+
+      <div class="mount-v2-concept-grid">
+        <div class="mount-v2-type-select">
+          <label>{{localize "SACRAMENTO.MountType"}}</label>
+          <select name="system.mountType">
+            <option value="horse" {{#if (eq system.mountType "horse")}}selected{{/if}}>{{localize "SACRAMENTO.MountTypeHorse"}}</option>
+            <option value="donkey" {{#if (eq system.mountType "donkey")}}selected{{/if}}>{{localize "SACRAMENTO.MountTypeDonkey"}}</option>
+            <option value="mule" {{#if (eq system.mountType "mule")}}selected{{/if}}>{{localize "SACRAMENTO.MountTypeMule"}}</option>
+            <option value="ox" {{#if (eq system.mountType "ox")}}selected{{/if}}>{{localize "SACRAMENTO.MountTypeOx"}}</option>
+            <option value="other" {{#if (eq system.mountType "other")}}selected{{/if}}>{{localize "SACRAMENTO.MountTypeOther"}}</option>
+          </select>
+        </div>
+        <div class="mount-v2-field mount-v2-concept">
+          <label>{{localize "SACRAMENTO.Concept"}}</label>
+          <input type="text" name="system.concept" value="{{system.concept}}" placeholder="{{localize "SACRAMENTO.MountConcept"}}" />
+        </div>
+        <div class="mount-v2-field mount-v2-owner">
+          <label>{{localize "SACRAMENTO.MountOwner"}}</label>
+          <input type="text" name="system.owner" value="{{system.owner}}" placeholder="{{localize "SACRAMENTO.MountOwnerPlaceholder"}}" />
+        </div>
+      </div>
+    </div>
+
+    <div class="mount-v2-stat-strip">
+      <div class="mount-v2-stat-card">
+        <label>{{localize "SACRAMENTO.MountPotencia"}}</label>
+        <div class="mount-v2-stat-value">
+          <input type="number" name="system.potencia.value" value="{{system.potencia.value}}" min="0" max="3" />
+          <span>{{effectivePotencia}}</span>
+        </div>
+        <small>{{localize "SACRAMENTO.Effective"}}</small>
+      </div>
+      <div class="mount-v2-stat-card">
+        <label>{{localize "SACRAMENTO.MountResistencia"}}</label>
+        <div class="mount-v2-stat-value">
+          <input type="number" name="system.resistencia.value" value="{{system.resistencia.value}}" min="0" max="3" />
+          <span>{{effectiveResistencia}}</span>
+        </div>
+        <small>{{localize "SACRAMENTO.Effective"}}</small>
+      </div>
+      <div class="mount-v2-stat-card">
+        <label>{{localize "SACRAMENTO.MountFidelidade"}}</label>
+        <div class="mount-v2-stat-value">
+          <input type="number" name="system.fidelidade" value="{{system.fidelidade}}" min="0" max="5" />
+          <span>/5</span>
+        </div>
+        <small>{{attributePoints}}/3 atributos</small>
+      </div>
+    </div>
+
+    <div class="mount-v2-fidelity-choices">
+      <label>{{localize "SACRAMENTO.MountFidelityBonus1"}}
+        <select name="system.fidelidadeBonus1">
+          <option value="potencia" {{#if (eq system.fidelidadeBonus1 "potencia")}}selected{{/if}}>{{localize "SACRAMENTO.MountPotencia"}}</option>
+          <option value="resistencia" {{#if (eq system.fidelidadeBonus1 "resistencia")}}selected{{/if}}>{{localize "SACRAMENTO.MountResistencia"}}</option>
+        </select>
+      </label>
+      <label>{{localize "SACRAMENTO.MountFidelityBonus2"}}
+        <select name="system.fidelidadeBonus2">
+          <option value="potencia" {{#if (eq system.fidelidadeBonus2 "potencia")}}selected{{/if}}>{{localize "SACRAMENTO.MountPotencia"}}</option>
+          <option value="resistencia" {{#if (eq system.fidelidadeBonus2 "resistencia")}}selected{{/if}}>{{localize "SACRAMENTO.MountResistencia"}}</option>
+        </select>
+      </label>
+    </div>  </header>
+
+  <section class="mount-v2-body">
+    <section class="mount-v2-grid mount-v2-summary-grid">
+      <div class="mount-v2-panel mount-v2-condition">
+        <div class="mount-v2-panel-title">
+          <span><i class="fas fa-heart"></i> {{localize "SACRAMENTO.Vida"}}</span>
+          <strong>{{system.conditions.vida.value}} / {{system.conditions.vida.max}}</strong>
+        </div>
+        <div class="circle-tracker mount-v2-circles">
+          {{#each vidaCircles}}
+          <span class="circle {{#if this.filled}}filled{{else}}empty{{/if}}" data-field="system.conditions.vida.value" data-index="{{this.index}}"></span>
+          {{/each}}
+        </div>
+      </div>
+
+      <div class="mount-v2-panel mount-v2-condition dor">
+        <div class="mount-v2-panel-title">
+          <span><i class="fas fa-fire"></i> {{localize "SACRAMENTO.Dor"}}</span>
+          <strong>{{system.conditions.dor.value}} / {{system.conditions.dor.max}}</strong>
+        </div>
+        <div class="circle-tracker mount-v2-circles">
+          {{#each dorCircles}}
+          <span class="circle {{#if this.filled}}filled{{else}}empty{{/if}}" data-field="system.conditions.dor.value" data-index="{{this.index}}"></span>
+          {{/each}}
+        </div>
+      </div>
+
+      <div class="mount-v2-panel mount-v2-movement">
+        <div class="mount-v2-panel-title">
+          <span><i class="fas fa-route"></i> {{localize "SACRAMENTO.MountMovement"}}</span>
+        </div>
+        <div class="mount-v2-big-readout">{{movementPerAction}}m</div>
+        <small>por ação de movimento montado</small>
+      </div>
+    </section>
+
+    <section class="mount-v2-grid mount-v2-main-grid">
+      <div class="mount-v2-panel mount-v2-tests">
+        <div class="mount-v2-panel-title">
+          <span><i class="fas fa-dice-d6"></i> {{localize "SACRAMENTO.Tests"}}</span>
+        </div>
+        <button type="button" class="mount-v2-roll roll-mount-test" data-attr="potencia">
+          <span>{{localize "SACRAMENTO.MountTestPotencia"}}</span>
+          <strong>1d6 + Montaria + {{effectivePotencia}}</strong>
+        </button>
+        <button type="button" class="mount-v2-roll roll-mount-test" data-attr="resistencia">
+          <span>{{localize "SACRAMENTO.MountTestResistencia"}}</span>
+          <strong>1d6 + Montaria + {{effectiveResistencia}}</strong>
+        </button>
+        <div class="mount-v2-owner-note">
+          <i class="fas fa-user"></i>
+          <span>{{#if ownerDisplay}}{{ownerDisplay}}{{else}}{{localize "SACRAMENTO.MountOwnerPlaceholder"}}{{/if}}</span>
+        </div>
+      </div>
+
+      <div class="mount-v2-panel mount-v2-fidelity">
+        <div class="mount-v2-panel-title">
+          <span><i class="fas fa-star"></i> {{localize "SACRAMENTO.MountFidelidade"}}</span>
+          <strong>{{system.fidelidade}} / 5</strong>
+        </div>
+        <div class="mount-v2-fidelity-track">
+          {{#each fidelidadeRows}}
+          <div class="mount-v2-fidelity-row {{#if this.unlocked}}unlocked{{/if}}">
+            <span class="mount-v2-fidelity-step">{{this.step}}</span>
+            <span class="mount-v2-fidelity-text">{{localize this.label}}</span>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+    </section>
+
+    <section class="mount-v2-panel mount-v2-notes">
+      <div class="mount-v2-panel-title">
+        <span><i class="fas fa-feather-alt"></i> {{localize "SACRAMENTO.NotesAndTraits"}}</span>
+      </div>
+      <div class="bio-editor-body mount-v2-editor">
+        {{editor system.biography target="system.biography" button=true editable=editable engine="prosemirror"}}
+      </div>
+    </section>
+  </section>
+</form>

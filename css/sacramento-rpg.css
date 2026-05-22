@@ -1,0 +1,4964 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Rye&display=swap');
+
+:root {
+  --sacramento-bg: #f6eeda;
+  --sacramento-bg-light: #fdf9f2;
+  --sacramento-bg-card: rgba(255, 255, 255, 0.22);
+  --sacramento-border: rgba(73, 56, 34, 0.4);
+  --sacramento-gold: #564832;
+  --sacramento-gold-bright: #3c2f21;
+  --sacramento-text: #2b1d11;
+  --sacramento-text-dim: #766246;
+  --sacramento-red: #9e2a2a;
+  --sacramento-red-bright: #cc3c3c;
+  --sacramento-green: #3f7a2f;
+  --sacramento-blue: #3b5f94;
+  --sacramento-dor: #a66a2e;
+  --sacramento-vida: #9e2a2a;
+  --sacramento-shadow: rgba(73, 56, 34, 0.15);
+  --sacramento-font: "Crimson Text", "Georgia", serif;
+  --sacramento-font-body: var(--sacramento-font);
+  --sacramento-font-heading: "Rye", "Playfair Display", serif;
+}
+
+.sacramento-rpg.sheet {
+  font-family: var(--sacramento-font);
+  color: var(--sacramento-text);
+  font-size: 12px;
+}
+
+.sacramento-rpg.sheet .window-content {
+  background:
+    radial-gradient(circle at 50% 30%, #fdf9f2 0%, #f6eeda 60%, #eadcae 100%);
+  box-shadow: inset 0 0 30px rgba(73, 56, 34, 0.28);
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.sacramento-rpg input[type="text"],
+.sacramento-rpg input[type="number"],
+.sacramento-rpg select {
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--sacramento-text);
+  border: 1px solid rgba(73, 56, 34, 0.4);
+  border-radius: 4px;
+  font-family: var(--sacramento-font);
+  transition: all 0.2s ease;
+  box-shadow: inset 0 1px 3px rgba(73, 56, 34, 0.1);
+}
+
+.sacramento-rpg input:focus,
+.sacramento-rpg select:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.8);
+  border-color: #564832;
+  box-shadow: 0 0 4px rgba(86, 72, 50, 0.3), inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.sacramento-rpg select option {
+  background-color: #f6eeda;
+  color: var(--sacramento-text);
+  font-family: var(--sacramento-font);
+}
+
+.sacramento-rpg .redemption-steps {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.sacramento-rpg .redemption-steps .step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.sacramento-rpg .redemption-steps .step span {
+  font-family: var(--sacramento-font-heading);
+  color: var(--sacramento-gold);
+  font-size: 1.1em;
+  text-shadow: none !important;
+}
+
+.sacramento-rpg .redemption-steps input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--sacramento-border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: inset 0 1px 3px rgba(73, 56, 34, 0.15);
+  margin: 0;
+}
+
+.sacramento-rpg .redemption-steps input[type="checkbox"]:hover {
+  border-color: var(--sacramento-gold);
+  transform: scale(1.1);
+}
+
+.sacramento-rpg .redemption-steps input[type="checkbox"]:checked {
+  background: var(--sacramento-red-bright);
+  border-color: var(--sacramento-gold-bright);
+  box-shadow: 0 0 12px rgba(204, 60, 60, 0.8), inset 0 -2px 6px rgba(0,0,0,0.6);
+}
+
+.sacramento-rpg .redemption-steps input[type="checkbox"]:checked::before,
+.sacramento-rpg .redemption-steps input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 3px;
+  background: var(--sacramento-gold-bright);
+  border-radius: 2px;
+  box-shadow: 0 0 4px #000;
+}
+
+.sacramento-rpg .redemption-steps input[type="checkbox"]:checked::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.sacramento-rpg .redemption-steps input[type="checkbox"]:checked::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.sacramento-rpg .sheet-header {
+  display: flex;
+  gap: 16px;
+  padding: 12px;
+  background:
+    linear-gradient(135deg, rgba(63, 39, 24, 0.92), rgba(25, 17, 12, 0.98)),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 7px);
+  border: 1px solid var(--sacramento-border);
+  border-bottom: 3px double var(--sacramento-gold);
+  border-radius: 6px 6px 0 0;
+  margin-bottom: 8px;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 4px 8px rgba(0,0,0,0.4);
+}
+
+.sacramento-rpg .profile-wrapper {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+}
+
+.sacramento-rpg .profile-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid #d6c38a;
+  box-shadow: 0 0 0 2px var(--sacramento-gold), inset 0 0 10px rgba(73, 56, 34, 0.15), 0 4px 8px rgba(73, 56, 34, 0.2);
+  object-fit: cover;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.3);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s;
+}
+
+.sacramento-rpg .profile-img:hover {
+  transform: scale(1.05) rotate(-3deg);
+  box-shadow: 0 0 0 2px var(--sacramento-gold-bright), 0 6px 12px rgba(73, 56, 34, 0.25);
+}
+
+.sacramento-rpg .profile-decoration {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 32px;
+  height: 32px;
+  background: radial-gradient(circle at 30% 30%, #ffd700, #b8860b);
+  border-radius: 50%;
+  border: 2px solid #1a120b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #1a120b;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.8), inset -2px -2px 4px rgba(0,0,0,0.4);
+  pointer-events: none;
+  z-index: 10;
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.4);
+}
+.sacramento-rpg .profile-decoration::after {
+  content: "★";
+  margin-top: -2px;
+}
+
+.sacramento-rpg .bullet-hole {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, #3c2f21 30%, #1a120b 80%);
+  border-radius: 50%;
+  box-shadow: 1px 1px 0px rgba(255, 255, 255, 0.2), inset 1px 1px 3px rgba(0,0,0,0.8);
+  pointer-events: none;
+  z-index: 11;
+}
+
+.sacramento-rpg .bullet-hole::before {
+  content: "";
+  position: absolute;
+  top: -4px; left: -4px; right: -4px; bottom: -4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(0,0,0,0.7);
+  transform: rotate(45deg);
+  opacity: 0.6;
+}
+
+.sacramento-rpg .hole-1 {
+  top: 12px;
+  left: 10px;
+}
+.sacramento-rpg .hole-2 {
+  bottom: 22px;
+  left: -2px;
+}
+
+.sacramento-rpg .header-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+}
+
+.sacramento-rpg .charname input {
+  font-family: var(--sacramento-font-heading);
+  font-size: 2.2em;
+  color: var(--sacramento-gold-bright);
+  background: transparent;
+  border: none;
+  width: 100%;
+  padding: 0;
+  text-shadow: none !important;
+  transition: all 0.3s ease;
+}
+.sacramento-rpg .charname input:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.sacramento-rpg .charname input:focus {
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: none;
+}
+
+.sacramento-rpg .header-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.sacramento-rpg .header-conditions-row {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dotted var(--sacramento-border);
+}
+
+.sacramento-rpg .header-conditions-row .condition {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sacramento-rpg .header-conditions-row .condition label {
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.1em;
+  color: var(--sacramento-gold);
+}
+
+.sacramento-rpg .header-actions {
+  margin-left: auto;
+}
+
+.sacramento-rpg .icon-btn {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--sacramento-border);
+  color: var(--sacramento-text);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-size: 1.1em;
+  box-shadow: inset 0 1px 3px rgba(255,255,255,0.4), 0 2px 4px rgba(73, 56, 34, 0.1);
+}
+.sacramento-rpg .icon-btn:hover {
+  background: var(--sacramento-red-bright);
+  border-color: var(--sacramento-gold);
+  color: #fff;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.2), 0 0 6px rgba(204,60,60,0.4);
+  transform: scale(1.05);
+}
+
+.sacramento-rpg .small-btn {
+  font-family: var(--sacramento-font-heading);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--sacramento-border);
+  color: var(--sacramento-text);
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  letter-spacing: 0.05em;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.4), 0 1px 2px rgba(73, 56, 34, 0.05);
+}
+.sacramento-rpg .small-btn:hover {
+  background: var(--sacramento-red-bright);
+  border-color: var(--sacramento-gold);
+  color: #fff;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.2), 0 0 6px rgba(204,60,60,0.4);
+}
+
+.sacramento-rpg.item .profile-img {
+  width: 64px;
+  height: 64px;
+  max-width: 64px;
+  border-radius: 4px;
+  border: 2px solid var(--sacramento-gold);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.8);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sacramento-rpg .field label {
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--sacramento-text-dim);
+  display: block;
+  margin-bottom: 2px;
+  text-shadow: none !important;
+  font-weight: bold;
+}
+
+.sacramento-rpg .field input,
+.sacramento-rpg .field select {
+  padding: 4px 8px;
+  font-size: 1.1em;
+  text-align: center;
+}
+
+.sacramento-rpg .field.compact {
+  max-width: 90px;
+}
+
+.sacramento-rpg .char-title-row .level-field  { max-width: 50px;  }
+.sacramento-rpg .char-title-row .xp-field     { max-width: 58px;  }
+.sacramento-rpg .char-title-row .money-field  { max-width: 76px;  }
+
+.sacramento-rpg .field.compact input {
+  width: 100%;
+  font-weight: bold;
+  font-family: var(--sacramento-font-heading);
+  color: var(--sacramento-gold-bright);
+}
+
+.sacramento-rpg .sheet-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 2px solid rgba(73, 56, 34, 0.3);
+  margin-bottom: 12px;
+  padding: 0 3px;
+  background: transparent;
+}
+
+.sacramento-rpg .sheet-tabs .item {
+  flex: 1;
+  text-align: center;
+  padding: 8px 0;
+  min-height: 36px;
+  font-size: 0.9em;
+  font-family: var(--sacramento-font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sacramento-text-dim);
+  background: rgba(73, 56, 34, 0.08);
+  border: 1px solid rgba(73, 56, 34, 0.42);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(73, 56, 34, 0.1);
+}
+
+.sacramento-rpg .sheet-tabs .item:hover {
+  color: #1a120b;
+  background: rgba(73, 56, 34, 0.16);
+  border-color: rgba(73, 56, 34, 0.6);
+}
+
+.sacramento-rpg .sheet-tabs .item.active {
+  color: #2b1d11;
+  background: linear-gradient(180deg, #eadcae, #d6c38a);
+  border-color: rgba(73, 56, 34, 0.5);
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.5), 0 2px 4px rgba(73, 56, 34, 0.1);
+  position: relative;
+}
+.sacramento-rpg .sheet-tabs .item.active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #3c2f21;
+}
+
+.sacramento-rpg .sheet-body {
+  padding: 16px;
+  overflow-y: auto;
+  height: calc(100% - 165px);
+  background: transparent;
+  border-radius: 6px;
+  border: none;
+  box-shadow: none;
+}
+
+.sacramento-rpg .sheet-body .tab {
+  display: none;
+}
+
+.sacramento-rpg .sheet-body .tab.active {
+  display: block;
+  animation: fade-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sacramento-rpg h2 {
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.6em;
+  color: #3c2f21;
+  border-bottom: 2px solid var(--sacramento-border);
+  padding-bottom: 6px;
+  margin: 20px 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-shadow: none !important;
+  position: relative;
+}
+.sacramento-rpg h2::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--sacramento-border);
+}
+
+.sacramento-rpg h3 {
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.2em;
+  color: var(--sacramento-gold);
+  margin: 16px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px dashed var(--sacramento-border);
+  padding-bottom: 4px;
+}
+
+.sacramento-rpg .attributes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.sacramento-rpg .attribute {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--sacramento-border);
+  border-top: 2px solid var(--sacramento-gold);
+  border-bottom: 2px solid var(--sacramento-gold);
+  border-radius: 4px;
+  padding: 12px 6px;
+  box-shadow: inset 0 1px 3px rgba(73, 56, 34, 0.15), 0 2px 4px rgba(73, 56, 34, 0.1);
+  position: relative;
+}
+.sacramento-rpg .attribute::before,
+.sacramento-rpg .attribute::after {
+  content: "♦";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--sacramento-border);
+  font-size: 10px;
+}
+.sacramento-rpg .attribute::before { left: 4px; }
+.sacramento-rpg .attribute::after { right: 4px; }
+
+.sacramento-rpg .attribute label {
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--sacramento-gold);
+  cursor: pointer;
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.sacramento-rpg .attribute label:hover {
+  color: var(--sacramento-gold-bright);
+  text-shadow: 0 0 8px var(--sacramento-gold);
+}
+
+.sacramento-rpg .attribute input {
+  width: 60px;
+  text-align: center;
+  font-family: var(--sacramento-font-heading);
+  font-size: 2.2em;
+  color: var(--sacramento-text);
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-shadow: none !important;
+}
+.sacramento-rpg .attribute input:focus {
+  box-shadow: none;
+  border-bottom: 1px solid var(--sacramento-gold-bright);
+}
+
+.sacramento-rpg .circle-tracker {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+
+.sacramento-rpg .circle-tracker .circle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--sacramento-border);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: inset 0 1px 2px rgba(73, 56, 34, 0.2);
+}
+
+.sacramento-rpg .circle-tracker .circle.empty {
+  background: rgba(255, 255, 255, 0.4) !important;
+  box-shadow: inset 0 1px 2px rgba(73, 56, 34, 0.15) !important;
+}
+
+.sacramento-rpg .circle-tracker .circle.filled {
+  background: radial-gradient(circle at 30% 30%, var(--sacramento-red-bright), var(--sacramento-vida));
+  border-color: #ff5e5e;
+  box-shadow: 0 0 8px rgba(204, 60, 60, 0.6), inset 0 -2px 4px rgba(0,0,0,0.5);
+}
+
+.sacramento-rpg .condition.dor .circle.filled {
+  background: radial-gradient(circle at 30% 30%, #e69d4c, var(--sacramento-dor));
+  border-color: #ffb666;
+  box-shadow: 0 0 8px rgba(230, 157, 76, 0.6), inset 0 -2px 4px rgba(0,0,0,0.5);
+  background: var(--sacramento-gold);
+  box-shadow: 0 0 8px var(--sacramento-gold);
+}
+
+.sacramento-rpg .circle-tracker .circle:hover {
+  border-color: var(--sacramento-gold-bright);
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.8), 0 0 6px var(--sacramento-gold);
+}
+
+.sacramento-rpg .condition-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 24px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  border: 1px solid var(--sacramento-border);
+  border-top: 2px solid var(--sacramento-gold);
+  border-bottom: 2px solid var(--sacramento-gold);
+  box-shadow: inset 0 1px 3px rgba(73, 56, 34, 0.15);
+}
+
+.sacramento-rpg .condition-field {
+  text-align: center;
+  flex: 1;
+}
+
+.sacramento-rpg .condition-field:not(:last-child) {
+  border-right: 1px dashed var(--sacramento-border);
+}
+
+.sacramento-rpg .condition-field label {
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--sacramento-text-dim);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.sacramento-rpg .derived-value {
+  font-family: var(--sacramento-font-heading);
+  font-size: 2.5em;
+  color: var(--sacramento-gold-bright);
+  text-shadow: none !important;
+  line-height: 1;
+}
+
+.sacramento-rpg .mount-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.45);
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid var(--sacramento-border);
+}
+
+.sacramento-rpg .mount-attrs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px dotted var(--sacramento-border);
+}
+
+.sacramento-rpg .mount-attrs .field.compact {
+  max-width: none;
+}
+
+.sacramento-rpg .mount-attrs .field.compact input {
+  font-size: 1.5em;
+}
+
+.sacramento-rpg .antecedentes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 20px;
+}
+
+.sacramento-rpg .antecedente {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: linear-gradient(to right, rgba(40,28,18,0.8), rgba(20,14,9,0.5));
+  border: 1px solid var(--sacramento-border);
+  border-left: 4px solid var(--sacramento-gold);
+  border-radius: 6px;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+  transition: all 0.2s;
+}
+
+.sacramento-rpg .antecedente:hover {
+  transform: translateX(3px);
+  border-left-color: var(--sacramento-gold-bright);
+  box-shadow: 2px 3px 6px rgba(73, 56, 34, 0.2);
+}
+
+.sacramento-rpg .antecedente label {
+  flex: 1;
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.15em;
+  color: var(--sacramento-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  background: transparent;
+  padding: 0;
+  text-shadow: none !important;
+  font-weight: normal;
+}
+
+.sacramento-rpg .antecedente label:hover {
+  color: var(--sacramento-gold-bright);
+  text-shadow: 0 0 6px var(--sacramento-gold);
+}
+
+.sacramento-rpg .antecedente input {
+  width: 44px;
+  height: 32px;
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.5em;
+  color: #1a120b;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(73, 56, 34, 0.4);
+  border-radius: 4px;
+  text-align: center;
+  box-shadow: inset 0 1px 2px rgba(73, 56, 34, 0.15);
+  transition: all 0.2s;
+}
+
+.sacramento-rpg .antecedente input:focus {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--sacramento-gold-bright);
+  outline: none;
+}
+
+.sacramento-rpg .roll-formula {
+  font-family: var(--sacramento-font);
+  font-size: 0.9em;
+  font-weight: bold;
+  color: var(--sacramento-gold-bright);
+  background: rgba(255, 255, 255, 0.55);
+  padding: 6px 10px;
+  border: 1px inset var(--sacramento-border);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 3px rgba(73, 56, 34, 0.15);
+}
+
+.sacramento-rpg .item-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  list-style: none;
+  margin: 0;
+}
+
+.sacramento-rpg .item-list .item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: linear-gradient(135deg, rgba(43,31,20,0.95), rgba(24,17,11,0.95));
+  border: 1px solid var(--sacramento-border);
+  border-left: 4px solid var(--sacramento-gold);
+  border-radius: 6px;
+  box-shadow: 1px 3px 6px rgba(73, 56, 34, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.sacramento-rpg .item-list .item:hover {
+  transform: translateY(-2px);
+  box-shadow: 2px 5px 10px rgba(73, 56, 34, 0.25);
+  border-left-color: var(--sacramento-gold-bright);
+}
+
+.sacramento-rpg .item-name {
+  flex: 1;
+  font-size: 1.1em;
+  font-family: var(--sacramento-font-heading);
+  color: var(--sacramento-gold);
+}
+
+.sacramento-rpg .item-name.item-roll {
+  cursor: pointer;
+}
+
+.sacramento-rpg .item-name.item-roll:hover {
+  color: var(--sacramento-gold-bright);
+  text-shadow: 0 0 5px var(--sacramento-gold);
+}
+
+.sacramento-rpg .item-detail {
+  font-size: 0.85em;
+  color: var(--sacramento-gold-bright);
+  background: rgba(255, 255, 255, 0.55);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px inset var(--sacramento-border);
+  font-weight: bold;
+}
+
+.sacramento-rpg .item-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.sacramento-rpg .item-controls a {
+  color: var(--sacramento-text-dim);
+  cursor: pointer;
+  font-size: 1.1em;
+  transition: color 0.2s;
+}
+
+.sacramento-rpg .item-controls a:hover {
+  color: var(--sacramento-gold-bright);
+}
+
+.sacramento-rpg .item-create {
+  color: var(--sacramento-gold);
+  cursor: pointer;
+  font-size: 0.8em;
+  padding: 2px 6px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--sacramento-gold);
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.sacramento-rpg .item-create:hover {
+  background: var(--sacramento-gold);
+  color: var(--sacramento-bg);
+  box-shadow: 0 0 8px var(--sacramento-gold);
+}
+
+.sacramento-rpg p.empty {
+  font-style: italic;
+  color: var(--sacramento-text-dim);
+  font-size: 0.9em;
+  padding: 16px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px dashed var(--sacramento-border);
+  border-radius: 6px;
+}
+
+.sacramento-rpg .actions-bar {
+  margin: 16px 0;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.sacramento-rpg .actions-bar button {
+  background: linear-gradient(to bottom, var(--sacramento-bg-light), var(--sacramento-bg));
+  color: var(--sacramento-gold-bright);
+  border: 1px solid var(--sacramento-gold);
+  padding: 8px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.1em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 5px rgba(73, 56, 34, 0.15);
+  transition: all 0.2s;
+}
+
+.sacramento-rpg .actions-bar button:hover {
+  background: var(--sacramento-gold);
+  color: var(--sacramento-bg);
+  box-shadow: 0 0 10px var(--sacramento-gold);
+}
+
+.sacramento-rpg .redemption-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.45);
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--sacramento-border);
+}
+
+.sacramento-rpg .redemption-steps {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.sacramento-rpg .redemption-steps .step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.85em;
+  color: var(--sacramento-gold);
+}
+
+.sacramento-rpg .editor {
+  height: 100%;
+  min-height: 300px;
+  background: #e6d8c3;
+  color: #1a120b;
+  padding: 0;
+  border-radius: 6px;
+  border: 2px solid var(--sacramento-border);
+  box-shadow: 0 4px 10px rgba(73, 56, 34, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+.sacramento-rpg .editor .editor-content {
+  padding: 16px;
+  font-size: 1.05em;
+  line-height: 1.6;
+  text-shadow: none;
+}
+
+.sacramento-rpg .editor .editor-content p,
+.sacramento-rpg .editor .editor-content h1,
+.sacramento-rpg .editor .editor-content h2,
+.sacramento-rpg .editor .editor-content h3 {
+  color: #1a120b;
+}
+
+.sacramento-rpg .editor menu {
+  background: #d4c5ad !important;
+  border-bottom: 2px solid #a69276 !important;
+  border-radius: 4px 4px 0 0;
+  padding: 4px;
+}
+
+.sacramento-rpg .editor menu button {
+  color: #1a120b !important;
+  background: transparent !important;
+  border-radius: 3px;
+}
+
+.sacramento-rpg .editor menu button:hover {
+  background: rgba(73, 56, 34, 0.08) !important;
+}
+
+.sacramento-rpg .editor menu select {
+  color: #1a120b !important;
+  background: rgba(255,255,255,0.5) !important;
+  border: 1px solid #a69276 !important;
+}
+
+.sacramento-rpg .editor menu select option {
+  color: #1a120b;
+  background: #e6d8c3;
+}
+
+.sacramento-rpg .dor-table table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 2px solid var(--sacramento-gold);
+  border-radius: 8px;
+  font-size: 0.95em;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 8px rgba(73, 56, 34, 0.15);
+  overflow: hidden;
+}
+
+.sacramento-rpg .dor-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--sacramento-border);
+  transition: background 0.2s;
+}
+
+.sacramento-rpg .dor-table tr:last-child td {
+  border-bottom: none;
+}
+
+.sacramento-rpg .dor-table tr:hover td {
+  background: rgba(207, 165, 101, 0.15);
+}
+
+.sacramento-rpg .dor-table td:first-child {
+  width: 50px;
+  text-align: center;
+  font-weight: bold;
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.5em;
+  color: var(--sacramento-gold-bright);
+  background: rgba(73, 56, 34, 0.08);
+  border-right: 2px solid var(--sacramento-gold);
+}
+
+.sacramento-roll {
+  background: radial-gradient(circle at 50% 30%, #fdf9f2 0%, #f6eeda 60%, #eadcae 100%);
+  border: 2px solid rgba(73, 56, 34, 0.4);
+  border-radius: 4px;
+  padding: 12px;
+  text-align: center;
+  font-family: var(--sacramento-font);
+  color: var(--sacramento-text);
+  box-shadow: inset 0 0 15px rgba(73, 56, 34, 0.15), 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.sacramento-roll .dice-result {
+  font-family: var(--sacramento-font-heading);
+  font-size: 2.5em;
+  font-weight: bold;
+  display: block;
+  text-shadow: none !important;
+  margin: 8px 0;
+}
+
+.sacramento-roll .roll-label {
+  font-size: 0.9em;
+  color: var(--sacramento-text-dim);
+  display: block;
+}
+
+.sacramento-roll .roll-verdict {
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.2em;
+  display: block;
+  margin-top: 8px;
+  letter-spacing: 0.05em;
+}
+
+.sacramento-roll .roll-result.success .dice-result,
+.sacramento-roll .roll-result.success .roll-verdict {
+  color: var(--sacramento-green);
+}
+
+.sacramento-roll .roll-result.failure .dice-result,
+.sacramento-roll .roll-result.failure .roll-verdict {
+  color: var(--sacramento-red);
+}
+
+.sacramento-roll .damage-info {
+  font-size: 0.9em;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dotted rgba(73, 56, 34, 0.3);
+  color: var(--sacramento-gold-bright);
+}
+
+.sacramento-roll.sr-chat-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.sacramento-roll .sr-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px 8px;
+  border-bottom: 1px solid rgba(73, 56, 34, 0.25);
+  background: linear-gradient(90deg, rgba(73, 56, 34, 0.12), rgba(73, 56, 34, 0.03));
+  text-align: left;
+}
+
+.sacramento-roll .sr-card-kicker {
+  color: var(--sacramento-text-dim);
+  font-size: 0.78em;
+  font-weight: 700;
+}
+
+.sacramento-roll .sr-card-title {
+  color: var(--sacramento-gold-bright);
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.18em;
+  line-height: 1.15;
+  text-shadow: none !important;
+}
+
+.sacramento-roll.sr-chat-card .roll-result {
+  padding: 9px 12px 10px;
+}
+
+.sacramento-roll.sr-chat-card .dice-result {
+  margin: 2px 0 7px;
+  font-size: 2.35em;
+}
+
+.sacramento-roll .sr-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin: 0 auto 8px;
+}
+
+.sacramento-roll .sr-breakdown-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+  padding: 3px 7px;
+  border: 1px solid rgba(73, 56, 34, 0.25);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--sacramento-text);
+  font-size: 0.82em;
+}
+
+.sacramento-roll .sr-breakdown-label {
+  color: var(--sacramento-text-dim);
+  font-weight: 700;
+}
+
+.sacramento-roll .sr-breakdown-chip strong {
+  color: var(--sacramento-gold-bright);
+  font-weight: 800;
+}
+
+.sacramento-roll.sr-chat-card .roll-verdict {
+  margin-top: 5px;
+  letter-spacing: 0;
+}
+
+.sacramento-roll.sr-compact-card .sr-card-head {
+  padding: 7px 10px 6px;
+}
+
+.sacramento-roll.sr-compact-card .sr-card-title {
+  font-size: 1.06em;
+}
+
+.sacramento-roll.sr-compact-card .sr-card-kicker {
+  font-size: 0.72em;
+}
+
+.sacramento-roll.sr-compact-card .roll-result {
+  padding: 7px 10px 8px;
+}
+
+.sacramento-roll.sr-compact-card .dice-result {
+  margin: 0 0 4px;
+  font-size: 1.9em;
+}
+
+.sacramento-roll.sr-compact-card .roll-verdict {
+  margin-top: 3px;
+  font-size: 0.95em;
+}
+
+.sacramento-roll .sr-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px dotted rgba(73, 56, 34, 0.3);
+  background: rgba(73, 56, 34, 0.04);
+}
+
+.sacramento-roll .sr-detail {
+  display: grid;
+  grid-template-columns: minmax(88px, 0.38fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 6px 10px;
+  color: var(--sacramento-text);
+  text-align: left;
+}
+
+.sacramento-roll .sr-detail + .sr-detail {
+  border-left: 0;
+  border-top: 1px solid rgba(73, 56, 34, 0.15);
+}
+
+.sacramento-roll .sr-detail span {
+  color: var(--sacramento-text-dim);
+  font-size: 0.82em;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: normal;
+}
+
+.sacramento-roll .sr-detail strong {
+  color: var(--sacramento-gold-bright);
+  font-size: 0.92em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.sacramento-roll.sr-compact-card .sr-detail {
+  min-height: 24px;
+  padding: 5px 10px;
+}
+
+.sacramento-roll.sr-compact-card .sr-detail span {
+  font-size: 0.78em;
+}
+
+.sacramento-roll.sr-compact-card .sr-detail strong {
+  font-size: 0.9em;
+}
+
+.sacramento-roll .sr-actions {
+  display: flex;
+  gap: 6px;
+  padding: 9px 10px 10px;
+  border-top: 1px solid rgba(73, 56, 34, 0.35);
+  background: rgba(73, 56, 34, 0.06);
+}
+
+.sacramento-roll .sr-chat-action {
+  flex: 1;
+  min-height: 30px;
+  border: 1px solid rgba(73, 56, 34, 0.5);
+  border-radius: 5px;
+  background: linear-gradient(180deg, #eadcae, #d6c38a);
+  color: #2b1d11;
+  font-weight: 800;
+  cursor: pointer;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.sacramento-roll .sr-chat-action:hover {
+  border-color: rgba(73, 56, 34, 0.7);
+  background: linear-gradient(180deg, #f3e6bd, #e4d29b);
+  color: #1a120b;
+}
+
+.sacramento-roll .sr-chat-action.applied,
+.sacramento-roll .sr-chat-action:disabled {
+  cursor: default;
+  opacity: 0.6;
+  color: var(--sacramento-text-dim);
+  background: rgba(73, 56, 34, 0.1);
+  border-color: rgba(73, 56, 34, 0.2);
+  box-shadow: none;
+}
+
+.sacramento-rpg .mount-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.sacramento-rpg .mount-header h2 {
+  border: none;
+  margin: 0;
+  font-size: 3em;
+  padding: 0;
+  white-space: nowrap;
+}
+.sacramento-rpg .mount-header .name-field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sacramento-rpg .mount-header .name-field label {
+  font-family: var(--sacramento-font-heading);
+  color: var(--sacramento-gold);
+  font-size: 1.5em;
+  margin-bottom: 0;
+}
+.sacramento-rpg .mount-header .name-field input {
+  font-size: 1.5em;
+}
+
+.sacramento-rpg .mount-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.sacramento-rpg .mount-attr-box {
+  background: rgba(255, 255, 255, 0.45);
+  border: 2px solid var(--sacramento-border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: inset 0 1px 3px rgba(73, 56, 34, 0.15);
+}
+
+.sacramento-rpg .mount-attr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed var(--sacramento-border);
+  padding-bottom: 8px;
+}
+
+.sacramento-rpg .mount-attr-header label {
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.8em;
+  color: var(--sacramento-text);
+  letter-spacing: 0.05em;
+  text-shadow: none !important;
+}
+
+.sacramento-rpg .mount-attr-header input {
+  width: 60px;
+  font-size: 2em;
+  font-family: var(--sacramento-font-heading);
+  text-align: center;
+  background: var(--sacramento-bg-light);
+  border: 1px solid var(--sacramento-border);
+  border-radius: 4px;
+  color: var(--sacramento-gold-bright);
+}
+
+.sacramento-rpg .fidelidade-box {
+  background: rgba(255, 255, 255, 0.45);
+  border: 2px solid var(--sacramento-border);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: inset 0 1px 3px rgba(73, 56, 34, 0.15), 0 2px 4px rgba(73, 56, 34, 0.1);
+}
+
+.sacramento-rpg .fidelidade-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sacramento-rpg .fidelidade-header h3 {
+  border: none;
+  margin: 0;
+  font-size: 2.2em;
+}
+
+.sacramento-rpg .fidelidade-header input {
+  width: 40px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.5em;
+  background: var(--sacramento-gold);
+  color: #0d0906;
+  border: none;
+  border-radius: 4px;
+}
+
+.sacramento-rpg .fidelidade-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sacramento-rpg .fidelidade-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dotted var(--sacramento-border);
+  color: var(--sacramento-text-dim);
+  font-size: 0.9em;
+  line-height: 1.3;
+  transition: all 0.2s;
+}
+
+.sacramento-rpg .fidelidade-list li:last-child {
+  border-bottom: none;
+}
+
+.sacramento-rpg .fidelidade-list li.active {
+  color: var(--sacramento-text);
+  font-weight: bold;
+}
+
+.sacramento-rpg .fidelidade-list li .lvl {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sacramento-border);
+  color: var(--sacramento-bg);
+  border-radius: 50%;
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.1em;
+}
+
+.sacramento-rpg .fidelidade-list li.active .lvl {
+  background: var(--sacramento-gold-bright);
+  color: #000;
+  box-shadow: 0 0 8px var(--sacramento-gold);
+}
+
+.sacramento-rpg ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sacramento-rpg ::-webkit-scrollbar-track {
+  background: rgba(73, 56, 34, 0.05);
+  border-radius: 4px;
+}
+
+.sacramento-rpg ::-webkit-scrollbar-thumb {
+  background: var(--sacramento-border);
+  border-radius: 4px;
+}
+.sacramento-rpg ::-webkit-scrollbar-thumb:hover {
+  background: var(--sacramento-gold);
+}
+
+.sacramento-rpg .compact-header {
+  padding: 8px 12px;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.sacramento-rpg .header-main-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.sacramento-rpg .char-title-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.sacramento-rpg .charname {
+  flex: 0 1 320px;
+  min-width: 180px;
+  margin: 0;
+}
+
+.sacramento-rpg .charname input {
+  font-size: 1.8em;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.sacramento-rpg .concept-field {
+  flex: 1;
+  min-width: 100px;
+}
+
+.sacramento-rpg .level-field {
+  flex: 0 0 52px !important;
+  min-width: 0 !important;
+}
+
+.sacramento-rpg .xp-field {
+  flex: 0 0 60px !important;
+  min-width: 0 !important;
+}
+
+.sacramento-rpg .money-field {
+  flex: 0 0 80px !important;
+  min-width: 0 !important;
+}
+
+.sacramento-rpg .header-tracking-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.45);
+  padding: 6px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--sacramento-border);
+  border-top: none;
+  margin-top: 0;
+}
+
+.sacramento-rpg .tracking-group {
+  display: flex;
+  gap: 24px;
+}
+
+.sacramento-rpg .tracking-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sacramento-rpg .redemption-tracking {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  border-left: 1px dashed var(--sacramento-border);
+  padding-left: 16px;
+}
+
+.sacramento-rpg .trail-field select {
+  font-size: 0.9em;
+  padding: 2px 4px;
+  width: 130px;
+}
+
+.sacramento-rpg .compact-steps {
+  gap: 6px;
+}
+.sacramento-rpg .compact-steps input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+.sacramento-rpg .compact-steps span {
+  font-size: 0.9em;
+}
+
+.sacramento-rpg .sina-field {
+  max-width: 50px;
+}
+.sacramento-rpg .sina-field input {
+  font-size: 1.2em;
+  padding: 2px;
+}
+
+
+.sacramento-rpg.window-app .window-header,
+.sacramento-rpg.window-app .window-header a,
+.sacramento-rpg.window-app .window-header .header-button {
+  color: #d1c2b0 !important;
+  text-shadow: none !important;
+}
+
+.sacramento-rpg.window-app .window-header .window-title {
+  color: #f3eae3 !important;
+  text-shadow: none !important;
+}
+
+.sacramento-rpg.window-app .window-header a:hover,
+.sacramento-rpg.window-app .window-header .header-button:hover {
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+.sacramento-rpg.window-app .window-header i {
+  color: inherit !important;
+}
+
+.sacramento-rpg.window-app .window-header .roll-death {
+  color: #ff6e6e !important;
+}
+
+.sacramento-rpg.window-app .window-header .roll-death:hover {
+  color: #ff9e9e !important;
+  text-shadow: none !important;
+}
+
+
+.sacramento-rpg .panel-frame {
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(73, 56, 34, 0.45);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 10px rgba(73, 56, 34, 0.08),
+    0 4px 10px rgba(73, 56, 34, 0.08);
+}
+
+.sacramento-rpg .panel-title-bar {
+  background: linear-gradient(90deg, rgba(73, 56, 34, 0.18), rgba(73, 56, 34, 0.04));
+  border-bottom: 2px solid rgba(73, 56, 34, 0.6);
+  padding: 6px 12px;
+  min-height: 32px;
+}
+
+.sacramento-rpg .panel-title {
+  font-family: var(--sacramento-font-heading);
+  font-size: 0.9em;
+  color: #3c2f21;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-shadow: none;
+}
+
+.sacramento-rpg .panel-title i {
+  margin-right: 6px;
+  font-size: 0.85em;
+  color: #564832;
+}
+
+.sacramento-rpg .panel-body {
+  padding: 10px 14px;
+}
+
+.sacramento-rpg .panel-body.no-pad {
+  padding: 0;
+}
+
+.sacramento-rpg .attr-row {
+  display: flex;
+  gap: 6px;
+}
+
+.sacramento-rpg .attr-cell {
+  flex: 1;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(73, 56, 34, 0.3);
+  border-radius: 4px;
+  padding: 8px 4px;
+  transition: border-color 0.2s;
+}
+
+.sacramento-rpg .attr-cell:hover {
+  border-color: var(--sacramento-gold);
+}
+
+.sacramento-rpg .attr-cell label {
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--sacramento-gold);
+  cursor: pointer;
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.sacramento-rpg .attr-cell label:hover {
+  color: var(--sacramento-gold-bright);
+  text-shadow: 0 0 8px var(--sacramento-gold);
+}
+
+.sacramento-rpg .attr-cell input {
+  width: 50px;
+  text-align: center;
+  font-family: var(--sacramento-font-heading);
+  font-size: 2em;
+  color: var(--sacramento-text);
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-shadow: none !important;
+}
+
+.sacramento-rpg .attr-cell input:focus {
+  box-shadow: none;
+}
+
+.sacramento-rpg .cond-row {
+  display: flex;
+  gap: 0;
+}
+
+.sacramento-rpg .cond-cell {
+  flex: 1;
+  text-align: center;
+  padding: 8px 4px;
+}
+
+.sacramento-rpg .cond-cell:not(:last-child) {
+  border-right: 1px dashed rgba(82,59,40,0.5);
+}
+
+.sacramento-rpg .cond-cell label {
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sacramento-text-dim);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.sacramento-rpg .cond-value {
+  font-family: var(--sacramento-font-heading);
+  font-size: 2em;
+  color: var(--sacramento-gold-bright);
+  text-shadow: none !important;
+  line-height: 1;
+}
+
+.sacramento-rpg .cond-value.editable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  font-family: var(--sacramento-font-heading);
+  font-size: 2em;
+  color: var(--sacramento-gold-bright);
+  text-shadow: none !important;
+  line-height: 1;
+}
+
+.sacramento-rpg .cond-value.editable .prefix {
+  color: var(--sacramento-gold);
+  font-size: 0.7em;
+}
+
+.sacramento-rpg .cond-value.editable input {
+  width: 40px;
+  text-align: center;
+  font-family: var(--sacramento-font-heading);
+  font-size: 1em;
+  color: var(--sacramento-gold-bright);
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-shadow: none !important;
+}
+
+.sacramento-rpg .cond-value.editable input:focus {
+  box-shadow: none;
+}
+
+.sacramento-rpg .equip-table-header {
+  display: flex;
+  align-items: center;
+  background: rgba(73, 56, 34, 0.08);
+  border-bottom: 1px solid rgba(73, 56, 34, 0.3);
+  padding: 4px 12px;
+  font-family: var(--sacramento-font-heading);
+  color: var(--sacramento-text-dim);
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.sacramento-rpg .equip-table-header .eq-col-name {
+  flex: 1;
+}
+
+.sacramento-rpg .equip-table-header .eq-col-stat {
+  width: 65px;
+  text-align: center;
+}
+
+.sacramento-rpg .equip-row {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-bottom: 1px dotted rgba(82,59,40,0.35);
+  transition: background 0.2s;
+}
+
+.sacramento-rpg .equip-row:last-child {
+  border-bottom: none;
+}
+
+.sacramento-rpg .equip-row:hover {
+  background: rgba(207,165,101,0.06);
+}
+
+.sacramento-rpg .equip-row .eq-col-name {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sacramento-rpg .eq-item-img {
+  width: 28px;
+  height: 28px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 3px;
+  border: 1px solid var(--sacramento-border);
+  flex-shrink: 0;
+}
+
+.sacramento-rpg .equip-row .item-name {
+  font-size: 0.95em;
+  color: var(--sacramento-text);
+}
+
+.sacramento-rpg .equip-row .item-roll {
+  cursor: pointer;
+}
+
+.sacramento-rpg .equip-row .item-roll:hover {
+  color: var(--sacramento-gold-bright);
+  text-shadow: 0 0 4px var(--sacramento-gold);
+}
+
+.sacramento-rpg .eq-col-stat {
+  width: 65px;
+  text-align: center;
+}
+
+.sacramento-rpg .eq-badge {
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.05em;
+  color: var(--sacramento-gold-bright);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(73, 56, 34, 0.3);
+  border-radius: 4px;
+  padding: 2px 6px;
+  display: inline-block;
+}
+
+.sacramento-rpg .equip-columns-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: start;
+}
+
+.sacramento-rpg .equip-columns-grid .panel-frame {
+  margin-bottom: 0;
+}
+
+.sacramento-rpg .ante-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.sacramento-rpg .ante-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(73, 56, 34, 0.3);
+  border-left: 3px solid var(--sacramento-gold);
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.sacramento-rpg .ante-cell:hover {
+  background: rgba(255, 255, 255, 0.7);
+  border-left-color: var(--sacramento-gold-bright);
+  transform: translateX(2px);
+}
+
+.sacramento-rpg .ante-cell label {
+  flex: 1;
+  font-family: var(--sacramento-font-heading);
+  font-size: 0.9em;
+  color: var(--sacramento-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.sacramento-rpg .ante-cell label:hover {
+  color: var(--sacramento-gold-bright);
+  text-shadow: 0 0 6px var(--sacramento-gold);
+}
+
+.sacramento-rpg .ante-cell input {
+  width: 36px;
+  height: 28px;
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.3em;
+  color: #1a120b;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(73, 56, 34, 0.4);
+  border-radius: 4px;
+  text-align: center;
+  box-shadow: inset 0 1px 2px rgba(73, 56, 34, 0.15);
+  transition: background 0.2s;
+}
+
+.sacramento-rpg .ante-cell input:focus {
+  background: var(--sacramento-gold-bright);
+  outline: none;
+}
+
+.sacramento-rpg .sheet-body h2 {
+  margin: 10px 0 10px;
+  font-size: 1.4em;
+}
+
+.sacramento-rpg .combat-stats-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.sacramento-rpg .combat-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(73, 56, 34, 0.3);
+  border-radius: 4px;
+  padding: 8px 4px;
+  transition: border-color 0.2s;
+}
+
+.sacramento-rpg .combat-stat:hover {
+  border-color: var(--sacramento-gold);
+}
+
+.sacramento-rpg .combat-stat-value {
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.8em;
+  color: var(--sacramento-gold-bright);
+  line-height: 1;
+  text-shadow: none !important;
+}
+
+.sacramento-rpg .combat-stat-label {
+  font-size: 0.65em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sacramento-text-dim);
+  margin-top: 4px;
+}
+
+.sacramento-rpg .combat-stat.vida-stat {
+  border-color: rgba(140,30,30,0.6);
+}
+.sacramento-rpg .combat-stat.vida-stat .combat-stat-value {
+  color: var(--sacramento-red-bright);
+}
+
+.sacramento-rpg .combat-stat.dor-stat {
+  border-color: rgba(180,150,80,0.5);
+}
+
+.sacramento-rpg .ref-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.sacramento-rpg .ref-row {
+  display: flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-bottom: 1px dotted rgba(82,59,40,0.3);
+  transition: background 0.2s;
+}
+
+.sacramento-rpg .ref-row:last-child {
+  border-bottom: none;
+}
+
+.sacramento-rpg .ref-row:hover {
+  background: rgba(207,165,101,0.06);
+}
+
+.sacramento-rpg .ref-action {
+  flex: 1;
+  font-size: 0.88em;
+  color: var(--sacramento-text);
+}
+
+.sacramento-rpg .ref-action i {
+  width: 18px;
+  text-align: center;
+  color: var(--sacramento-gold);
+  margin-right: 6px;
+  font-size: 0.85em;
+}
+
+.sacramento-rpg .ref-cost {
+  font-family: var(--sacramento-font-heading);
+  font-size: 0.85em;
+  color: var(--sacramento-gold-bright);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(73, 56, 34, 0.3);
+  border-radius: 3px;
+  padding: 1px 8px;
+  text-align: center;
+  min-width: 60px;
+}
+
+.sacramento-rpg .ref-num {
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.1em;
+  color: var(--sacramento-gold-bright);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(73, 56, 34, 0.08);
+  border: 1px solid rgba(73, 56, 34, 0.3);
+  border-radius: 50%;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.sacramento-rpg .ref-effect {
+  flex: 1;
+  font-size: 0.85em;
+  color: var(--sacramento-text);
+}
+
+.sacramento-rpg .empty-panel {
+  text-align: center;
+  color: var(--sacramento-text-dim);
+  font-style: italic;
+  font-size: 0.85em;
+  padding: 14px;
+  margin: 0;
+}
+
+.sacramento-rpg .panel-add-btn {
+  float: right;
+  color: var(--sacramento-gold);
+  cursor: pointer;
+  font-size: 0.8em;
+  transition: all 0.2s;
+}
+
+.sacramento-rpg .panel-add-btn:hover {
+  color: var(--sacramento-gold-bright);
+  text-shadow: 0 0 6px var(--sacramento-gold);
+}
+
+.sacramento-rpg .item-controls-inline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+  padding-left: 8px;
+}
+
+.sacramento-rpg .item-controls-inline a {
+  color: var(--sacramento-text-dim);
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.sacramento-rpg .item-controls-inline a:hover {
+  color: var(--sacramento-gold-bright);
+}
+
+.sacramento-rpg .inv-add-btn {
+  margin-left: auto;
+  color: var(--sacramento-gold);
+  cursor: pointer;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(73, 56, 34, 0.4);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.45);
+  font-size: 0.75em;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.sacramento-rpg .inv-add-btn:hover {
+  color: var(--sacramento-gold-bright);
+  border-color: var(--sacramento-gold);
+  background: rgba(207,165,101,0.12);
+  box-shadow: 0 0 6px rgba(207,165,101,0.3);
+}
+
+.sacramento-rpg .inv-header-row {
+  display: flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-bottom: 1px solid rgba(73, 56, 34, 0.3);
+  background: rgba(73, 56, 34, 0.08);
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--sacramento-text-dim);
+  gap: 6px;
+}
+
+.sacramento-rpg .inv-row {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  gap: 6px;
+  border-bottom: 1px solid rgba(82,59,40,0.15);
+  transition: background 0.18s;
+}
+
+.sacramento-rpg .inv-row:last-child {
+  border-bottom: none;
+}
+
+.sacramento-rpg .inv-row:hover {
+  background: rgba(207,165,101,0.06);
+}
+
+.sacramento-rpg .inv-row.inv-equipped {
+  background: rgba(207,165,101,0.07);
+  border-left: 2px solid var(--sacramento-gold);
+  padding-left: 8px;
+}
+
+.sacramento-rpg .inv-col-img {
+  width: 28px;
+  flex-shrink: 0;
+}
+
+.sacramento-rpg .inv-col-name {
+  flex: 1;
+  font-size: 0.9em;
+  color: var(--sacramento-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.sacramento-rpg .inv-col-badge {
+  width: 44px;
+  text-align: center;
+  flex-shrink: 0;
+  font-size: 0.72em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sacramento-text-dim);
+}
+
+.sacramento-rpg .inv-col-equip {
+  width: 24px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.sacramento-rpg .inv-col-ctrl {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sacramento-rpg .inv-item-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  background-size: cover;
+  background-position: center;
+  background-color: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(73, 56, 34, 0.3);
+}
+
+.sacramento-rpg .inv-col-name.item-roll {
+  cursor: pointer;
+  color: var(--sacramento-text);
+  transition: color 0.2s;
+}
+
+.sacramento-rpg .inv-col-name.item-roll:hover {
+  color: var(--sacramento-gold-bright);
+}
+
+.sacramento-rpg .inv-badge {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(73, 56, 34, 0.3);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-family: var(--sacramento-font-heading);
+  font-size: 0.8em;
+  color: var(--sacramento-gold-bright);
+  text-align: center;
+}
+
+.sacramento-rpg .inv-badge.inv-ammo {
+  border-color: rgba(200,170,100,0.5);
+  color: var(--sacramento-gold-bright);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sacramento-rpg .item-reload {
+  color: var(--sacramento-gold);
+  font-size: 0.9em;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.sacramento-rpg .item-reload:hover {
+  opacity: 1;
+  transform: rotate(30deg);
+}
+
+.sacramento-rpg .mount-roll {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.sacramento-rpg .mount-roll:hover {
+  color: var(--sacramento-gold-bright);
+}
+
+.sacramento-rpg .mount-roll i {
+  font-size: 0.85em;
+  margin-left: 4px;
+  opacity: 0.7;
+}
+
+.sacramento-rpg .inv-badge.inv-melee {
+  color: var(--sacramento-text-dim);
+  font-size: 0.75em;
+}
+
+.sacramento-rpg .inv-badge.inv-qty {
+  color: var(--sacramento-text-dim);
+}
+
+.sacramento-rpg .inv-badge.inv-limit {
+  color: var(--sacramento-text-dim);
+}
+
+.sacramento-rpg .inv-equip-btn {
+  font-size: 0.9em;
+  color: var(--sacramento-text-dim);
+  cursor: pointer;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.sacramento-rpg .inv-equip-btn:hover {
+  color: var(--sacramento-gold);
+}
+
+.sacramento-rpg .inv-equip-btn.equipped {
+  color: var(--sacramento-gold-bright);
+  text-shadow: 0 0 6px rgba(207,165,101,0.5);
+}
+
+.sacramento-rpg .inv-col-ctrl a {
+  font-size: 0.8em;
+  color: var(--sacramento-text-dim);
+  cursor: pointer;
+  transition: color 0.18s;
+  opacity: 0;
+}
+
+.sacramento-rpg .inv-row:hover .inv-col-ctrl a {
+  opacity: 1;
+}
+
+.sacramento-rpg .inv-col-ctrl a:hover {
+  color: var(--sacramento-gold-bright);
+}
+
+.sacramento-rpg .mount-name-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.sacramento-rpg .mount-field-label {
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sacramento-text-dim);
+}
+
+.sacramento-rpg .mount-name-field input[type="text"] {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(73, 56, 34, 0.4);
+  border-radius: 4px;
+  color: var(--sacramento-text);
+  padding: 6px 10px;
+  font-family: var(--sacramento-font-body);
+  font-size: 1.05em;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.sacramento-rpg .mount-name-field input[type="text"]:focus {
+  outline: none;
+  border-color: var(--sacramento-gold);
+}
+
+.sacramento-rpg .mount-attrs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sacramento-rpg .mount-attr-card {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(73, 56, 34, 0.35);
+  border-radius: 6px;
+  padding: 10px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.sacramento-rpg .mount-attr-value {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sacramento-rpg .mount-attr-value input[type="number"] {
+  width: 52px;
+  height: 52px;
+  text-align: center;
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.6em;
+  font-weight: bold;
+  color: var(--sacramento-gold-bright);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(73, 56, 34, 0.4);
+  border-radius: 50%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sacramento-rpg .mount-attr-value input[type="number"]:focus {
+  outline: none;
+  border-color: var(--sacramento-gold);
+  box-shadow: 0 0 8px rgba(207,165,101,0.3);
+}
+
+.sacramento-rpg .mount-attr-name {
+  font-size: 0.92em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sacramento-gold);
+  font-family: var(--sacramento-font-heading);
+}
+
+.sacramento-rpg .mount-attr-hint {
+  font-size: 0.93em;
+  color: var(--sacramento-text);
+  font-style: italic;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.sacramento-rpg .mount-trackers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sacramento-rpg .mount-tracker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sacramento-rpg .mount-tracker-label {
+  font-size: 1em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sacramento-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 130px;
+}
+
+.sacramento-rpg .mount-tracker-label .tracker-count {
+  font-size: 0.9em;
+  color: var(--sacramento-text-dim);
+  opacity: 0.8;
+}
+
+.sacramento-rpg .fidelidade-input-badge {
+  margin-left: auto;
+}
+
+.sacramento-rpg .fidelidade-input-badge input[type="number"] {
+  width: 36px;
+  height: 26px;
+  text-align: center;
+  font-family: var(--sacramento-font-heading);
+  font-size: 1em;
+  font-weight: bold;
+  color: var(--sacramento-gold-bright);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(73, 56, 34, 0.4);
+  border-radius: 4px;
+}
+
+.sacramento-rpg .fidelidade-list-new {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sacramento-rpg .fid-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(82,59,40,0.15);
+  transition: background 0.18s;
+}
+
+.sacramento-rpg .fid-row:last-child {
+  border-bottom: none;
+}
+
+.sacramento-rpg .fid-num {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--sacramento-font-heading);
+  font-size: 0.95em;
+  font-weight: bold;
+  color: var(--sacramento-text-dim);
+  background: rgba(73, 56, 34, 0.08);
+  border: 1px solid rgba(73, 56, 34, 0.35);
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.sacramento-rpg .fid-text {
+  font-size: 0.98em;
+  color: var(--sacramento-text-dim);
+  line-height: 1.5;
+  transition: color 0.2s;
+}
+
+.sacramento-rpg .fid-row.fid-active {
+  background: rgba(207,165,101,0.07);
+}
+
+.sacramento-rpg .fid-row.fid-active .fid-num {
+  color: var(--sacramento-gold-bright);
+  border-color: var(--sacramento-gold);
+  background: rgba(207,165,101,0.15);
+  box-shadow: 0 0 6px rgba(207,165,101,0.3);
+}
+
+.sacramento-rpg .fid-row.fid-active .fid-text {
+  color: var(--sacramento-text);
+}
+
+.sacramento-rpg .bio-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.sacramento-rpg .bio-editor-body {
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sacramento-rpg .bio-editor-body .editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 0 0 6px 6px;
+  overflow: hidden;
+}
+
+.sacramento-rpg .bio-editor-body .editor-toolbar,
+.sacramento-rpg .bio-editor-body .prosemirror-toolbar {
+  background: rgba(73, 56, 34, 0.08);
+  border-bottom: 1px solid rgba(73, 56, 34, 0.3);
+  padding: 4px 10px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.sacramento-rpg .bio-editor-body .editor-toolbar button:hover,
+.sacramento-rpg .bio-editor-body .prosemirror-toolbar button:hover {
+  color: var(--sacramento-gold-bright);
+  background: rgba(207,165,101,0.1);
+}
+
+.sacramento-rpg .bio-editor-body .editor-content,
+.sacramento-rpg .bio-editor-body .ProseMirror {
+  flex: 1;
+  min-height: 380px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--sacramento-text);
+  font-family: var(--sacramento-font-body);
+  font-size: 0.97em;
+  line-height: 1.75;
+  outline: none;
+}
+
+.sacramento-rpg .bio-editor-body .editor-content p,
+.sacramento-rpg .bio-editor-body .ProseMirror p {
+  margin-bottom: 0.8em;
+}
+
+.sacramento-rpg .bio-editor-body .editor-content h1,
+.sacramento-rpg .bio-editor-body .editor-content h2,
+.sacramento-rpg .bio-editor-body .editor-content h3,
+.sacramento-rpg .bio-editor-body .ProseMirror h1,
+.sacramento-rpg .bio-editor-body .ProseMirror h2,
+.sacramento-rpg .bio-editor-body .ProseMirror h3 {
+  color: var(--sacramento-gold);
+  font-family: var(--sacramento-font-heading);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5em;
+}
+
+
+.sacramento-rpg.sheet {
+  --sacramento-bg: #f6eeda;
+  --sacramento-bg-light: #fdf9f2;
+  --sacramento-bg-card: rgba(255, 255, 255, 0.22);
+  --sacramento-border: rgba(73, 56, 34, 0.4);
+  --sacramento-gold: #6c593f;
+  --sacramento-gold-bright: #4e3c29;
+  --sacramento-text: #2b1d11;
+  --sacramento-text-dim: #766246;
+  --sacramento-red: #9e2a2a;
+  --sacramento-red-bright: #cc3c3c;
+  --sacramento-green: #3f7a2f;
+  --sacramento-blue: #3b5f94;
+  --sacramento-dor: #a66a2e;
+  --sacramento-shadow: rgba(73, 56, 34, 0.15);
+}
+
+.sacramento-rpg.sheet .window-content {
+  position: relative;
+  padding: 10px;
+  background:
+    radial-gradient(circle at 50% 30%, #fdf9f2 0%, #f6eeda 60%, #eadcae 100%);
+  box-shadow: inset 0 0 30px rgba(73, 56, 34, 0.28);
+  border: 1px solid rgba(73, 56, 34, 0.25);
+}
+
+.sacramento-rpg.sheet .window-content::before {
+  display: none;
+}
+
+.sacramento-rpg .sheet-header {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  border-bottom: 2px solid rgba(73, 56, 34, 0.25);
+  border-radius: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(73, 56, 34, 0.05), transparent 80%);
+  box-shadow: none;
+  padding: 14px 10px;
+}
+
+.sacramento-rpg .sheet-header::after {
+  display: none;
+}
+
+.sacramento-rpg .compact-header {
+  min-height: 128px;
+}
+
+.sacramento-rpg .profile-wrapper,
+.sacramento-rpg .npc-profile {
+  isolation: isolate;
+}
+
+.sacramento-rpg .profile-img {
+  border-radius: 6px;
+  border: 2px solid rgba(73, 56, 34, 0.5);
+  outline: 1px solid rgba(73, 56, 34, 0.4);
+  box-shadow:
+    inset 0 0 8px rgba(73, 56, 34, 0.15),
+    0 4px 10px rgba(73, 56, 34, 0.2);
+}
+
+.sacramento-rpg .profile-decoration {
+  border-radius: 0;
+  transform: rotate(-8deg);
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+CiAgPGRlZnM+CiAgICA8IS0tIFJpY2ggYnJhc3MvZ29sZCBncmFkaWVudCAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZC1ncmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZTY5OSIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIzNSUiIHN0b3AtY29sb3I9IiNkNGFmMzciIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iNzAlIiBzdG9wLWNvbG9yPSIjYWE4MDEwIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM1YTQwMDUiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPCEtLSBTdWJ0bGUgZHJvcCBzaGFkb3cgZm9yIHRoZSBzdGFyIGVsZW1lbnRzIHRvIGdpdmUgZGVwdGggLS0+CiAgICA8ZmlsdGVyIGlkPSJzaGFkb3ciIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE0MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIxLjUiIGR5PSIyIiBzdGREZXZpYXRpb249IjEuNSIgZmxvb2QtY29sb3I9IiMwMDAwMDAiIGZsb29kLW9wYWNpdHk9IjAuNSIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIAogIDxnIGZpbHRlcj0idXJsKCNzaGFkb3cpIj4KICAgIDwhLS0gNi1wb2ludGVkIHN0YXIgcGF0aCAtLT4KICAgIDwhLS0gVGlwczogKDUwLDkpLCAoODUuNSwyOS41KSwgKDg1LjUsNzAuNSksICg1MCw5MSksICgxNC41LDcwLjUpLCAoMTQuNSwyOS41KSAtLT4KICAgIDwhLS0gSW5uZXI6ICg1MCwzMiksICg2OSw0MSksICg2OSw1OSksICg1MCw2OCksICgzMSw1OSksICgzMSw0MSkgLS0+CiAgICA8cGF0aCBkPSJNIDUwIDkgCiAgICAgICAgICAgICBMIDU5IDM0IAogICAgICAgICAgICAgTCA4NS41IDI5LjUgCiAgICAgICAgICAgICBMIDY4IDUwIAogICAgICAgICAgICAgTCA4NS41IDcwLjUgCiAgICAgICAgICAgICBMIDU5IDY2IAogICAgICAgICAgICAgTCA1MCA5MSAKICAgICAgICAgICAgIEwgNDEgNjYgCiAgICAgICAgICAgICBMIDE0LjUgNzAuNSAKICAgICAgICAgICAgIEwgMzIgNTAgCiAgICAgICAgICAgICBMIDE0LjUgMjkuNSAKICAgICAgICAgICAgIEwgNDEgMzQgWiIgCiAgICAgICAgICBmaWxsPSJ1cmwoI2dvbGQtZ3JhZCkiIAogICAgICAgICAgc3Ryb2tlPSIjM2QyYzA0IiAKICAgICAgICAgIHN0cm9rZS13aWR0aD0iMi41IiAKICAgICAgICAgIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CiAgICAgICAgICAKICAgIDwhLS0gQmFsbCB0aXBzIChjbGFzc2ljIFdpbGQgV2VzdCBzaGVyaWZmIGJhZGdlIHN0eWxlKSAtLT4KICAgIDxjaXJjbGUgY3g9IjUwIiBjeT0iOSIgcj0iNiIgZmlsbD0idXJsKCNnb2xkLWdyYWQpIiBzdHJva2U9IiMzZDJjMDQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxjaXJjbGUgY3g9Ijg1LjUiIGN5PSIyOS41IiByPSI2IiBmaWxsPSJ1cmwoI2dvbGQtZ3JhZCkiIHN0cm9rZT0iIzNkMmMwNCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogICAgPGNpcmNsZSBjeD0iODUuNSIgY3k9IjcwLjUiIHI9IjYiIGZpbGw9InVybCgjZ29sZC1ncmFkKSIgc3Ryb2tlPSIjM2QyYzA0IiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjkxIiByPSI2IiBmaWxsPSJ1cmwoI2dvbGQtZ3JhZCkiIHN0cm9rZT0iIzNkMmMwNCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogICAgPGNpcmNsZSBjeD0iMTQuNSIgY3k9IjcwLjUiIHI9IjYiIGZpbGw9InVybCgjZ29sZC1ncmFkKSIgc3Ryb2tlPSIjM2QyYzA0IiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8Y2lyY2xlIGN4PSIxNC41IiBjeT0iMjkuNSIgcj0iNiIgZmlsbD0idXJsKCNnb2xkLWdyYWQpIiBzdHJva2U9IiMzZDJjMDQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIAogICAgPCEtLSBDZW50cmFsIGVuZ3JhdmVkIHJpbmcgLS0+CiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSIxNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2QyYzA0IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWRhc2hhcnJheT0iMi41IDIiIC8+CiAgICAKICAgIDwhLS0gU21hbGwgNS1wb2ludGVkIHN0YXIgaW4gdGhlIGNlbnRlciAtLT4KICAgIDxwb2x5Z29uIHBvaW50cz0iNTAsNDAgNTIuNSw0NS41IDU4LjUsNDYuNSA1NCw1MC41IDU1LjUsNTYuNSA1MCw1My41IDQ0LjUsNTYuNSA0Niw1MC41IDQxLjUsNDYuNSA0Ny41LDQ1LjUiIGZpbGw9IiMzZDJjMDQiIC8+CiAgPC9nPgo8L3N2Zz4=") no-repeat center center !important;
+  background-size: contain !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: 38px !important;
+  height: 38px !important;
+  bottom: -6px !important;
+  right: -6px !important;
+}
+
+.sacramento-rpg .profile-decoration::after {
+  content: "" !important;
+  display: none !important;
+}
+
+.sacramento-rpg .header-main-info,
+.sacramento-rpg .header-fields {
+  position: relative;
+  z-index: 1;
+}
+
+.sacramento-rpg .char-title-row {
+  gap: 10px;
+}
+
+.sacramento-rpg .charname input {
+  letter-spacing: 0;
+  color: #1a120b;
+  text-shadow: none;
+}
+
+.sacramento-rpg .field label,
+.sacramento-rpg .mount-field-label,
+.sacramento-rpg .form-group label {
+  letter-spacing: 0.12em;
+  color: var(--sacramento-text-dim);
+}
+
+.sacramento-rpg input[type="text"],
+.sacramento-rpg input[type="number"],
+.sacramento-rpg select,
+.sacramento-rpg textarea {
+  min-height: 28px;
+  background: rgba(255, 255, 255, 0.5);
+  color: #1a120b;
+  border: 1px solid rgba(73, 56, 34, 0.4);
+  box-shadow: inset 0 1px 3px rgba(73, 56, 34, 0.1);
+}
+
+.sacramento-rpg input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(73, 56, 34, 0.4);
+  border-radius: 3px;
+  box-shadow: inset 0 1px 3px rgba(73, 56, 34, 0.1);
+  cursor: pointer;
+  position: relative;
+  margin: 0;
+  vertical-align: middle;
+  transition: all 0.2s ease;
+}
+
+.sacramento-rpg input[type="checkbox"]:hover {
+  border-color: #564832;
+}
+
+.sacramento-rpg input[type="checkbox"]:checked {
+  background-color: #cc3c3c;
+  border-color: #3c2f21;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M3 7l3 3 5-5'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 80%;
+  box-shadow: inset 0 -1px 3px rgba(0,0,0,0.3);
+}
+
+.sacramento-rpg .tracking-box,
+.sacramento-rpg .redemption-tracking {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(73, 56, 34, 0.35);
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+
+.sacramento-rpg .tracking-box label {
+  color: #2b1d11;
+}
+
+.sacramento-rpg .circle-tracker .circle {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(73, 56, 34, 0.4);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+}
+
+.sacramento-rpg .circle-tracker .circle.filled {
+  background:
+    radial-gradient(circle at 35% 28%, #ff8a75, #9e2a2a 70%);
+  border-color: #7a2020;
+  box-shadow: 0 0 6px rgba(158, 42, 42, 0.45), inset 0 -2px 4px rgba(0,0,0,0.3);
+}
+
+.sacramento-rpg .condition.dor .circle.filled,
+.sacramento-rpg .mount-tracker-row:first-child .circle.filled {
+  background:
+    radial-gradient(circle at 35% 28%, #ffd48d, #a66a2e 72%);
+  border-color: #7a5020;
+  box-shadow: 0 0 6px rgba(166, 106, 46, 0.45), inset 0 -2px 4px rgba(0,0,0,0.3);
+}
+
+
+.sacramento-rpg .sheet-tabs {
+  gap: 6px;
+  padding: 0 3px;
+  border-bottom: 2px solid rgba(73, 56, 34, 0.3);
+}
+
+.sacramento-rpg .sheet-tabs .item {
+  border-radius: 6px 6px 0 0;
+  background: rgba(73, 56, 34, 0.08);
+  border: 1px solid rgba(73, 56, 34, 0.42);
+  color: #766246;
+}
+
+.sacramento-rpg .sheet-tabs .item.active {
+  background: linear-gradient(180deg, #eadcae, #d6c38a) !important;
+  border-color: rgba(73, 56, 34, 0.5) !important;
+  color: #2b1d11 !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.5), 0 2px 4px rgba(73, 56, 34, 0.1) !important;
+}
+
+.sacramento-rpg .sheet-tabs .item.active::after {
+  background: #d6c38a !important;
+}
+
+.sacramento-rpg .sheet-body {
+  border: none;
+  border-radius: 6px;
+  box-shadow: none;
+  background: transparent;
+}
+
+
+.sacramento-rpg .panel-frame {
+  border-radius: 8px;
+  border: 1px solid rgba(73, 56, 34, 0.45);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 0 10px rgba(73, 56, 34, 0.08),
+    0 4px 10px rgba(73, 56, 34, 0.08);
+}
+
+.sacramento-rpg .panel-title-bar {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: linear-gradient(90deg, rgba(73, 56, 34, 0.18), rgba(73, 56, 34, 0.04));
+  border-bottom: 2px solid rgba(73, 56, 34, 0.6);
+  padding: 6px 12px;
+}
+
+.sacramento-rpg .panel-title-bar .panel-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sacramento-rpg .panel-title {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  color: #3c2f21;
+  text-shadow: none;
+}
+
+.sacramento-rpg .panel-title i {
+  color: #564832;
+}
+
+.sacramento-rpg .panel-body {
+  background: transparent;
+}
+
+.sacramento-rpg .attr-cell {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(73, 56, 34, 0.3);
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(73, 56, 34, 0.04);
+  transition: all 0.2s ease;
+}
+
+.sacramento-rpg .attr-cell:hover {
+  border-color: rgba(73, 56, 34, 0.5);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.sacramento-rpg .attr-cell input,
+.sacramento-rpg .cond-value,
+.sacramento-rpg .derived-value {
+  color: #1a120b;
+  font-weight: 700;
+}
+
+.sacramento-rpg .cond-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(82px, 1fr));
+}
+
+.sacramento-rpg .cond-cell {
+  min-width: 0;
+}
+
+.sacramento-rpg .cond-value.editable input {
+  width: 48px;
+}
+
+.sacramento-rpg .ante-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sacramento-rpg .ante-cell {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(73, 56, 34, 0.3);
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(73, 56, 34, 0.04);
+  transition: all 0.2s ease;
+}
+
+.sacramento-rpg .ante-cell:hover {
+  border-color: rgba(73, 56, 34, 0.5);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.sacramento-rpg .equip-row,
+.sacramento-rpg .inv-row,
+.sacramento-rpg .ref-row {
+  min-height: 34px;
+}
+
+.sacramento-rpg .equip-row:hover,
+.sacramento-rpg .inv-row:hover,
+.sacramento-rpg .ref-row:hover {
+  background: rgba(73, 56, 34, 0.06);
+}
+
+.sacramento-rpg .inv-row.inv-equipped {
+  background: linear-gradient(90deg, rgba(63, 122, 47, 0.1), rgba(73, 56, 34, 0.04));
+  border-left-color: #3f7a2f;
+}
+
+.sacramento-rpg .eq-badge,
+.sacramento-rpg .inv-badge,
+.sacramento-rpg .ref-cost {
+  border-color: rgba(73, 56, 34, 0.3);
+  background: rgba(73, 56, 34, 0.08);
+  color: #493822;
+}
+
+.sacramento-rpg .inv-add-btn {
+  border-radius: 6px;
+  background: rgba(73, 56, 34, 0.08);
+  border: 1px solid rgba(73, 56, 34, 0.3);
+  color: #766246;
+  transition: all 0.2s ease;
+}
+
+.sacramento-rpg .inv-add-btn:hover {
+  background: rgba(63, 122, 47, 0.12);
+  border-color: rgba(63, 122, 47, 0.4);
+  color: #2d6620;
+}
+
+.sacramento-rpg .mount-attr-card,
+.sacramento-rpg .npc-stat {
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(73, 56, 34, 0.3);
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(73, 56, 34, 0.04);
+}
+
+.sacramento-rpg .npc-stat-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 10px;
+}
+
+.sacramento-rpg .npc-stat {
+  min-height: 82px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.sacramento-rpg .npc-stat label {
+  font-size: 0.72em;
+  color: var(--sacramento-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.sacramento-rpg .npc-stat.life-stat {
+  align-items: stretch;
+}
+
+.sacramento-rpg .npc-stat.life-stat .circle-tracker {
+  justify-content: center;
+}
+
+.sacramento-rpg .actions-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 12px;
+}
+
+.sacramento-rpg .actions-bar button {
+  width: auto;
+  min-width: 118px;
+  border: 1px solid rgba(73, 56, 34, 0.5);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #eadcae, #d6c38a);
+  color: #2b1d11;
+  font-family: var(--sacramento-font-heading);
+  letter-spacing: 0;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.5), 0 2px 4px rgba(73, 56, 34, 0.1);
+  transition: all 0.2s ease;
+}
+
+.sacramento-rpg .actions-bar button:hover {
+  background: linear-gradient(180deg, #f3e6bd, #e4d29b);
+  border-color: rgba(73, 56, 34, 0.7);
+  color: #1a120b;
+  box-shadow: 0 4px 8px rgba(73, 56, 34, 0.2);
+}
+
+.sacramento-rpg .item-header .profile-img {
+  border-radius: 5px;
+}
+
+.sacramento-rpg .item-type-label {
+  display: inline-flex;
+  width: fit-content;
+  padding: 3px 9px;
+  border: 1px solid rgba(73, 56, 34, 0.25);
+  border-radius: 999px;
+  color: var(--sacramento-gold-bright);
+  background: rgba(73, 56, 34, 0.08);
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  font-size: 0.74em;
+}
+
+.sacramento-rpg .item-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.sacramento-rpg .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.sacramento-rpg .form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.sacramento-rpg .form-group.toggle-form {
+  align-items: flex-start;
+}
+
+.sacramento-rpg .uses-field {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+}
+
+.sacramento-rpg .uses-field label {
+  grid-column: 1 / -1;
+}
+
+.sacramento-rpg .bio-editor-body .editor,
+.sacramento-rpg .bio-editor-body .ProseMirror {
+  background: rgba(255, 255, 255, 0.5);
+  color: #2b1d11;
+}
+
+.sacramento-rpg .sacramento-roll,
+.sacramento-roll {
+  border-radius: 8px;
+  border: 1px solid rgba(73, 56, 34, 0.45);
+  box-shadow: inset 0 0 10px rgba(73, 56, 34, 0.08), 0 4px 10px rgba(73, 56, 34, 0.08);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sacramento-roll .roll-result {
+  text-align: center;
+}
+
+.sacramento-roll .roll-verdict.success,
+.sacramento-roll .roll-result.success .roll-verdict,
+.sacramento-roll .roll-result.success .dice-result {
+  color: #83c76b;
+}
+
+.sacramento-roll .roll-verdict.failure,
+.sacramento-roll .roll-result.failure .roll-verdict,
+.sacramento-roll .roll-result.failure .dice-result {
+  color: #ff7568;
+}
+
+.sacramento-rpg .compact-header {
+  min-height: 0;
+  align-items: flex-start;
+}
+
+.sacramento-rpg .header-main-info {
+  min-width: 0;
+}
+
+.sacramento-rpg .header-tracking-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+  padding: 6px 10px;
+  background: transparent !important;
+  border: none !important;
+}
+
+.sacramento-rpg .tracking-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(136px, 1fr));
+  gap: 8px;
+}
+
+.sacramento-rpg .tracking-box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  min-height: 38px;
+  padding: 6px 8px;
+}
+
+.sacramento-rpg .tracking-box label {
+  margin: 0;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.sacramento-rpg .tracking-box .circle-tracker {
+  margin: 0;
+  gap: 5px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+}
+
+.sacramento-rpg .tracking-box .circle-tracker .circle {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.sacramento-rpg .redemption-tracking {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) auto minmax(54px, auto);
+  align-items: center;
+  gap: 10px;
+  padding: 6px 9px;
+}
+
+.sacramento-rpg .redemption-panel .panel-body {
+  padding: 10px;
+}
+
+.sacramento-rpg .redemption-panel .redemption-tracking {
+  grid-template-columns: minmax(180px, 1fr) auto minmax(64px, auto);
+  border-left: 1px solid rgba(107, 74, 48, 0.55);
+}
+
+.sacramento-rpg .redemption-panel .trail-field select {
+  width: 100%;
+  min-width: 160px;
+}
+
+.sacramento-rpg .npc-stat-grid {
+  grid-template-columns: 1.25fr 1fr repeat(3, minmax(82px, 0.85fr));
+}
+
+.sacramento-rpg .npc-stat.dor-stat .circle-tracker,
+.sacramento-rpg .npc-stat.life-stat .circle-tracker {
+  justify-content: center;
+}
+
+.sacramento-rpg .compact-steps {
+  gap: 7px;
+}
+
+.sacramento-rpg .redemption-steps.compact-steps input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+}
+
+.sacramento-rpg .redemption-steps input[type="checkbox"] {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 2px solid rgba(73, 56, 34, 0.4) !important;
+  box-shadow: inset 0 1px 3px rgba(73, 56, 34, 0.15) !important;
+}
+
+.sacramento-rpg .redemption-steps input[type="checkbox"]:hover {
+  border-color: var(--sacramento-gold-bright) !important;
+}
+
+.sacramento-rpg .redemption-steps input[type="checkbox"]:checked {
+  background: radial-gradient(circle at 35% 28%, #ff8a75, #9e2a2a 70%) !important;
+  border-color: #7a2020 !important;
+  box-shadow: 0 0 6px rgba(158, 42, 42, 0.35), inset 0 -2px 4px rgba(0,0,0,0.2) !important;
+}
+
+.sacramento-rpg .redemption-steps input[type="checkbox"]:checked::before,
+.sacramento-rpg .redemption-steps input[type="checkbox"]:checked::after {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.sacramento-rpg .redemption-steps .step span,
+.sacramento-rpg .compact-steps span {
+  color: var(--sacramento-text) !important;
+  text-shadow: none !important;
+}
+
+
+
+.sacramento-rpg:not(.item) .bio-editor-body .editor-content,
+.sacramento-rpg:not(.item) .bio-editor-body .ProseMirror {
+  background: rgba(255, 255, 255, 0.5);
+  color: #2b1d11 !important;
+  caret-color: #564832;
+}
+
+.sacramento-rpg:not(.item) .bio-editor-body .editor-content p,
+.sacramento-rpg:not(.item) .bio-editor-body .editor-content li,
+.sacramento-rpg:not(.item) .bio-editor-body .editor-content span,
+.sacramento-rpg:not(.item) .bio-editor-body .ProseMirror p,
+.sacramento-rpg:not(.item) .bio-editor-body .ProseMirror li,
+.sacramento-rpg:not(.item) .bio-editor-body .ProseMirror span {
+  color: #2b1d11 !important;
+}
+
+.sacramento-rpg:not(.item) .bio-editor-body .editor-content h1,
+.sacramento-rpg:not(.item) .bio-editor-body .editor-content h2,
+.sacramento-rpg:not(.item) .bio-editor-body .editor-content h3,
+.sacramento-rpg:not(.item) .bio-editor-body .ProseMirror h1,
+.sacramento-rpg:not(.item) .bio-editor-body .ProseMirror h2,
+.sacramento-rpg:not(.item) .bio-editor-body .ProseMirror h3 {
+  color: #3c2f21 !important;
+}
+
+.sacramento-rpg.npc-threat-sheet {
+  min-width: 640px;
+}
+
+.sacramento-rpg.npc-threat-sheet input,
+.sacramento-rpg.npc-threat-sheet select {
+  width: 100%;
+  min-width: 0;
+}
+
+
+
+.sacramento-rpg.item {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  min-width: 560px;
+  background:
+    radial-gradient(circle at 50% 30%, #fdf9f2 0%, #f6eeda 60%, #eadcae 100%);
+  box-shadow: inset 0 0 30px rgba(73, 56, 34, 0.28);
+  color: #2b1d11;
+}
+
+.sacramento-rpg.item .item-header {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 16px !important;
+  min-height: 118px !important;
+  height: auto !important;
+  padding: 14px 10px !important;
+  margin: 0 0 12px !important;
+  border-bottom: 2px solid rgba(73, 56, 34, 0.25) !important;
+  background: radial-gradient(circle at 50% 0%, rgba(73, 56, 34, 0.05), transparent 80%) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+.sacramento-rpg.item .item-header::after {
+  display: none;
+}
+
+.sacramento-rpg.item .item-header .item-art {
+  flex: 0 0 96px !important;
+  width: 96px !important;
+  height: 96px !important;
+  max-width: 96px !important;
+  max-height: 96px !important;
+  align-self: center !important;
+  border-radius: 6px !important;
+  border: 2px solid #3c2f21 !important;
+  outline: 1px solid rgba(73, 56, 34, 0.4) !important;
+  box-shadow:
+    inset 0 0 10px rgba(0, 0, 0, 0.15),
+    0 4px 10px rgba(73, 56, 34, 0.2) !important;
+  object-fit: cover !important;
+}
+
+.sacramento-rpg.item .item-title-stack {
+  flex: 1 1 auto !important;
+  min-width: 240px !important;
+  max-width: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  justify-content: center !important;
+}
+
+.sacramento-rpg.item .charname {
+  flex: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+}
+
+.sacramento-rpg.item .charname input {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 12px !important;
+  border: 1px solid rgba(73, 56, 34, 0.5) !important;
+  border-radius: 6px !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  color: #1a120b !important;
+  font-family: var(--sacramento-font-heading) !important;
+  font-size: 1.4em !important;
+  letter-spacing: 0.02em !important;
+  line-height: 36px !important;
+  text-align: left !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 3px rgba(73, 56, 34, 0.1) !important;
+}
+
+.sacramento-rpg.item .charname input:focus {
+  border-color: #564832 !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+}
+
+.sacramento-rpg.item .item-meta-row {
+  flex: none !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.sacramento-rpg.item .item-type-label,
+.sacramento-rpg.item .item-summary-chip {
+  min-height: 24px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--sacramento-font-heading);
+  font-size: 0.76em;
+  font-weight: bold;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(73, 56, 34, 0.1);
+  box-sizing: border-box;
+}
+
+.sacramento-rpg.item .item-type-label {
+  border: 1px solid #cc3c3c !important;
+  background: linear-gradient(180deg, #cc3c3c, #9e2a2a) !important;
+  color: #ffffff !important;
+}
+
+.sacramento-rpg.item .item-summary-chip {
+  border: 1px solid rgba(73, 56, 34, 0.3) !important;
+  background: rgba(73, 56, 34, 0.08) !important;
+  color: #493822 !important;
+  text-shadow: none !important;
+}
+
+.sacramento-rpg.item .sheet-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+  border: 0;
+}
+
+.sacramento-rpg.item .sheet-tabs .item {
+  min-width: 0;
+  min-height: 36px;
+  border: 1px solid rgba(73, 56, 34, 0.42);
+  border-radius: 6px;
+  background: rgba(73, 56, 34, 0.08);
+  color: #493822;
+  font-family: var(--sacramento-font-heading);
+  font-size: 0.9em;
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: none;
+  box-shadow: 0 2px 4px rgba(73, 56, 34, 0.1);
+}
+
+.sacramento-rpg.item .sheet-tabs .item:only-child {
+  grid-column: 1 / -1;
+}
+
+.sacramento-rpg.item .sheet-tabs .item:hover {
+  background: rgba(73, 56, 34, 0.16);
+  color: #1a120b;
+  border-color: rgba(73, 56, 34, 0.6);
+}
+
+.sacramento-rpg.item .sheet-tabs .item.active {
+  background: linear-gradient(180deg, #eadcae, #d6c38a);
+  border-color: rgba(73, 56, 34, 0.5);
+  color: #2b1d11;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.5), 0 2px 4px rgba(73, 56, 34, 0.1);
+}
+
+.sacramento-rpg.item .sheet-body {
+  background: transparent;
+  padding: 6px;
+  border-radius: 0;
+}
+
+.sacramento-rpg.item .panel-frame {
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(73, 56, 34, 0.45);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-shadow:
+    inset 0 0 10px rgba(73, 56, 34, 0.08),
+    0 4px 10px rgba(73, 56, 34, 0.08);
+}
+
+.sacramento-rpg.item .panel-title-bar {
+  min-height: 32px;
+  padding: 6px 12px;
+  border-bottom: 2px solid rgba(73, 56, 34, 0.6);
+  background: linear-gradient(90deg, rgba(73, 56, 34, 0.18), rgba(73, 56, 34, 0.04));
+}
+
+.sacramento-rpg.item .panel-title {
+  font-family: var(--sacramento-font-heading);
+  font-size: 0.9em;
+  font-weight: bold;
+  color: #3c2f21;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.sacramento-rpg.item .panel-body {
+  padding: 12px;
+}
+
+.sacramento-rpg.item .item-form-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  width: 100% !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+}
+
+.sacramento-rpg.item .item-form-grid .form-group {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 70px !important;
+  height: 100% !important;
+  padding: 8px 10px !important;
+  border: 1px solid rgba(73, 56, 34, 0.3) !important;
+  border-radius: 6px !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.8),
+    0 2px 4px rgba(73, 56, 34, 0.04) !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  transition: all 0.2s ease;
+}
+
+.sacramento-rpg.item .item-form-grid .form-group:hover {
+  border-color: rgba(73, 56, 34, 0.5) !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+  box-shadow: 0 4px 8px rgba(73, 56, 34, 0.08) !important;
+}
+
+.sacramento-rpg.item .item-form-grid .form-group.full-width {
+  grid-column: 1 / -1 !important;
+}
+
+.sacramento-rpg.item .item-form-grid .form-group label {
+  display: block !important;
+  width: 100% !important;
+  min-height: 16px !important;
+  color: #493822 !important;
+  font-family: var(--sacramento-font-body) !important;
+  font-weight: 700 !important;
+  font-size: 0.78em !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+  border-bottom: 1px dashed rgba(73, 56, 34, 0.25) !important;
+  padding-bottom: 3px !important;
+  margin-bottom: 2px !important;
+}
+
+.sacramento-rpg.item .item-form-grid input[type="number"],
+.sacramento-rpg.item .item-form-grid input[type="text"],
+.sacramento-rpg.item .item-form-grid select {
+  display: block !important;
+  width: 100% !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 2px 8px !important;
+  border: 1px solid rgba(73, 56, 34, 0.35) !important;
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.65) !important;
+  color: #1a120b !important;
+  font-family: var(--sacramento-font-body) !important;
+  font-size: 0.95em !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  transition: all 0.2s ease !important;
+}
+
+.sacramento-rpg.item .item-form-grid input[type="number"]:focus,
+.sacramento-rpg.item .item-form-grid input[type="text"]:focus,
+.sacramento-rpg.item .item-form-grid select:focus {
+  background: #ffffff !important;
+  border-color: #564832 !important;
+  color: #000000 !important;
+  box-shadow:
+    0 0 4px rgba(86, 72, 50, 0.3),
+    inset 0 1px 3px rgba(0,0,0,0.08) !important;
+}
+
+.sacramento-rpg.item .item-form-grid .uses-field {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 4px !important;
+  width: 100% !important;
+}
+
+.sacramento-rpg.item .item-form-grid .uses-field label {
+  grid-column: 1 / -1 !important;
+}
+
+.sacramento-rpg.item .item-form-grid .uses-field span {
+  color: #766246 !important;
+  font-weight: bold !important;
+  line-height: 30px !important;
+}
+
+.sacramento-rpg.item .item-form-grid .uses-field input[type="number"] {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.sacramento-rpg.item .item-form-grid .toggle-form {
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.sacramento-rpg.item .item-form-grid .toggle-form label {
+  border-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.sacramento-rpg.item .item-form-grid .toggle-form input[type="checkbox"] {
+  width: 20px !important;
+  height: 20px !important;
+  cursor: pointer !important;
+  accent-color: #564832 !important;
+  margin: 4px 0 0 !important;
+  box-sizing: border-box !important;
+}
+
+.sacramento-rpg.item .item-description-body {
+  padding: 12px;
+}
+
+.sacramento-rpg.item .item-description-input,
+.sacramento-rpg.item .item-description-display {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(73, 56, 34, 0.42);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  color: #2b1d11;
+  font-family: var(--sacramento-font-body);
+  font-size: 1.05em;
+  line-height: 1.6;
+  resize: vertical;
+  box-shadow: inset 0 1px 4px rgba(73, 56, 34, 0.1);
+}
+
+.sacramento-rpg.item .item-description-input {
+  height: 220px;
+}
+
+.sacramento-item-card {
+  overflow: hidden;
+  border: 1px solid rgba(73, 56, 34, 0.4);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 30%, #fdf9f2 0%, #f6eeda 60%, #eadcae 100%);
+  color: var(--sacramento-text);
+  box-shadow:
+    inset 0 0 15px rgba(73, 56, 34, 0.15),
+    0 4px 10px rgba(0, 0, 0, 0.15);
+  font-family: var(--sacramento-font-body);
+}
+
+.sacramento-item-card .sr-item-card-head {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 78px;
+  padding: 9px 11px;
+  border-bottom: 1px solid rgba(73, 56, 34, 0.25);
+  background: linear-gradient(90deg, rgba(73, 56, 34, 0.12), rgba(73, 56, 34, 0.03));
+}
+
+.sacramento-item-card .sr-item-card-art {
+  width: 62px;
+  height: 62px;
+  border: 2px solid #3c2f21;
+  border-radius: 6px;
+  outline: 1px solid rgba(73, 56, 34, 0.4);
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 3px 6px rgba(73, 56, 34, 0.15);
+}
+
+.sacramento-item-card .sr-item-card-title-block {
+  min-width: 0;
+}
+
+.sacramento-item-card .sr-item-card-kicker {
+  display: block;
+  margin: 0 0 3px;
+  color: var(--sacramento-text-dim);
+  font-size: 0.78em;
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.sacramento-item-card h3 {
+  margin: 0;
+  color: #3c2f21;
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.18em;
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+  text-shadow: none !important;
+}
+
+.sacramento-item-card .sr-item-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-bottom: 1px solid rgba(73, 56, 34, 0.25);
+  background: rgba(73, 56, 34, 0.04);
+}
+
+.sacramento-item-card .sr-item-info-row {
+  min-width: 0;
+  min-height: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 9px;
+  border-right: 1px solid rgba(73, 56, 34, 0.18);
+  border-bottom: 1px solid rgba(73, 56, 34, 0.18);
+}
+
+.sacramento-item-card .sr-item-info-row span {
+  color: var(--sacramento-text-dim);
+  font-size: 0.74em;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.sacramento-item-card .sr-item-info-row strong {
+  min-width: 0;
+  color: #1a120b;
+  font-size: 0.95em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.sacramento-item-card .sr-item-card-description {
+  padding: 10px 12px 12px;
+  color: var(--sacramento-text);
+  font-size: 0.98em;
+  line-height: 1.48;
+}
+
+.sacramento-item-card .sr-item-card-description p {
+  margin: 0 0 0.65em;
+}
+
+.sacramento-item-card .sr-item-card-description p:last-child {
+  margin-bottom: 0;
+}
+
+.sacramento-rpg .npc-sheet-header {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 14px 10px;
+  margin-bottom: 10px;
+  border: none;
+  border-bottom: 2px solid rgba(73, 56, 34, 0.25);
+  border-radius: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(73, 56, 34, 0.05), transparent 80%);
+  box-shadow: none;
+}
+
+.sacramento-rpg .npc-portrait-frame {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+
+.sacramento-rpg .npc-portrait-img {
+  width: 96px;
+  height: 96px;
+  display: block;
+  object-fit: cover;
+  border: 2px solid #3c2f21;
+  outline: 1px solid rgba(73, 56, 34, 0.4);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow:
+    inset 0 0 10px rgba(0, 0, 0, 0.15),
+    0 4px 10px rgba(73, 56, 34, 0.2);
+  cursor: pointer;
+}
+
+.sacramento-rpg .npc-portrait-frame .profile-decoration {
+  right: -8px;
+  bottom: -8px;
+}
+
+.sacramento-rpg .npc-header-main {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sacramento-rpg .npc-title-row {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(210px, 0.95fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.sacramento-rpg .npc-name {
+  margin: 0;
+  min-width: 0;
+}
+
+.sacramento-rpg .npc-name input {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  padding: 4px 8px;
+  margin: 0;
+  color: #1a120b;
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.8em;
+  line-height: 1.15;
+  text-align: left;
+  text-shadow: none;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  outline: none;
+  box-shadow: none;
+  transition: background 0.2s ease;
+}
+
+.sacramento-rpg .npc-name input:hover {
+  background: rgba(73, 56, 34, 0.05);
+}
+
+.sacramento-rpg .npc-name input:focus {
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+  outline: none;
+}
+
+.sacramento-rpg .npc-header-grid {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.25fr) repeat(3, minmax(76px, 0.45fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.sacramento-rpg .npc-field {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.sacramento-rpg .npc-field label,
+.sacramento-rpg .npc-condition-head label,
+.sacramento-rpg .npc-metric-card label {
+  min-height: 15px;
+  margin: 0;
+  color: var(--sacramento-text-dim);
+  font-size: 0.72em;
+  line-height: 1.18;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.sacramento-rpg .npc-field input,
+.sacramento-rpg .npc-field select {
+  min-height: 30px;
+  padding: 4px 8px;
+  text-align: center;
+}
+
+.sacramento-rpg .npc-concept-field input,
+.sacramento-rpg .npc-attack-name input {
+  text-align: center;
+}
+
+.sacramento-rpg .npc-threat-body {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.sacramento-rpg .npc-card {
+  overflow: hidden;
+  border: 1px solid rgba(73, 56, 34, 0.45);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 0 10px rgba(73, 56, 34, 0.08),
+    0 4px 10px rgba(73, 56, 34, 0.08);
+}
+
+.sacramento-rpg .npc-card-title {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 2px solid rgba(73, 56, 34, 0.6);
+  background: linear-gradient(90deg, rgba(73, 56, 34, 0.18), rgba(73, 56, 34, 0.04));
+}
+
+.sacramento-rpg .npc-card-title span {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #3c2f21;
+  font-family: var(--sacramento-font-heading);
+  font-size: 0.9em;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+.sacramento-rpg .npc-card-title i {
+  color: #564832;
+  font-size: 0.85em;
+}
+
+.sacramento-rpg .npc-title-action {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 24px;
+  min-width: 28px;
+  min-height: 24px;
+  max-width: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(73, 56, 34, 0.4);
+  border-radius: 4px;
+  background: rgba(73, 56, 34, 0.08);
+  color: #564832;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sacramento-rpg .npc-title-action:hover {
+  background: rgba(158, 42, 42, 0.12);
+  border-color: rgba(158, 42, 42, 0.4);
+  color: #9e2a2a;
+  text-shadow: none;
+}
+
+.sacramento-rpg .npc-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.35fr) minmax(120px, 1fr) repeat(3, minmax(78px, 0.58fr));
+  gap: 8px;
+  padding: 10px;
+}
+
+.sacramento-rpg .npc-condition-card,
+.sacramento-rpg .npc-metric-card {
+  min-width: 0;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgba(73, 56, 34, 0.3);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(73, 56, 34, 0.04);
+}
+
+.sacramento-rpg .npc-condition-card {
+  align-items: center;
+  text-align: center;
+}
+
+.sacramento-rpg .npc-condition-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.sacramento-rpg .npc-condition-head label {
+  width: 100%;
+  text-align: center;
+}
+
+.sacramento-rpg .npc-value-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #1a120b;
+  font-family: var(--sacramento-font-heading);
+}
+
+.sacramento-rpg .npc-value-readout {
+  min-height: 22px;
+  justify-content: center;
+  color: #1a120b;
+  font-size: 1.3em;
+  line-height: 1;
+  text-shadow: none;
+}
+
+.sacramento-rpg .npc-value-pair input {
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  height: 26px;
+  min-height: 26px;
+  padding: 2px 4px;
+  text-align: center;
+}
+
+.sacramento-rpg .npc-circle-tracker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  max-width: 156px;
+  margin: 0 auto;
+}
+
+.sacramento-rpg .npc-circle-tracker .circle {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border: 2px solid rgba(73, 56, 34, 0.4);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+}
+
+.sacramento-rpg .npc-metric-card {
+  align-items: center;
+  text-align: center;
+}
+
+.sacramento-rpg .npc-metric-card span {
+  color: #1a120b;
+  font-family: var(--sacramento-font-heading);
+  font-size: 1.45em;
+  line-height: 1;
+}
+
+.sacramento-rpg .npc-quadrant-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.sacramento-rpg .npc-quadrant-grid > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+.sacramento-rpg .npc-quadrant-grid > .npc-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sacramento-rpg .npc-quadrant-grid > .npc-card > .npc-card-title {
+  flex-shrink: 0;
+}
+
+.sacramento-rpg .npc-quadrant-grid .npc-attack-card .npc-attack-grid {
+  flex: 0 0 auto;
+}
+
+.sacramento-rpg .npc-quadrant-grid .npc-attack-card .npc-rule-note {
+  flex: 1 1 auto;
+  margin-top: auto;
+}
+
+.sacramento-rpg .npc-quadrant-grid .npc-list-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.sacramento-rpg .npc-quadrant-grid .npc-list-card .npc-list-hint {
+  flex-shrink: 0;
+}
+
+.sacramento-rpg .npc-quadrant-grid .npc-list-body-fill {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sacramento-rpg .npc-quadrant-grid .npc-list-body-fill .equip-row {
+  flex-shrink: 0;
+}
+
+.sacramento-rpg .npc-quadrant-grid .npc-list-body-fill .empty-panel {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+}
+
+.sacramento-rpg .npc-quadrant-grid > .panel-frame.npc-inv-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin-bottom: 0;
+}
+
+.sacramento-rpg .npc-quadrant-grid > .panel-frame.npc-inv-panel .panel-body.no-pad {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sacramento-rpg .npc-quadrant-grid > .panel-frame.npc-inv-panel .panel-body.no-pad > .empty-panel {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+}
+
+.sacramento-rpg .npc-attack-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(102px, 0.72fr);
+  gap: 10px;
+  align-items: end;
+  padding: 10px 10px 0;
+}
+
+.sacramento-rpg .npc-attack-grid .npc-field label {
+  font-size: 0.68em;
+  letter-spacing: 0.04em;
+  white-space: normal;
+}
+
+.sacramento-rpg .npc-rule-note,
+.sacramento-rpg .npc-list-hint {
+  color: var(--sacramento-text-dim);
+  font-size: 0.86em;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.sacramento-rpg .npc-rule-note {
+  margin: 10px;
+  padding: 7px 9px;
+  border: 1px dashed rgba(73, 56, 34, 0.35);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.sacramento-rpg .npc-list-hint {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(73, 56, 34, 0.25);
+}
+
+.sacramento-rpg .npc-list-card .empty-panel {
+  margin: 12px;
+}
+
+.sacramento-rpg .npc-list-card .item-equip {
+  flex: 0 0 28px;
+  width: 28px;
+  text-align: center;
+  color: var(--sacramento-text-dim);
+}
+
+.sacramento-rpg .npc-list-card .item-equip.equipped {
+  color: #3f7a2f;
+  text-shadow: none;
+}
+
+.sacramento-rpg .npc-notes-card .bio-editor-body {
+  padding: 10px;
+}
+
+.sacramento-rpg.npc-threat-sheet .bio-editor-body .editor,
+.sacramento-rpg.npc-threat-sheet .bio-editor-body .ProseMirror {
+  min-height: 150px;
+  max-height: 260px;
+}
+
+@media (max-width: 760px) {
+  .sacramento-rpg.npc-threat-sheet {
+    min-width: 0;
+  }
+
+  .sacramento-rpg .npc-sheet-header,
+  .sacramento-rpg .npc-title-row,
+  .sacramento-rpg .npc-header-grid,
+  .sacramento-rpg .npc-summary-grid,
+  .sacramento-rpg .npc-quadrant-grid,
+  .sacramento-rpg .npc-attack-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sacramento-rpg .npc-portrait-frame {
+    margin: 0 auto;
+  }
+}
+
+.sacramento-rest-form {
+  min-width: 360px;
+  color: #21170f;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.sacramento-rest-form p {
+  margin: 0 0 8px;
+}
+
+.sacramento-rest-form label {
+  color: #2a1c12;
+  font-weight: 600;
+}
+
+.sacramento-rest-form select {
+  width: 230px;
+  max-width: 230px;
+  min-height: 28px;
+  padding: 3px 8px;
+  color: #1a120b;
+  background: rgba(255,255,255,0.52);
+  border: 1px solid rgba(72, 50, 33, 0.58);
+}
+
+.sacramento-rest-form input[type="number"] {
+  width: 84px;
+  max-width: 84px;
+  min-height: 28px;
+  padding: 3px 8px;
+  text-align: center;
+  color: #1a120b;
+  background: rgba(255,255,255,0.52);
+  border: 1px solid rgba(72, 50, 33, 0.58);
+}
+
+.sacramento-rest-form input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0 8px 0 4px;
+  vertical-align: middle;
+}
+
+.sacramento-rest-form .notes {
+  clear: both;
+  margin: 3px 0 0;
+  color: #5d4934;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.sacramento-rest-form hr {
+  margin: 8px 0;
+  border: 0;
+  border-top: 1px solid rgba(72, 50, 33, 0.26);
+}
+
+.sacramento-rpg .field label,
+.sacramento-rpg .form-group label,
+.sacramento-rpg .attr-cell label,
+.sacramento-rpg .cond-cell label,
+.sacramento-rpg .ante-cell label,
+.sacramento-rpg .npc-stat label,
+.sacramento-rpg .mount-field-label,
+.sacramento-rpg .mount-attr-name,
+.sacramento-rpg .combat-stat-label,
+.sacramento-rpg .tracking-box label,
+.sacramento-rpg .toggle-field span {
+  width: 100%;
+  text-align: center;
+  justify-content: center;
+}
+
+.sacramento-rpg .field input,
+.sacramento-rpg .field select,
+.sacramento-rpg .form-group input,
+.sacramento-rpg .form-group select,
+.sacramento-rpg .attr-cell input,
+.sacramento-rpg .ante-cell input,
+.sacramento-rpg .cond-value,
+.sacramento-rpg .derived-value,
+.sacramento-rpg .mount-name-field input[type="text"],
+.sacramento-rpg .mount-attr-value input[type="number"] {
+  text-align: center;
+}
+
+.sacramento-rpg .tracking-box {
+  justify-items: center;
+}
+
+.sacramento-rpg .tracking-box .circle-tracker,
+.sacramento-rpg .mount-tracker-row .circle-tracker {
+  justify-content: center;
+}
+
+.sacramento-rpg .mount-tracker-label {
+  justify-content: center;
+  text-align: center;
+}
+
+.sacramento-rpg .toggle-field {
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .sacramento-rpg .compact-header,
+  .sacramento-rpg .sheet-header {
+    flex-direction: column;
+  }
+
+  .sacramento-rpg .char-title-row,
+  .sacramento-rpg .header-tracking-row {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .sacramento-rpg .equip-columns-grid,
+  .sacramento-rpg .npc-stat-grid,
+  .sacramento-rpg .item-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sacramento-rpg .cond-row,
+  .sacramento-rpg .ante-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sacramento-rpg .tracking-group,
+  .sacramento-rpg .redemption-tracking {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sacramento-rpg .inventory-space-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.sacramento-rpg .inv-space-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sacramento-rpg .inv-space-field label {
+  font-size: 0.85em;
+  color: var(--sacramento-text-dim);
+}
+
+.sacramento-rpg .inv-space-field input[type="number"] {
+  width: 100%;
+  text-align: center;
+}
+
+.sacramento-rpg .inventory-space-bar {
+  margin-top: 8px;
+}
+
+.sacramento-rpg .inv-space-summary {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.sacramento-rpg .inv-space-label {
+  font-size: 0.85em;
+  color: var(--sacramento-text-dim);
+}
+
+.sacramento-rpg .inv-space-value {
+  font-weight: 700;
+  color: var(--sacramento-gold);
+  font-size: 1.1em;
+}
+
+.sacramento-rpg .inv-space-value.used {
+  color: var(--sacramento-red-bright);
+}
+
+.sacramento-rpg .inv-space-value.free {
+  color: var(--sacramento-green);
+}
+
+.sacramento-rpg .inv-space-visual {
+  height: 14px;
+  background: rgba(73, 56, 34, 0.1);
+  border: 1px solid var(--sacramento-border);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.sacramento-rpg .inv-space-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sacramento-green), var(--sacramento-gold));
+  transition: width 0.3s ease;
+}
+
+.sacramento-rpg .signcard-used {
+  opacity: 0.5;
+}
+
+.sacramento-rpg .signcard-used-toggle {
+  cursor: pointer;
+}
+
+.sacramento-rpg .band-header-row {
+  display: flex;
+  gap: 12px;
+}
+
+.sacramento-rpg .band-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sacramento-rpg .band-field label {
+  font-size: 0.85em;
+  color: var(--sacramento-text-dim);
+}
+
+.sacramento-rpg .band-field input[type="number"] {
+  width: 100%;
+  text-align: center;
+}
+
+.sacramento-rpg .band-bounty-total {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.sacramento-rpg .inv-space-value.bounty {
+  color: var(--sacramento-red-bright);
+  font-size: 1.3em;
+}
+
+.sacramento-rpg .duel-grid {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sacramento-rpg .duel-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sacramento-rpg .duel-field label {
+  font-size: 0.85em;
+  color: var(--sacramento-text-dim);
+}
+
+.sacramento-rpg .duel-field input[type="number"] {
+  width: 100%;
+  text-align: center;
+}
+
+.sacramento-rpg .duel-fold-field label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.sacramento-rpg .duel-hand-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.sacramento-rpg .duel-hand-cards label {
+  font-size: 0.85em;
+  color: var(--sacramento-text-dim);
+}
+
+.sacramento-rpg .duel-cards-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sacramento-rpg .duel-cards-row input[type="text"] {
+  flex: 1;
+  text-align: center;
+}
+
+.sacramento-rpg .duel-rules {
+  border-top: 1px solid var(--sacramento-border);
+  padding-top: 10px;
+}
+
+.sacramento-rpg .duel-rules h4 {
+  color: var(--sacramento-gold);
+  font-family: var(--sacramento-font-heading);
+  margin-bottom: 6px;
+}
+
+.sacramento-rpg .duel-rules ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sacramento-rpg .duel-rules ul li {
+  padding: 3px 0;
+  font-size: 0.9em;
+  color: var(--sacramento-text-dim);
+}
+
+.sacramento-rpg .duel-rules ul li::before {
+  content: "♠ ";
+  color: var(--sacramento-gold);
+}
+
+.sacramento-rpg.mount-sheet-v2 {
+  --mount-bg: #f6eeda;
+  --mount-panel: rgba(255, 255, 255, 0.22);
+  --mount-border: rgba(73, 56, 34, 0.4);
+  --mount-border-bright: rgba(73, 56, 34, 0.6);
+  --mount-text: #2b1d11;
+  --mount-muted: #766246;
+  --mount-dim: #8c785d;
+  color: var(--mount-text);
+  min-width: 680px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .window-content,
+.sacramento-rpg.mount-sheet-v2 {
+  background:
+    radial-gradient(circle at 50% 30%, #fdf9f2 0%, #f6eeda 60%, #eadcae 100%) !important;
+  box-shadow: inset 0 0 30px rgba(73, 56, 34, 0.28);
+}
+
+.sacramento-rpg.mount-sheet-v2 input,
+.sacramento-rpg.mount-sheet-v2 select,
+.sacramento-rpg.mount-sheet-v2 button {
+  font-family: inherit;
+}
+
+.sacramento-rpg.mount-sheet-v2 input,
+.sacramento-rpg.mount-sheet-v2 select {
+  width: 100%;
+  min-height: 32px;
+  border: 1px solid var(--mount-border);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--mount-text);
+  padding: 4px 8px;
+  box-shadow: inset 0 1px 3px rgba(73, 56, 34, 0.1);
+  transition: all 0.2s ease;
+}
+
+.sacramento-rpg.mount-sheet-v2 input:focus,
+.sacramento-rpg.mount-sheet-v2 select:focus {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--mount-border-bright);
+  box-shadow: 0 0 4px rgba(86, 72, 50, 0.3), inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.sacramento-rpg.mount-sheet-v2 label,
+.sacramento-rpg.mount-sheet-v2 small {
+  color: var(--mount-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-header {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 204px;
+  gap: 12px;
+  align-items: stretch;
+  margin: 8px 10px;
+  padding: 10px;
+  border: none;
+  border-bottom: 2px solid rgba(73, 56, 34, 0.25);
+  border-radius: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(73, 56, 34, 0.05), transparent 80%);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-portrait {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  border: 2px solid #3c2f21;
+  outline: 1px solid rgba(73, 56, 34, 0.4);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.15), 0 4px 10px rgba(73, 56, 34, 0.2);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-portrait-badge {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(73, 56, 34, 0.5);
+  border-radius: 6px;
+  color: #2b1d11;
+  background: linear-gradient(180deg, #eadcae, #d6c38a);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-title-row {
+  display: block;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-name {
+  margin: 0;
+  min-width: 0;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-name input {
+  height: 60px;
+  min-height: 60px;
+  padding: 2px 12px 4px;
+  border: none;
+  font-family: var(--sacramento-font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--mount-text);
+  text-shadow: none;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-type-select,
+.sacramento-rpg.mount-sheet-v2 .mount-v2-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-concept-grid {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-areas:
+    "type concept"
+    "owner owner";
+  gap: 7px 10px;
+  align-items: end;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-type-select {
+  grid-area: type;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-concept {
+  grid-area: concept;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-owner {
+  grid-area: owner;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-concept-grid input,
+.sacramento-rpg.mount-sheet-v2 .mount-v2-concept-grid select {
+  height: 30px;
+  min-height: 30px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-stat-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-stat-card {
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 1px solid var(--mount-border);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(73, 56, 34, 0.04);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-stat-card label {
+  display: block;
+  margin-bottom: 3px;
+  text-align: center;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-stat-value {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-stat-value input {
+  height: 26px;
+  min-height: 26px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-stat-value span {
+  min-width: 30px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--mount-text);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-stat-card small {
+  display: block;
+  margin-top: 3px;
+  text-align: center;
+  color: var(--mount-dim);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 12px 12px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-summary-grid {
+  grid-template-columns: 1fr 1fr 0.9fr;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-main-grid {
+  grid-template-columns: 0.95fr 1.35fr;
+  align-items: stretch;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-panel {
+  border: 1px solid var(--mount-border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 10px rgba(73, 56, 34, 0.08), 0 4px 10px rgba(73, 56, 34, 0.08);
+  overflow: hidden;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-panel-title {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  border-bottom: 2px solid rgba(73, 56, 34, 0.6);
+  background: linear-gradient(90deg, rgba(73, 56, 34, 0.18), rgba(73, 56, 34, 0.04));
+  color: var(--mount-text);
+  font-family: var(--sacramento-font-heading);
+  font-size: 15px;
+  font-weight: 800;
+  text-shadow: none;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-panel-title span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-panel-title strong {
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-condition {
+  min-height: 82px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-circles {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px 10px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-circles .circle {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(73, 56, 34, 0.4);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+}
+.sacramento-rpg.mount-sheet-v2 .mount-v2-circles .circle.filled {
+  background: radial-gradient(circle at 35% 28%, #ffd48d, #a66a2e 72%);
+  border-color: #7a5020;
+  box-shadow: 0 0 6px rgba(166, 106, 46, 0.45), inset 0 -2px 4px rgba(0,0,0,0.3);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-movement {
+  text-align: center;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-big-readout {
+  margin-top: 9px;
+  font-family: var(--sacramento-font-heading);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--mount-text);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-movement small {
+  display: block;
+  padding: 0 10px 10px;
+  color: var(--mount-muted);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-tests {
+  padding-bottom: 10px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-roll {
+  width: calc(100% - 24px);
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 12px 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(73, 56, 34, 0.45);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--mount-text);
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(73, 56, 34, 0.04);
+  transition: all 0.2s ease;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-roll:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(73, 56, 34, 0.6);
+  box-shadow: 0 4px 8px rgba(73, 56, 34, 0.15);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-roll span {
+  color: var(--mount-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-roll strong {
+  color: var(--mount-text);
+  font-size: 12px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-owner-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 11px 12px 0;
+  padding: 8px 10px;
+  border: 1px dashed rgba(73, 56, 34, 0.35);
+  border-radius: 6px;
+  color: var(--mount-muted);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-owner-note span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-fidelity-track {
+  display: grid;
+  gap: 7px;
+  padding: 10px 12px 12px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-fidelity-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 5px 8px;
+  border: 1px solid rgba(73, 56, 34, 0.3);
+  border-radius: 6px;
+  color: var(--mount-dim);
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(73, 56, 34, 0.04);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-fidelity-row.unlocked {
+  border-color: rgba(73, 56, 34, 0.5);
+  color: var(--mount-text);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-fidelity-step {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-fidelity-text {
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-notes {
+  min-height: 196px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-editor {
+  padding: 10px 12px 12px;
+  min-height: 156px;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-editor .editor,
+.sacramento-rpg.mount-sheet-v2 .mount-v2-editor .editor-content,
+.sacramento-rpg.mount-sheet-v2 .mount-v2-editor prose-mirror,
+.sacramento-rpg.mount-sheet-v2 .mount-v2-editor .editor-container {
+  min-height: 136px;
+  color: var(--mount-text);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-editor .editor-content,
+.sacramento-rpg.mount-sheet-v2 .mount-v2-editor .ProseMirror {
+  padding: 10px;
+  border: 1px solid var(--mount-border);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--mount-text);
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-editor .editor-menu,
+.sacramento-rpg.mount-sheet-v2 .mount-v2-editor menu {
+  color: #111;
+}
+
+@media (max-width: 760px) {
+  .sacramento-rpg.mount-sheet-v2 {
+    min-width: 0;
+  }
+
+  .sacramento-rpg.mount-sheet-v2 .mount-v2-header {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+
+  .sacramento-rpg.mount-sheet-v2 .mount-v2-portrait {
+    width: 104px;
+    height: 104px;
+  }
+
+  .sacramento-rpg.mount-sheet-v2 .mount-v2-stat-strip {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sacramento-rpg.mount-sheet-v2 .mount-v2-summary-grid,
+  .sacramento-rpg.mount-sheet-v2 .mount-v2-main-grid,
+  .sacramento-rpg.mount-sheet-v2 .mount-v2-title-row,
+  .sacramento-rpg.mount-sheet-v2 .mount-v2-concept-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sacramento-rpg .fidelidade-choice-grid,
+.sacramento-rpg.mount-sheet-v2 .mount-v2-fidelity-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.sacramento-rpg .fidelidade-choice-grid label,
+.sacramento-rpg.mount-sheet-v2 .mount-v2-fidelity-choices label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--sacramento-text-dim);
+}
+
+.sacramento-rpg .fidelidade-choice-grid select,
+.sacramento-rpg.mount-sheet-v2 .mount-v2-fidelity-choices select {
+  width: 100%;
+  min-width: 0;
+}
+
+
+.sacramento-rpg .char-title-row,
+.sacramento-rpg .npc-title-row,
+.sacramento-rpg.mount-sheet-v2 .mount-v2-title-row {
+  min-width: 0;
+}
+
+.sacramento-rpg .charname,
+.sacramento-rpg .npc-name,
+.sacramento-rpg.mount-sheet-v2 .mount-v2-name {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sacramento-rpg .charname input,
+.sacramento-rpg .npc-name input,
+.sacramento-rpg.mount-sheet-v2 .mount-v2-name input {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+.sacramento-rpg .charname input {
+  height: 40px;
+  min-height: 40px;
+  font-size: 25px;
+  line-height: 1.05;
+}
+
+.sacramento-rpg .npc-name input {
+  height: 38px;
+  min-height: 38px;
+  font-size: 24px;
+  line-height: 1.05;
+}
+
+.sacramento-rpg.mount-sheet-v2 .mount-v2-name input {
+  height: 48px;
+  min-height: 48px;
+  font-size: 28px;
+  line-height: 1.05;
+}
+
+
+
+#pause.paused img,
+#pause img {
+  animation: none !important;
+  display: none !important;
+}
+
+#pause.paused::before,
+#pause::before {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 10px auto;
+  background: url("../assets/ui/pause-icon.png") no-repeat center center;
+  background-size: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+#pause.paused h3,
+#pause h3,
+#pause.paused figcaption,
+#pause figcaption {
+  font-family: 'Rye', serif !important;
+  color: #eadcae !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8) !important;
+  text-transform: uppercase !important;
+  font-size: 1.4em !important;
+  letter-spacing: 1px !important;
+}

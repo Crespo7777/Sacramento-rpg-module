@@ -1,0 +1,170 @@
+{
+  "Actor": {
+    "types": ["character", "npc", "mount"],
+    "templates": {
+      "base": {
+        "biography": "",
+        "concept": ""
+      },
+      "conditions": {
+        "conditions": {
+          "vida": { "value": 6, "max": 6, "bonus": 0 },
+          "dor": { "value": 0, "max": 6 },
+          "defesa": { "value": 5 }
+        }
+      }
+    },
+    "character": {
+      "templates": ["base", "conditions"],
+      "level": 1,
+      "xp": 0,
+      "money": 200,
+      "redemption": {
+        "trail": "",
+        "step1": false,
+        "step2": false,
+        "step3": false,
+        "step4": false,
+        "step5": false,
+        "step6": false,
+        "completed": false
+      },
+      "attributes": {
+        "fisico": { "value": 0 },
+        "velocidade": { "value": 0 },
+        "intelecto": { "value": 0 },
+        "coragem": { "value": 0 }
+      },
+      "conditions": {
+        "defesa": { "coverBonus": 0 },
+        "movimento": { "value": 1, "max": 1, "bonus": 0 },
+        "acoes": { "value": 1, "max": 1, "bonus": 0 },
+        "iniciativa": { "value": 0 }
+      },
+      "antecedentes": {
+        "atencao": { "value": 0 },
+        "medicina": { "value": 0 },
+        "montaria": { "value": 0 },
+        "negocios": { "value": 0 },
+        "roubo": { "value": 0 },
+        "suor": { "value": 0 },
+        "tradicao": { "value": 0 },
+        "violencia": { "value": 0 }
+      },
+      "mount": {
+        "name": "",
+        "potencia": { "value": 0 },
+        "resistencia": { "value": 0 },
+        "fidelidade": 0,
+        "fidelidadeBonus1": "potencia",
+        "fidelidadeBonus2": "resistencia",
+        "vida": { "value": 6, "max": 6 },
+        "dor": { "value": 0, "max": 6 }
+      },
+      "inventory": {
+        "backpackSpaces": 10,
+        "mountSpaces": 0,
+        "wagonSpaces": 0,
+        "wornItems": []
+      },
+      "band": {
+        "baseLevel": 0,
+        "notoriety": 0,
+        "accommodations": [],
+        "communalSignCards": 0
+      },
+      "duel": {
+        "handCards": [],
+        "betLife": 0,
+        "betAttributes": 0,
+        "folded": false
+      },
+      "bounty": {
+        "value": 0,
+        "crimes": []
+      },
+      "permanentConsequences": [],
+      "sinacards": 0
+    },
+    "npc": {
+      "templates": ["base", "conditions"],
+      "category": "common",
+      "ndc": 1,
+      "isSpecial": false,
+      "mainAttack": {
+        "name": "",
+        "damage": 1,
+        "damageType": "vida"
+      },
+      "conditions": {
+        "vida": { "value": 3, "max": 3, "bonus": 0 }
+      }
+    },
+    "mount": {
+      "templates": ["base"],
+      "mountType": "horse",
+      "potencia": { "value": 0 },
+      "resistencia": { "value": 0 },
+      "fidelidade": 0,
+      "fidelidadeBonus1": "potencia",
+      "fidelidadeBonus2": "resistencia",
+      "conditions": {
+        "vida": { "value": 6, "max": 6, "bonus": 0 },
+        "dor": { "value": 0, "max": 6 }
+      },
+      "owner": ""
+    }
+  },
+  "Item": {
+    "types": ["weapon", "armor", "gear", "consumable", "skill", "signcard"],
+    "templates": {
+      "base": {
+        "description": "",
+        "price": 0
+      },
+      "physical": {
+        "space": 1,
+        "quantity": 1,
+        "equipped": false
+      }
+    },
+    "weapon": {
+      "templates": ["base", "physical"],
+      "weaponType": "firearm",
+      "damage": 1,
+      "damageType": "vida",
+      "ammoMax": 6,
+      "ammoCurrent": 6,
+      "reloadActions": 2,
+      "range": "medio"
+    },
+    "armor": {
+      "templates": ["base", "physical"],
+      "reduction": 1,
+      "limit": 2,
+      "penaltyMovement": 0,
+      "penaltyActions": 0,
+      "space": 2
+    },
+    "gear": {
+      "templates": ["base", "physical"]
+    },
+    "consumable": {
+      "templates": ["base"],
+      "effect": "",
+      "uses": { "value": 1, "max": 1 },
+      "space": 1,
+      "quantity": 1
+    },
+    "skill": {
+      "templates": ["base"],
+      "skillType": "combat",
+      "effect": ""
+    },
+    "signcard": {
+      "templates": ["base"],
+      "source": "",
+      "used": false
+    }
+  }
+}

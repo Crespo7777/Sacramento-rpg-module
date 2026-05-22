@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Cantil">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="72%"><stop offset="0" stop-color="#34251a"/><stop offset=".78" stop-color="#100806"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2d6c2"/><stop offset=".38" stop-color="#7d7468"/><stop offset=".75" stop-color="#332c26"/><stop offset="1" stop-color="#111"/></linearGradient>
+    <linearGradient id="strap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a46135"/><stop offset="1" stop-color="#2a1308"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <path d="M147 157c18-69 198-69 216 0" fill="none" stroke="url(#strap)" stroke-width="26" stroke-linecap="round"/>
+  <path d="M221 100h70v58h-70Z" fill="#1b1009" stroke="#d8b16b" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="256" cy="301" r="145" fill="url(#metal)" stroke="#d8b16b" stroke-width="14"/>
+  <circle cx="256" cy="301" r="92" fill="#18110d" opacity=".42" stroke="#f7e4b0" stroke-width="7"/>
+  <path d="M171 267c62-35 108-41 169-18M172 336c60 29 110 32 169 7" fill="none" stroke="#fff3c9" stroke-width="9" stroke-linecap="round" opacity=".45"/>
+  <path d="M220 144h72" stroke="#ffe0a0" stroke-width="10" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Ombreiras de ferro</title>
+  <desc id="desc">Pair of heavy iron shoulder pads with brass rivets.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="70%">
+      <stop offset="0" stop-color="#382a21"/>
+      <stop offset=".78" stop-color="#100908"/>
+      <stop offset="1" stop-color="#030201"/>
+    </radialGradient>
+    <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d5c5a8"/>
+      <stop offset=".38" stop-color="#7d7268"/>
+      <stop offset=".72" stop-color="#332d2a"/>
+      <stop offset="1" stop-color="#0e0c0b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe7a2"/>
+      <stop offset="1" stop-color="#9a5f22"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <path d="M62 277c30-102 95-159 177-167 20 79-5 169-71 236-51-3-85-24-106-69Z" fill="url(#iron)" stroke="#d8bf83" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M450 277c-30-102-95-159-177-167-20 79 5 169 71 236 51-3 85-24 106-69Z" fill="url(#iron)" stroke="#d8bf83" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M98 275c35-54 85-88 136-102M414 275c-35-54-85-88-136-102" fill="none" stroke="#f1e0b0" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+  <path d="M157 339h198l-22 61H179Z" fill="#1c100b" stroke="#a87940" stroke-width="12" stroke-linejoin="round"/>
+  <g fill="url(#gold)" stroke="#3a210e" stroke-width="4">
+    <circle cx="143" cy="267" r="13"/><circle cx="194" cy="221" r="11"/>
+    <circle cx="369" cy="267" r="13"/><circle cx="318" cy="221" r="11"/>
+  </g>
+</svg>

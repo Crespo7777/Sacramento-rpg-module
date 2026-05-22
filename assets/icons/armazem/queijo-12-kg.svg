@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Queijo (½ Kg)">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="72%"><stop offset="0" stop-color="#3a2517"/><stop offset=".78" stop-color="#100806"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#d8b16b"/><stop offset="1" stop-color="#3a210e"/></linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d9a0"/><stop offset=".5" stop-color="#9b5930"/><stop offset="1" stop-color="#211009"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb076"/><stop offset=".55" stop-color="#9f2f21"/><stop offset="1" stop-color="#2a0807"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7e889"/><stop offset=".55" stop-color="#587a32"/><stop offset="1" stop-color="#17220c"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8edf7"/><stop offset=".5" stop-color="#55758e"/><stop offset="1" stop-color="#121a24"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <circle cx="256" cy="270" r="116" fill="url(#red)" stroke="#d8b16b" stroke-width="14"/><path d="M202 218c35-28 87-28 108 4M196 304c47 34 100 34 126-2" stroke="#fff0b8" stroke-width="14" stroke-linecap="round"/><path d="M280 128c46-12 84 11 94 52-43 3-76-11-94-52Z" fill="url(#green)" stroke="#d8b16b" stroke-width="10"/>
+</svg>

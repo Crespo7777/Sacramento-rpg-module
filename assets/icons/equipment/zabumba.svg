@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Zabumba">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="72%"><stop offset="0" stop-color="#3a2517"/><stop offset=".78" stop-color="#100806"/><stop offset="1" stop-color="#030201"/></radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#d8b16b"/><stop offset="1" stop-color="#3a210e"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1ead9"/><stop offset=".5" stop-color="#8d8271"/><stop offset="1" stop-color="#19130f"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a96531"/><stop offset=".55" stop-color="#5b2b18"/><stop offset="1" stop-color="#170907"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="58" fill="url(#bg)"/>
+  <circle cx="256" cy="270" r="126" fill="url(#wood)" stroke="#d8b16b" stroke-width="16"/><circle cx="256" cy="270" r="88" fill="#170907" stroke="#f2d28a" stroke-width="10"/><path d="M130 146 210 226M382 146l-80 80" stroke="#fff0b8" stroke-width="12" stroke-linecap="round"/><circle cx="124" cy="140" r="18" fill="url(#brass)"/><circle cx="388" cy="140" r="18" fill="url(#brass)"/>
+</svg>
