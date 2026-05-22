@@ -28,7 +28,7 @@ Como este projeto é independente, a instalação é feita diretamente via Link 
 2. Clique no botão **Instalar Sistema** (Install System).
 3. Na janela que aparecer, cole o link abaixo no campo **URL de Manifesto** (Manifest URL), localizado no rodapé da janela:
    ```text
-   https://raw.githubusercontent.com/Crespo767/Sacramento-rpg-module/main/system.json
+   https://raw.githubusercontent.com/Crespo7777/Sacramento-rpg-module/main/system.json
    ```
 4. Clique em **Instalar**. O Foundry baixará a versão mais recente automaticamente.
 
