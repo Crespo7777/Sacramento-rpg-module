@@ -1,5 +1,6 @@
 
 import { bonusValue, renderDorOverflowCard, renderRollCard } from "../helpers/chat.mjs";
+import { applyDefaultTokenVision } from "../helpers/token-config.mjs";
 
 function mountFidelityBonus(systemData, attr) {
   const fid = Number(systemData?.fidelidade ?? 0) || 0;
@@ -12,6 +13,19 @@ function mountFidelityBonus(systemData, attr) {
 }
 
 export class SacramentoActor extends Actor {
+
+  async _preCreate(data, options, user) {
+    const allowed = await super._preCreate(data, options, user);
+    if (allowed === false) return false;
+
+    const defaultToken = applyDefaultTokenVision(this.prototypeToken?.toObject?.() ?? data.prototypeToken ?? {});
+    if (this.prototypeToken?.updateSource) {
+      this.prototypeToken.updateSource(defaultToken);
+    }
+
+    data.prototypeToken = defaultToken;
+    return true;
+  }
 
     prepareData() {
     super.prepareData();
