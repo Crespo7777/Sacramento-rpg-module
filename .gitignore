@@ -4,8 +4,7 @@ __pycache__/
 *$py.class
 *.py
 
-# Scripts de desenvolvimento e build locais
-build_release.ps1
+# Scripts de desenvolvimento locais
 sync_*.mjs
 
 # Material original pesado (PDFs, DOCX, HTMLs gigantes) e referências de livros
