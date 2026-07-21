@@ -3,7 +3,7 @@
     <header class="sheet-header compact-header">
     <div class="profile-wrapper">
       <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="100" width="100"/>
-      <div class="profile-decoration" title="Xerife / Fora da Lei"></div>
+      <div class="profile-decoration" title="{{localize "SACRAMENTO.SheriffOutlaw"}}"></div>
       <div class="bullet-hole hole-1"></div>
       <div class="bullet-hole hole-2"></div>
     </div>
@@ -620,7 +620,7 @@
           <div class="panel-title-bar">
             <span class="panel-title"><i class="fas fa-star"></i> {{localize "SACRAMENTO.MountFidelidadeLevel"}}</span>
             <div class="fidelidade-input-badge">
-              <input type="number" name="system.mount.fidelidade" value="{{system.mount.fidelidade}}" min="0" max="5" title="Nível atual" />
+              <input type="number" name="system.mount.fidelidade" value="{{system.mount.fidelidade}}" min="0" max="5" title="{{localize "SACRAMENTO.CurrentLevel"}}" />
             </div>
           </div>
           <div class="panel-body no-pad">
@@ -808,7 +808,7 @@
           </div>
           {{/each}}
           {{else}}
-          <p class="empty-panel">Nenhuma consequência permanente.</p>
+          <p class="empty-panel">{{localize "SACRAMENTO.NoPermanentConsequences"}}</p>
           {{/if}}
         </div>
       </section>
@@ -850,9 +850,9 @@
           <div class="duel-rules">
             <h4>{{localize "SACRAMENTO.CombatRef"}}</h4>
             <ul>
-              <li>Royal Flush &gt; Straight Flush &gt; Four of a Kind &gt; Full House &gt; Flush &gt; Straight &gt; Three of a Kind &gt; Two Pair &gt; One Pair &gt; High Card</li>
-              <li>Presenças ativadas com 3 cartas do mesmo naipe</li>
-              <li>Açougueiro (♠): Morte | Enfermeira (♥): Proteção | Fiandeira (♦): Passado | Farol (♣): Jornada</li>
+              <li>{{localize "SACRAMENTO.DuelPokerRanking"}}</li>
+              <li>{{localize "SACRAMENTO.DuelSuitPresence"}}</li>
+              <li>{{localize "SACRAMENTO.DuelSuitEffects"}}</li>
             </ul>
           </div>
         </div>

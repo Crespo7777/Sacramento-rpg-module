@@ -1,6 +1,9 @@
 import { fitSheetNameInputs } from "../helpers/sheet-text.mjs";
+import { ActorSheetV1, DialogV1 } from "../compat/foundry-v1.mjs";
+import { format } from "../helpers/i18n.mjs";
+import { escapeHTML } from "../helpers/chat.mjs";
 
-export class SacramentoCharacterSheet extends ActorSheet {
+export class SacramentoCharacterSheet extends ActorSheetV1 {
 
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
@@ -237,7 +240,7 @@ export class SacramentoCharacterSheet extends ActorSheet {
       </form>
     `;
 
-    new Dialog({
+    new DialogV1({
       title: game.i18n.localize("SACRAMENTO.Rest"),
       content,
       buttons: {
@@ -295,9 +298,9 @@ export class SacramentoCharacterSheet extends ActorSheet {
     const li = event.currentTarget.closest(".item");
     const item = this.actor.items.get(li.dataset.itemId);
     if (!item) return;
-    const confirmed = await Dialog.confirm({
+    const confirmed = await DialogV1.confirm({
       title: game.i18n.localize("SACRAMENTO.RemoveItem"),
-      content: `<p>${game.i18n.format("SACRAMENTO.RemoveItemConfirm", { name: item.name })}</p>`,
+      content: `<p>${game.i18n.format("SACRAMENTO.RemoveItemConfirm", { name: escapeHTML(item.name) })}</p>`,
     });
     if (confirmed) await item.delete();
   }
@@ -325,12 +328,17 @@ export class SacramentoCharacterSheet extends ActorSheet {
     if (!item || item.type !== "weapon") return;
     const { ammoMax, ammoCurrent, reloadActions } = item.system;
     if (ammoCurrent >= ammoMax) {
-      return ui.notifications.info(`${item.name} já está com a munição cheia.`);
+      return ui.notifications.info(format("ItemReloadFull", { name: item.name }));
     }
     await item.update({ "system.ammoCurrent": ammoMax });
     ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-      content: `<div class="sacramento-roll"><strong>${item.name}</strong> recarregada! (${ammoMax}/${ammoMax}) — ${reloadActions} ação(ões) gastas.</div>`,
+      content: `<div class="sacramento-roll">${format("ItemReloaded", {
+        name: `<strong>${escapeHTML(item.name)}</strong>`,
+        current: ammoMax,
+        max: ammoMax,
+        actions: reloadActions,
+      })}</div>`,
     });
   }
 
@@ -352,7 +360,7 @@ export class SacramentoCharacterSheet extends ActorSheet {
 
   async _onAddAccommodation(event) {
     event.preventDefault();
-    const accommodations = this.actor.system.band.accommodations || [];
+    const accommodations = (this.actor.system.band.accommodations || []).map(entry => ({ ...entry }));
     accommodations.push({ type: "descanso", npc: "", bonusLevel: 0 });
     await this.actor.update({ "system.band.accommodations": accommodations });
   }
@@ -360,14 +368,14 @@ export class SacramentoCharacterSheet extends ActorSheet {
   async _onDeleteAccommodation(event) {
     event.preventDefault();
     const index = parseInt(event.currentTarget.dataset.index);
-    const accommodations = this.actor.system.band.accommodations || [];
+    const accommodations = (this.actor.system.band.accommodations || []).map(entry => ({ ...entry }));
     accommodations.splice(index, 1);
     await this.actor.update({ "system.band.accommodations": accommodations });
   }
 
   async _onAddCrime(event) {
     event.preventDefault();
-    const crimes = this.actor.system.bounty.crimes || [];
+    const crimes = (this.actor.system.bounty.crimes || []).map(entry => ({ ...entry }));
     crimes.push({ name: "", value: 0 });
     await this.actor.update({ "system.bounty.crimes": crimes });
     await this._recalcBounty();
@@ -376,7 +384,7 @@ export class SacramentoCharacterSheet extends ActorSheet {
   async _onDeleteCrime(event) {
     event.preventDefault();
     const index = parseInt(event.currentTarget.dataset.index);
-    const crimes = this.actor.system.bounty.crimes || [];
+    const crimes = (this.actor.system.bounty.crimes || []).map(entry => ({ ...entry }));
     crimes.splice(index, 1);
     await this.actor.update({ "system.bounty.crimes": crimes });
     await this._recalcBounty();
@@ -384,7 +392,7 @@ export class SacramentoCharacterSheet extends ActorSheet {
 
   async _onAddConsequence(event) {
     event.preventDefault();
-    const consequences = this.actor.system.permanentConsequences || [];
+    const consequences = [...(this.actor.system.permanentConsequences || [])];
     consequences.push("");
     await this.actor.update({ "system.permanentConsequences": consequences });
   }
@@ -392,7 +400,7 @@ export class SacramentoCharacterSheet extends ActorSheet {
   async _onDeleteConsequence(event) {
     event.preventDefault();
     const index = parseInt(event.currentTarget.dataset.index);
-    const consequences = this.actor.system.permanentConsequences || [];
+    const consequences = [...(this.actor.system.permanentConsequences || [])];
     consequences.splice(index, 1);
     await this.actor.update({ "system.permanentConsequences": consequences });
   }

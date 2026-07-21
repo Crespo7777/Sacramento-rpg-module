@@ -49,5 +49,5 @@ export async function preloadTemplates() {
     "systems/sacramento-rpg/templates/item/item-sheet.hbs",
     "systems/sacramento-rpg/templates/chat/roll-result.hbs",
   ];
-  return loadTemplates(templatePaths);
+  return foundry.applications.handlebars.loadTemplates(templatePaths);
 }

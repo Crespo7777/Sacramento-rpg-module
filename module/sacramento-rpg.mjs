@@ -17,11 +17,18 @@ import { SacramentoCharacterSheet } from "./sheets/character-sheet.mjs";
 import { SacramentoNPCSheet } from "./sheets/npc-sheet.mjs";
 import { SacramentoMountSheet } from "./sheets/mount-sheet.mjs";
 import { SacramentoItemSheet } from "./sheets/item-sheet.mjs";
+import { ActorSheetV1, DialogV1, ItemSheetV1 } from "./compat/foundry-v1.mjs";
 
 import { SACRAMENTO } from "./helpers/config.mjs";
 import { registerHandlebarsHelpers, preloadTemplates } from "./helpers/templates.mjs";
 import { bonusValue, getTargetData, registerChatCardListeners, renderDorOverflowCard, renderRollCard } from "./helpers/chat.mjs";
 import * as skillMacros from "./helpers/skill-macros.mjs";
+import {
+  isActiveGMExecutor,
+  migrateExistingActorsAndTokens,
+  TOKEN_VISION_MIGRATION_SETTING,
+} from "./helpers/token-config.mjs";
+import { localize } from "./helpers/i18n.mjs";
 
 Hooks.once("init", function () {
   game.sacramento = {
@@ -50,25 +57,26 @@ Hooks.once("init", function () {
   CONFIG.Actor.documentClass = SacramentoActor;
   CONFIG.Item.documentClass = SacramentoItem;
 
-  Actors.unregisterSheet("core", ActorSheet);
-  Actors.registerSheet("sacramento-rpg", SacramentoCharacterSheet, {
+  const { DocumentSheetConfig } = foundry.applications.apps;
+  DocumentSheetConfig.unregisterSheet(foundry.documents.Actor, "core", ActorSheetV1);
+  DocumentSheetConfig.registerSheet(foundry.documents.Actor, "sacramento-rpg", SacramentoCharacterSheet, {
     types: ["character"],
     makeDefault: true,
     label: "SACRAMENTO.SheetCharacter",
   });
-  Actors.registerSheet("sacramento-rpg", SacramentoNPCSheet, {
+  DocumentSheetConfig.registerSheet(foundry.documents.Actor, "sacramento-rpg", SacramentoNPCSheet, {
     types: ["npc"],
     makeDefault: true,
     label: "SACRAMENTO.SheetNPC",
   });
-  Actors.registerSheet("sacramento-rpg", SacramentoMountSheet, {
+  DocumentSheetConfig.registerSheet(foundry.documents.Actor, "sacramento-rpg", SacramentoMountSheet, {
     types: ["mount"],
     makeDefault: true,
     label: "SACRAMENTO.SheetMount",
   });
 
-  Items.unregisterSheet("core", ItemSheet);
-  Items.registerSheet("sacramento-rpg", SacramentoItemSheet, {
+  DocumentSheetConfig.unregisterSheet(foundry.documents.Item, "core", ItemSheetV1);
+  DocumentSheetConfig.registerSheet(foundry.documents.Item, "sacramento-rpg", SacramentoItemSheet, {
     makeDefault: true,
     label: "SACRAMENTO.SheetItem",
   });
@@ -86,11 +94,21 @@ Hooks.once("init", function () {
     type: Boolean,
     default: false
   });
+
+  game.settings.register("sacramento-rpg", TOKEN_VISION_MIGRATION_SETTING, {
+    name: "Default Token Vision Migration Version",
+    hint: "Track the completed migration version for default token vision.",
+    scope: "world",
+    config: false,
+    type: Number,
+    default: 0
+  });
 });
 
 Hooks.once("ready", async function () {
-  
-  if (!game.user.isGM) return;
+  if (!isActiveGMExecutor(game.user, game.users.activeGM)) return;
+
+  await migrateExistingActorsAndTokens();
 
   
   const shown = game.settings.get("sacramento-rpg", "welcomeMessageShown");
@@ -121,11 +139,11 @@ Hooks.once("ready", async function () {
         letter-spacing: 0.5px;
         text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.6);
       ">
-        🤠 Sacramento RPG
+        ${localize("WelcomeTitle")}
       </h3>
       
       <p style="text-align: justify; line-height: 1.35; margin: 0 0 10px 0;">
-        Seja bem-vindo a <strong>Sacramento RPG</strong>, um faroeste brasileiro ambientado nas terras perigosas e místicas de Minas Gerais!
+        ${localize("WelcomeIntro")}
       </p>
       
       <div style="
@@ -144,27 +162,27 @@ Hooks.once("ready", async function () {
           border-bottom: 1px dashed rgba(73, 56, 34, 0.2);
           padding-bottom: 2px;
         ">
-          📖 Regras Rápidas
+          ${localize("WelcomeQuickRules")}
         </h4>
         
         <div style="margin-bottom: 8px;">
           <div style="font-weight: bold; color: #4e3c29; font-size: 0.95em;">
-            🔸 NdC (Nível de Canalhice)
+            ${localize("WelcomeNPCPower")}
           </div>
           <div style="padding-left: 10px; font-size: 0.9em; line-height: 1.3; color: #3c2f21;">
-            Define o poder e atributos dos NPCs:
-            <div style="margin-top: 2px;">• Vida: <strong style="color: #9e2a2a;">NdC &times; 3</strong></div>
-            <div>• Ações: <strong style="color: #9e2a2a;">NdC + 1</strong></div>
-            <div>• Testes/Ataques: <strong style="color: #9e2a2a;">1d6 + NdC</strong></div>
+            ${localize("WelcomeNPCPowerText")}
+            <div style="margin-top: 2px;">• ${localize("Vida")}: <strong style="color: #9e2a2a;">NdC &times; 3</strong></div>
+            <div>• ${localize("Acoes")}: <strong style="color: #9e2a2a;">NdC + 1</strong></div>
+            <div>• ${localize("TestsAttacks")}: <strong style="color: #9e2a2a;">1d6 + NdC</strong></div>
           </div>
         </div>
 
         <div>
           <div style="font-weight: bold; color: #4e3c29; font-size: 0.95em;">
-            🔸 NA (Número-Alvo)
+            ${localize("WelcomeTargetNumber")}
           </div>
           <div style="padding-left: 10px; font-size: 0.9em; line-height: 1.3; color: #3c2f21;">
-            Dificuldade padrão para o teste de jogadores é <strong style="color: #9e2a2a;">6</strong>.
+            ${localize("WelcomeStandardDifficultyText")}
           </div>
         </div>
       </div>
@@ -175,9 +193,9 @@ Hooks.once("ready", async function () {
         font-size: 0.85em;
         line-height: 1.4;
       ">
-        <span style="display: block; font-weight: bold; color: #4e3c29; font-family: 'Rye', serif; font-size: 0.9em; margin-bottom: 2px;">🛠️ Suporte e Feedback:</span>
-        <span style="display: block;">💬 <strong>Discord:</strong> <a href="https://discord.com" target="_blank" style="color: #9e2a2a; font-weight: bold; text-decoration: none;">crespoh</a></span>
-        <span style="display: block;">📧 <strong>E-mail:</strong> <a href="mailto:projettosrpg@gmail.com" style="color: #9e2a2a; font-weight: bold; text-decoration: none;">projettosrpg@gmail.com</a></span>
+        <span style="display: block; font-weight: bold; color: #4e3c29; font-family: 'Rye', serif; font-size: 0.9em; margin-bottom: 2px;">${localize("WelcomeSupport")}</span>
+        <span style="display: block;">💬 <strong>${localize("Discord")}:</strong> <a href="https://discord.com" target="_blank" style="color: #9e2a2a; font-weight: bold; text-decoration: none;">crespoh</a></span>
+        <span style="display: block;">📧 <strong>${localize("Email")}:</strong> <a href="mailto:projettosrpg@gmail.com" style="color: #9e2a2a; font-weight: bold; text-decoration: none;">projettosrpg@gmail.com</a></span>
       </div>
     </div>
   `;
@@ -189,12 +207,12 @@ Hooks.once("ready", async function () {
   });
 
   
-  new Dialog({
-    title: "Sacramento RPG",
+  new DialogV1({
+    title: localize("WelcomeTitle"),
     content: content,
     buttons: {
       close: {
-        label: "🤠 Começar Aventura",
+        label: localize("StartAdventure"),
         callback: () => {}
       }
     },

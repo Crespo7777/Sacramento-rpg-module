@@ -1,6 +1,8 @@
 
 import { bonusValue, renderRollCard } from "../helpers/chat.mjs";
 import { fitSheetNameInputs } from "../helpers/sheet-text.mjs";
+import { ActorSheetV1 } from "../compat/foundry-v1.mjs";
+import { format, localize } from "../helpers/i18n.mjs";
 
 function mountFidelityBonus(systemData, attr) {
   const fid = Number(systemData?.fidelidade ?? 0) || 0;
@@ -12,7 +14,7 @@ function mountFidelityBonus(systemData, attr) {
   return bonus;
 }
 
-export class SacramentoMountSheet extends ActorSheet {
+export class SacramentoMountSheet extends ActorSheetV1 {
 
     static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
@@ -129,21 +131,21 @@ export class SacramentoMountSheet extends ActorSheet {
 
     const d6 = roll.dice[0].results[0].result;
     const success = roll.total >= na;
-    const label = attr === "potencia" ? "Potência" : "Resistência";
+    const label = localize(attr === "potencia" ? "MountPotencia" : "MountResistencia");
 
     const chatData = {
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-      flavor: `Teste de ${label}`,
+      flavor: format("TestOf", { name: label }),
       content: renderRollCard({
         title: label,
-        subtitle: `Teste da montaria ${this.actor.name}`,
+        subtitle: format("TestMountNamed", { name: this.actor.name }),
         total: roll.total,
         breakdown: [
           { label: "d6", value: d6 },
-          { label: "Montaria", value: bonusValue(montariaAnt) },
+          { label: localize("Mount"), value: bonusValue(montariaAnt) },
           { label, value: bonusValue(mountAttr) },
         ],
-        verdict: success ? "Sucesso" : "Fracasso",
+        verdict: localize(success ? "Success" : "Failure"),
         success,
         details: [{ label: "NA", value: na }],
       }),

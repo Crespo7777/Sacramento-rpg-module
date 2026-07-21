@@ -2,7 +2,7 @@
   "id": "sacramento-rpg",
   "title": "Sacramento RPG",
   "description": "Sistema Sacramento RPG para Foundry VTT — Faroeste brasileiro ambientado em Minas Gerais. Baseado no livro de Thiago 'Calango' Elias e Ramon Mineiro (Jambô Editora).",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "compatibility": {
     "minimum": "13",
     "verified": "13.350"

@@ -1,6 +1,7 @@
 
 import { bonusValue, renderDorOverflowCard, renderRollCard } from "../helpers/chat.mjs";
 import { applyDefaultTokenVision } from "../helpers/token-config.mjs";
+import { format, localize } from "../helpers/i18n.mjs";
 
 function mountFidelityBonus(systemData, attr) {
   const fid = Number(systemData?.fidelidade ?? 0) || 0;
@@ -19,11 +20,7 @@ export class SacramentoActor extends Actor {
     if (allowed === false) return false;
 
     const defaultToken = applyDefaultTokenVision(this.prototypeToken?.toObject?.() ?? data.prototypeToken ?? {});
-    if (this.prototypeToken?.updateSource) {
-      this.prototypeToken.updateSource(defaultToken);
-    }
-
-    data.prototypeToken = defaultToken;
+    this.prototypeToken.updateSource(defaultToken);
     return true;
   }
 
@@ -160,18 +157,18 @@ export class SacramentoActor extends Actor {
           let bonusText = "";
           if (bonuses.vida) {
             const vidaGain = bonuses.vida === true ? Math.max(1, this.system.attributes?.fisico?.value || 0) : bonuses.vida;
-            bonusText += `<li>+${vidaGain} Vida Máxima</li>`;
+            bonusText += `<li>${format("LevelBonusMaxLife", { amount: vidaGain })}</li>`;
           }
-          if (bonuses.antecedente) bonusText += `<li>+${bonuses.antecedente} Ponto de Antecedente</li>`;
-          if (bonuses.atributo) bonusText += `<li>+${bonuses.atributo} Ponto de Atributo</li>`;
-          if (bonuses.habilidade) bonusText += `<li>+${bonuses.habilidade} Nova Habilidade</li>`;
+          if (bonuses.antecedente) bonusText += `<li>${format("LevelBonusBackground", { amount: bonuses.antecedente })}</li>`;
+          if (bonuses.atributo) bonusText += `<li>${format("LevelBonusAttribute", { amount: bonuses.atributo })}</li>`;
+          if (bonuses.habilidade) bonusText += `<li>${format("LevelBonusSkill", { amount: bonuses.habilidade })}</li>`;
 
           ChatMessage.create({
             speaker: ChatMessage.getSpeaker({ actor: this }),
             content: `
               <div class="sacramento-roll level-up">
-                <h3>LEVEL UP! Nível ${newLevel}</h3>
-                <p>Você subiu de nível! Escolha seus bônus:</p>
+                <h3>${format("LevelUpTitle", { level: newLevel })}</h3>
+                <p>${localize("LevelUpPrompt")}</p>
                 <ul>${bonusText}</ul>
               </div>
             `
@@ -189,7 +186,7 @@ export class SacramentoActor extends Actor {
     const fidelityBonus = mountFidelityBonus(this.system.mount, attr);
     const mAttr = baseAttr + fidelityBonus;
     const bonus = pAnt + mAttr;
-    const label = attr === "potencia" ? "Potência (Montaria)" : "Resistência (Montaria)";
+    const label = `${localize(attr === "potencia" ? "MountPotencia" : "MountResistencia")} (${localize("Mount")})`;
     const na = 6;
 
     const roll = new Roll("1d6 + @bonus", { bonus });
@@ -200,17 +197,17 @@ export class SacramentoActor extends Actor {
 
     const chatData = {
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: `Teste de ${label} — NA ${na}`,
+      flavor: format("RollThreshold", { name: format("TestOf", { name: label }), na }),
       content: renderRollCard({
         title: label,
-        subtitle: "Teste de montaria",
+        subtitle: localize("TestMount"),
         total: roll.total,
         breakdown: [
           { label: "d6", value: d6 },
-          { label: "Montaria", value: bonusValue(pAnt) },
-          { label: attr === "potencia" ? "Potência" : "Resistência", value: bonusValue(mAttr) },
+          { label: localize("Mount"), value: bonusValue(pAnt) },
+          { label: localize(attr === "potencia" ? "MountPotencia" : "MountResistencia"), value: bonusValue(mAttr) },
         ],
-        verdict: success ? "Sucesso" : "Fracasso",
+        verdict: localize(success ? "Success" : "Failure"),
         success,
         details: [{ label: "NA", value: na }],
       }),
@@ -234,16 +231,16 @@ export class SacramentoActor extends Actor {
 
     const chatData = {
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: `${label} — NA ${na}`,
+      flavor: format("RollThreshold", { name: label, na }),
       content: renderRollCard({
         title: label,
-        subtitle: "Teste de antecedente",
+        subtitle: localize("TestBackground"),
         total: roll.total,
         breakdown: [
           { label: "d6", value: d6 },
-          { label: "Bônus", value: bonusValue(bonus) },
+          { label: localize("Bonus"), value: bonusValue(bonus) },
         ],
-        verdict: autoFail ? "Falha automática (1)" : success ? "Sucesso" : "Fracasso",
+        verdict: localize(autoFail ? "AutoFailure" : success ? "Success" : "Failure"),
         success: autoFail ? false : success,
         details: [{ label: "NA", value: na }],
       }),
@@ -266,16 +263,16 @@ export class SacramentoActor extends Actor {
 
     const chatData = {
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: `Teste de ${label} — NA ${na}`,
+      flavor: format("RollThreshold", { name: format("TestOf", { name: label }), na }),
       content: renderRollCard({
         title: label,
-        subtitle: "Teste de atributo",
+        subtitle: localize("TestAttribute"),
         total: roll.total,
         breakdown: [
           { label: "d6", value: d6 },
-          { label: "Bônus", value: bonusValue(bonus) },
+          { label: localize("Bonus"), value: bonusValue(bonus) },
         ],
-        verdict: success ? "Sucesso" : "Fracasso",
+        verdict: localize(success ? "Success" : "Failure"),
         success,
         details: [{ label: "NA", value: na }],
       }),
@@ -293,12 +290,12 @@ export class SacramentoActor extends Actor {
 
     const chatData = {
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: "Teste de Morte",
+      flavor: localize("DeathTest"),
       content: renderRollCard({
-        title: "Teste de Morte",
-        subtitle: "Sobrevive com 1 ou 6",
+        title: localize("DeathTest"),
+        subtitle: localize("SurvivesOn"),
         total: d6,
-        verdict: survived ? "Sobreviveu" : "Morreu",
+        verdict: localize(survived ? "Survived" : "Died"),
         success: survived,
         extraClass: "death-roll",
       }),
@@ -317,7 +314,7 @@ export class SacramentoActor extends Actor {
     }
 
     if (type !== "vida" && type !== "dor") {
-      ui.notifications.warn('Tipo de dano inválido (use "vida" ou "dor").');
+      ui.notifications.warn(localize("InvalidDamageType"));
       return { rawDamage, finalDamage: 0, before, after: before, protectionReduction: 0 };
     }
 
@@ -398,12 +395,12 @@ export class SacramentoActor extends Actor {
 
     const cond = this.system?.conditions;
     if (!cond?.vida || !cond?.dor) {
-      ui.notifications.warn("Este ator não usa Vida/Dor do Sacramento.");
+      ui.notifications.warn(localize("ActorNoLifePain"));
       return { applied: 0, overflows: [] };
     }
 
     if (type !== "vida" && type !== "dor") {
-      ui.notifications.warn('Tipo de dano inválido (use "vida" ou "dor").');
+      ui.notifications.warn(localize("InvalidDamageType"));
       return { applied: 0, overflows: [] };
     }
 
@@ -436,7 +433,7 @@ export class SacramentoActor extends Actor {
 
     const vida = this.system?.conditions?.vida;
     if (!vida) {
-      ui.notifications.warn("Este ator não possui Vida do Sacramento.");
+      ui.notifications.warn(localize("ActorNoLife"));
       return;
     }
     const cur = vida.value ?? 0;

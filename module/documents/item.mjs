@@ -1,5 +1,6 @@
 
-import { bonusValue, getTargetData, renderRollCard } from "../helpers/chat.mjs";
+import { bonusValue, damageActionFlags, getTargetData, renderRollCard } from "../helpers/chat.mjs";
+import { format, localize } from "../helpers/i18n.mjs";
 
 function escapeHTML(value) {
   return String(value ?? "")
@@ -74,7 +75,7 @@ export class SacramentoItem extends Item {
     const itemData = this.system;
     const isNPC = actor.type === "npc";
     const bonus = isNPC ? (actor.system.ndc ?? 1) : (actor.system.antecedentes?.violencia?.value ?? 0);
-    const bonusLabel = isNPC ? "NdC" : "Violência";
+    const bonusLabel = isNPC ? localize("NdC") : localize("Violencia");
     if (itemData.weaponType === "firearm" && itemData.ammoCurrent <= 0) {
       ui.notifications.warn(game.i18n.localize("SACRAMENTO.NoAmmo"));
       return null;
@@ -91,36 +92,53 @@ export class SacramentoItem extends Item {
       await this.update({ "system.ammoCurrent": ammoAfter });
     }
 
-    const damageLabel = itemData.damageType === "vida" ? "Vida" : "Dor";
+    const damageLabel = localize(itemData.damageType === "vida" ? "Vida" : "Dor");
     const target = getTargetData();
     let verdict = "";
     let success = null;
     if (autoFail) {
       success = false;
-      verdict = "Falha automática (1)";
+      verdict = localize("AutoFailure");
     } else if (target) {
       success = roll.total >= target.defense;
-      verdict = `${success ? "ACERTOU" : "ERROU"} (Defesa ${target.defense})`;
+      verdict = format(success ? "HitDefense" : "MissDefense", { defense: target.defense });
     }
 
     const details = [
-      { label: "Dano", value: `${itemData.damage} ${damageLabel}` },
+      { label: localize("Damage"), value: `${itemData.damage} ${damageLabel}` },
     ];
     if (itemData.weaponType === "firearm") {
-      details.push({ label: "Munição", value: `${ammoAfter}/${itemData.ammoMax}` });
+      details.push({ label: localize("AmmoCurrent"), value: `${ammoAfter}/${itemData.ammoMax}` });
     }
     if (target) {
-      details.unshift({ label: "Alvo", value: target.name });
+      details.unshift({ label: localize("Target"), value: target.name });
     }
 
+    const actions = success === true && target?.uuid ? [{
+      id: `damage-${this.id}-${Date.now()}`,
+      type: "damage",
+      className: "sr-apply-damage",
+      label: format("ApplyDamage", { damage: itemData.damage, type: damageLabel }),
+      targetUuid: target.uuid,
+      targetName: target.name,
+      damage: itemData.damage,
+      damageType: itemData.damageType,
+      sourceType: itemData.weaponType,
+    }] : [];
     const chatData = {
       speaker: ChatMessage.getSpeaker({ actor }),
-      flavor: target
-        ? `${actor.name} ataca ${target.name} com ${this.name}`
-        : `${actor.name} prepara ${this.name}`,
+      flags: damageActionFlags(actions),
+      flavor: format(target ? "AttackTargetFlavor" : "PrepareAttackFlavor", {
+        actor: actor.name,
+        target: target?.name,
+        attack: this.name,
+      }),
       content: renderRollCard({
         title: this.name,
-        subtitle: target ? `${actor.name} → ${target.name}` : `${actor.name} → sem alvo`,
+        subtitle: format(target ? "ActorToTarget" : "ActorWithoutTarget", {
+          actor: actor.name,
+          target: target?.name,
+        }),
         total: roll.total,
         breakdown: [
           { label: "d6", value: d6 },
@@ -129,17 +147,7 @@ export class SacramentoItem extends Item {
         verdict,
         success,
         details,
-        actions: success === true && target?.uuid ? [{
-          id: `damage-${this.id}-${Date.now()}`,
-          type: "damage",
-          className: "sr-apply-damage",
-          label: `Aplicar ${itemData.damage} ${damageLabel}`,
-          targetUuid: target.uuid,
-          targetName: target.name,
-          damage: itemData.damage,
-          damageType: itemData.damageType,
-          sourceType: itemData.weaponType,
-        }] : [],
+        actions,
         extraClass: "weapon-roll",
       }),
     };
@@ -161,12 +169,12 @@ export class SacramentoItem extends Item {
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
       content: renderItemInfoCard({
         item: this,
-        subtitle: "Consumível usado",
+        subtitle: localize("ConsumableUsed"),
         description: itemData.effect || itemData.description || "",
         details: [
-          { label: "Usos restantes", value: `${itemData.uses.value - 1}/${itemData.uses.max}` },
-          { label: "Quantidade", value: itemData.quantity },
-          { label: "Espaço", value: itemData.space },
+          { label: localize("RemainingUses"), value: `${itemData.uses.value - 1}/${itemData.uses.max}` },
+          { label: localize("Quantity"), value: itemData.quantity },
+          { label: localize("Space"), value: itemData.space },
         ],
         state: "consumable-roll",
       }),
@@ -181,27 +189,27 @@ export class SacramentoItem extends Item {
 
     if (this.type === "armor") {
       details.push(
-        { label: "Redução", value: itemData.reduction },
-        { label: "Limite", value: itemData.limit },
-        { label: "Pen. Movimento", value: itemData.penaltyMovement },
-        { label: "Pen. Ações", value: itemData.penaltyActions },
+        { label: localize("Reduction"), value: itemData.reduction },
+        { label: localize("Limit"), value: itemData.limit },
+        { label: localize("PenaltyMovementShort"), value: itemData.penaltyMovement },
+        { label: localize("PenaltyActionsShort"), value: itemData.penaltyActions },
       );
     } else if (this.type === "gear") {
       details.push(
-        { label: "Preço", value: itemData.price },
-        { label: "Espaço", value: itemData.space },
-        { label: "Quantidade", value: itemData.quantity },
+        { label: localize("Price"), value: itemData.price },
+        { label: localize("Space"), value: itemData.space },
+        { label: localize("Quantity"), value: itemData.quantity },
       );
     } else if (this.type === "skill") {
       details.push(
-        { label: "Tipo", value: itemData.skillType === "combat" ? "Combate" : "Profissão" },
-        { label: "Preço", value: itemData.price },
+        { label: localize("Type"), value: localize(itemData.skillType === "combat" ? "SkillCombat" : "SkillProfession") },
+        { label: localize("Price"), value: itemData.price },
       );
     } else if (this.type === "signcard") {
       details.push(
-        { label: "Origem", value: itemData.source },
-        { label: "Estado", value: itemData.used ? "Usada" : "Disponível" },
-        { label: "Preço", value: itemData.price },
+        { label: localize("Source"), value: itemData.source },
+        { label: localize("State"), value: localize(itemData.used ? "UsedState" : "AvailableState") },
+        { label: localize("Price"), value: itemData.price },
       );
     }
 

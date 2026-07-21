@@ -22,6 +22,7 @@ build/
 out/
 
 # Compactados de release (evita commitar arquivos de distribuição pesados)
+/release/
 *.zip
 *.7z
 *.tar.gz

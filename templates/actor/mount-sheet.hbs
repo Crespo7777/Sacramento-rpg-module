@@ -57,7 +57,7 @@
           <input type="number" name="system.fidelidade" value="{{system.fidelidade}}" min="0" max="5" />
           <span>/5</span>
         </div>
-        <small>{{attributePoints}}/3 atributos</small>
+        <small>{{attributePoints}}/3 {{localize "SACRAMENTO.Attributes"}}</small>
       </div>
     </div>
 
@@ -107,7 +107,7 @@
           <span><i class="fas fa-route"></i> {{localize "SACRAMENTO.MountMovement"}}</span>
         </div>
         <div class="mount-v2-big-readout">{{movementPerAction}}m</div>
-        <small>por ação de movimento montado</small>
+        <small>{{localize "SACRAMENTO.PerMountedMoveAction"}}</small>
       </div>
     </section>
 
@@ -118,11 +118,11 @@
         </div>
         <button type="button" class="mount-v2-roll roll-mount-test" data-attr="potencia">
           <span>{{localize "SACRAMENTO.MountTestPotencia"}}</span>
-          <strong>1d6 + Montaria + {{effectivePotencia}}</strong>
+          <strong>1d6 + {{localize "SACRAMENTO.Mount"}} + {{effectivePotencia}}</strong>
         </button>
         <button type="button" class="mount-v2-roll roll-mount-test" data-attr="resistencia">
           <span>{{localize "SACRAMENTO.MountTestResistencia"}}</span>
-          <strong>1d6 + Montaria + {{effectiveResistencia}}</strong>
+          <strong>1d6 + {{localize "SACRAMENTO.Mount"}} + {{effectiveResistencia}}</strong>
         </button>
         <div class="mount-v2-owner-note">
           <i class="fas fa-user"></i>

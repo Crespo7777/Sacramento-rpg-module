@@ -1,5 +1,7 @@
 
-export class SacramentoItemSheet extends ItemSheet {
+import { ItemSheetV1 } from "../compat/foundry-v1.mjs";
+
+export class SacramentoItemSheet extends ItemSheetV1 {
 
     static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {

@@ -1,4 +1,6 @@
-import { bonusValue, getTargetData, renderDorOverflowCard, renderRollCard } from "./chat.mjs";
+import { bonusValue, damageActionFlags, getTargetData, renderDorOverflowCard, renderRollCard } from "./chat.mjs";
+import { DialogV1 } from "../compat/foundry-v1.mjs";
+import { format, localize } from "./i18n.mjs";
 
 function selectedActor() {
   return canvas.tokens.controlled[0]?.actor ?? game.user.character ?? null;
@@ -78,7 +80,7 @@ function actorBonus(actor, kind, key) {
 }
 
 function bonusSource(actor, source) {
-  if (!source || source === "manual") return { label: "Manual", bonus: 0 };
+  if (!source || source === "manual") return { label: localize("Manual"), bonus: 0 };
   if (source === "npc.ndc") return { label: "NdC", bonus: actorBonus(actor, "npc") };
 
   const [kind, key] = source.split(".");
@@ -88,14 +90,14 @@ function bonusSource(actor, source) {
 }
 
 function damageTypeLabel(type) {
-  return type === "vida" ? "Vida" : "Dor";
+  return localize(type === "vida" ? "Vida" : "Dor");
 }
 
 function weaponOptions(actor) {
   const weapons = Array.from(actor?.items?.values?.() ?? []).filter(item => item.type === "weapon");
   const equipped = weapons.find(item => item.system?.equipped) ?? weapons[0] ?? null;
   const options = [
-    `<option value="" ${equipped ? "" : "selected"}>Sem arma / manual</option>`,
+    `<option value="" ${equipped ? "" : "selected"}>${localize("NoWeaponManual")}</option>`,
     ...weapons.map(item => `<option value="${esc(item.id)}" ${item.id === equipped?.id ? "selected" : ""}>${esc(item.name)}</option>`),
   ];
   return { weapons, equipped, html: options.join("") };
@@ -131,7 +133,7 @@ function skillAttackPreset(actor, mode) {
   const level = actorLevel(actor);
   const fisico = actorBonus(actor, "attribute", "fisico");
   const preset = {
-    label: "Ataque",
+    label: localize("Attack"),
     testBonus: 0,
     damageBonus: 0,
     fixedBaseDamage: null,
@@ -142,27 +144,27 @@ function skillAttackPreset(actor, mode) {
 
   switch (mode) {
     case "armasNatureza":
-      return { ...preset, label: "Armas da Natureza", damageBonus: fisico, note: `+${fisico} dano por Físico com arma rústica.` };
+      return { ...preset, label: localize("SkillArmasNatureza"), damageBonus: fisico, note: format("SkillNoteArmasNatureza", { bonus: fisico }) };
     case "ataqueSacana":
-      return { ...preset, label: "Ataque Sacana", damageBonus: levelValue(level, { 1: 1, 3: 3, 6: 6 }), note: "Use apenas quando o ataque surpresa com lâmina oculta se aplica." };
+      return { ...preset, label: localize("SkillAtaqueSacana"), damageBonus: levelValue(level, { 1: 1, 3: 3, 6: 6 }), note: localize("SkillNoteAtaqueSacana") };
     case "brigaPequena":
-      return { ...preset, label: "Briga de Bar", fixedBaseDamage: 3, note: "Objeto improvisado pequeno/médio: 3 de dano." };
+      return { ...preset, label: localize("SkillBrigaBar"), fixedBaseDamage: 3, note: localize("SkillNoteBrigaPequena") };
     case "brigaGrande":
-      return { ...preset, label: "Briga de Bar", testBonus: -1, fixedBaseDamage: 1, note: "Objeto improvisado grande: 1 de dano e -1 no teste de Violência." };
+      return { ...preset, label: localize("SkillBrigaBar"), testBonus: -1, fixedBaseDamage: 1, note: localize("SkillNoteBrigaGrande") };
     case "dedoQuente":
-      return { ...preset, label: "Dedo Quente", testBonus: 1, damageBonus: levelValue(level, { 1: 1, 3: 2, 6: 3 }), note: "Use com revólver; bônus de dano apenas contra alvo sem cobertura." };
+      return { ...preset, label: localize("SkillDedoQuente"), testBonus: 1, damageBonus: levelValue(level, { 1: 1, 3: 2, 6: 3 }), note: localize("SkillNoteDedoQuente") };
     case "furia":
-      return { ...preset, label: "Fúria dos Aflitos", damageBonus: 3, note: "+3 dano corpo a corpo; reduza sua Defesa em 1 até o fim do combate." };
+      return { ...preset, label: localize("SkillFuriaAflitos"), damageBonus: 3, note: localize("SkillNoteFuriaAflitos") };
     case "marretada":
-      return { ...preset, label: "Marretada", damageBonus: fisico, note: `Ataque desarmado: +${fisico} dano por Físico.` };
+      return { ...preset, label: localize("SkillMarretada"), damageBonus: fisico, note: format("SkillNoteMarretada", { bonus: fisico }) };
     case "punhosOriente":
-      return { ...preset, label: "Punhos do Oriente", fixedBaseDamage: 1, note: "Ataque desarmado feito com Movimento; ajuste o dano base se a cena exigir." };
+      return { ...preset, label: localize("SkillPunhosOriente"), fixedBaseDamage: 1, note: localize("SkillNotePunhosOriente") };
     case "quebraOssos":
-      return { ...preset, label: "Quebra-Ossos", damageBonus: levelValue(level, { 1: 1, 3: 2, 6: 3 }), note: "Gasta 1 Movimento + 1 Ação de Combate; pode imobilizar ou aumentar dano." };
+      return { ...preset, label: localize("SkillQuebraOssos"), damageBonus: levelValue(level, { 1: 1, 3: 2, 6: 3 }), note: localize("SkillNoteQuebraOssos") };
     case "valeiMe":
-      return { ...preset, label: "Valei-me", damageBonus: levelValue(level, { 1: 1, 3: 2, 6: 3 }), bonusSource: "antecedente.tradicao", na: 7, note: "Explosivo improvisado: NA 7, gasta 2 Ações de Combate + 1 Movimento por explosivo." };
+      return { ...preset, label: localize("SkillValeiMe"), damageBonus: levelValue(level, { 1: 1, 3: 2, 6: 3 }), bonusSource: "antecedente.tradicao", na: 7, note: localize("SkillNoteValeiMe") };
     case "zoiGaviao":
-      return { ...preset, label: "Zói de Gavião", testBonus: 1, damageBonus: levelValue(level, { 1: 1, 3: 2, 6: 3 }), note: "Use com fuzil/arco longo; bônus de dano apenas em posição vantajosa." };
+      return { ...preset, label: localize("SkillZoiGaviao"), testBonus: 1, damageBonus: levelValue(level, { 1: 1, 3: 2, 6: 3 }), note: localize("SkillNoteZoiGaviao") };
     default:
       return preset;
   }
@@ -197,64 +199,64 @@ async function postSimpleCard(actor, data) {
 
 export async function runSkillAttackMacro() {
   const actor = selectedActor();
-  if (!actor) return ui.notifications.warn("Selecione um token ou configure um personagem do usuário.");
+  if (!actor) return ui.notifications.warn(localize("SelectUserActor"));
 
   const { equipped, html: weaponSelect } = weaponOptions(actor);
   const baseDamage = Number(equipped?.system?.damage ?? 1) || 1;
   const damageType = equipped?.system?.damageType ?? "vida";
   const target = getTargetData();
 
-  new Dialog({
-    title: "Sacramento - Ataque com habilidade",
+  new DialogV1({
+    title: localize("SkillAttackDialog"),
     content: `
       <form class="sacramento-dialog">
         <div class="form-group">
-          <label>Habilidade</label>
+          <label>${localize("Skill")}</label>
           <select id="srMode">
-            <option value="">Ataque normal com ajuste manual</option>
-            <option value="armasNatureza">Armas da Natureza</option>
-            <option value="ataqueSacana">Ataque Sacana</option>
-            <option value="brigaPequena">Briga de Bar - objeto pequeno/médio</option>
-            <option value="brigaGrande">Briga de Bar - objeto grande</option>
-            <option value="dedoQuente">Dedo Quente</option>
-            <option value="furia">Fúria dos Aflitos</option>
-            <option value="marretada">Marretada</option>
-            <option value="punhosOriente">Punhos do Oriente</option>
-            <option value="quebraOssos">Quebra-Ossos</option>
-            <option value="valeiMe">Valei-me</option>
-            <option value="zoiGaviao">Zói de Gavião</option>
+            <option value="">${localize("NormalAttackManual")}</option>
+            <option value="armasNatureza">${localize("SkillArmasNatureza")}</option>
+            <option value="ataqueSacana">${localize("SkillAtaqueSacana")}</option>
+            <option value="brigaPequena">${localize("SkillBrigaBarSmall")}</option>
+            <option value="brigaGrande">${localize("SkillBrigaBarLarge")}</option>
+            <option value="dedoQuente">${localize("SkillDedoQuente")}</option>
+            <option value="furia">${localize("SkillFuriaAflitos")}</option>
+            <option value="marretada">${localize("SkillMarretada")}</option>
+            <option value="punhosOriente">${localize("SkillPunhosOriente")}</option>
+            <option value="quebraOssos">${localize("SkillQuebraOssos")}</option>
+            <option value="valeiMe">${localize("SkillValeiMe")}</option>
+            <option value="zoiGaviao">${localize("SkillZoiGaviao")}</option>
           </select>
         </div>
-        <div class="form-group"><label>Arma/base</label><select id="srWeapon">${weaponSelect}</select></div>
-        <div class="form-group"><label>Dano base</label><input id="srBaseDamage" type="number" value="${baseDamage}" min="0" step="1" /></div>
+        <div class="form-group"><label>${localize("WeaponBase")}</label><select id="srWeapon">${weaponSelect}</select></div>
+        <div class="form-group"><label>${localize("BaseDamage")}</label><input id="srBaseDamage" type="number" value="${baseDamage}" min="0" step="1" /></div>
         <div class="form-group">
-          <label>Tipo de dano</label>
+          <label>${localize("DamageType")}</label>
           <select id="srDamageType">
-            <option value="vida" ${damageType === "vida" ? "selected" : ""}>Vida</option>
-            <option value="dor" ${damageType === "dor" ? "selected" : ""}>Dor</option>
+            <option value="vida" ${damageType === "vida" ? "selected" : ""}>${localize("Vida")}</option>
+            <option value="dor" ${damageType === "dor" ? "selected" : ""}>${localize("Dor")}</option>
           </select>
         </div>
-        <div class="form-group"><label>Ajuste extra no teste</label><input id="srExtraTest" type="number" value="0" step="1" /></div>
-        <div class="form-group"><label>Ajuste extra no dano</label><input id="srExtraDamage" type="number" value="0" step="1" /></div>
-        <div class="form-group"><label>NA sem alvo</label><input id="srNa" type="number" value="${target ? target.defense : 6}" min="2" step="1" /></div>
-        <div class="form-group"><label><input id="srApplyFury" type="checkbox" /> Aplicar -1 Defesa por Fúria dos Aflitos</label></div>
+        <div class="form-group"><label>${localize("ExtraTestAdjustment")}</label><input id="srExtraTest" type="number" value="0" step="1" /></div>
+        <div class="form-group"><label>${localize("ExtraDamageAdjustment")}</label><input id="srExtraDamage" type="number" value="0" step="1" /></div>
+        <div class="form-group"><label>${localize("NoTargetTN")}</label><input id="srNa" type="number" value="${target ? target.defense : 6}" min="2" step="1" /></div>
+        <div class="form-group"><label><input id="srApplyFury" type="checkbox" /> ${localize("ApplyFuryDefense")}</label></div>
         <fieldset>
-          <legend>Condições de habilidade</legend>
-          <label><input id="srDedoNoCover" type="checkbox" /> Dedo Quente: alvo sem cobertura</label>
-          <label><input id="srZoiAdvantage" type="checkbox" /> Zói de Gavião: posição vantajosa com fuzil/arco longo</label>
+          <legend>${localize("SkillConditions")}</legend>
+          <label><input id="srDedoNoCover" type="checkbox" /> ${localize("DedoNoCoverCondition")}</label>
+          <label><input id="srZoiAdvantage" type="checkbox" /> ${localize("ZoiAdvantageCondition")}</label>
         </fieldset>
-        <p class="notes">Alvo atual: <strong>${esc(target?.name ?? "nenhum")}</strong>. O botão de dano só aparece se o ataque acertar um alvo marcado.</p>
+        <p class="notes">${format("CurrentTargetHint", { target: esc(target?.name ?? localize("None")) })}</p>
       </form>
     `,
     buttons: {
       ok: {
-        label: "Rolar",
+        label: localize("Roll"),
         callback: async html => {
           const mode = str(html, "#srMode");
           const preset = skillAttackPreset(actor, mode);
           const weapon = actor.items.get(str(html, "#srWeapon"));
-          if (mode === "dedoQuente" && !isRevolverWeapon(weapon)) return ui.notifications.warn("Dedo Quente exige revólver.");
-          if (mode === "zoiGaviao" && !isFuzilOrLongbow(weapon)) return ui.notifications.warn("Zói de Gavião exige fuzil ou arco longo.");
+          if (mode === "dedoQuente" && !isRevolverWeapon(weapon)) return ui.notifications.warn(localize("RequiresRevolver"));
+          if (mode === "zoiGaviao" && !isFuzilOrLongbow(weapon)) return ui.notifications.warn(localize("RequiresLongWeapon"));
           const source = bonusSource(actor, preset.bonusSource);
           const base = preset.fixedBaseDamage ?? Math.max(0, Math.floor(num(html, "#srBaseDamage", baseDamage)));
           const conditionalSkill = ["dedoQuente", "zoiGaviao"].includes(mode);
@@ -268,12 +270,12 @@ export async function runSkillAttackMacro() {
 
           if (weapon?.system?.weaponType === "firearm") {
             const ammo = Number(weapon.system.ammoCurrent ?? 0);
-            if (ammo <= 0) return ui.notifications.warn(`${weapon.name} está sem munição.`);
+            if (ammo <= 0) return ui.notifications.warn(format("WeaponOutOfAmmo", { name: weapon.name }));
             await weapon.update({ "system.ammoCurrent": Math.max(0, ammo - 1) });
           }
 
           if (mode === "furia" && checked(html, "#srApplyFury")) {
-            await createTemporaryEffect(actor, "Fúria dos Aflitos (-1 Defesa)", [{
+            await createTemporaryEffect(actor, localize("FuriaDefenseEffect"), [{
               key: "system.conditions.defesa.coverBonus",
               mode: CONST.ACTIVE_EFFECT_MODES.ADD,
               value: "-1",
@@ -288,52 +290,60 @@ export async function runSkillAttackMacro() {
           const targetDefense = finalTarget?.defense;
           const threshold = finalTarget && mode !== "valeiMe" ? targetDefense : na;
           const success = !autoFail && roll.total >= threshold;
-          const title = weapon?.name || preset.label || "Ataque";
+          const title = weapon?.name || preset.label || localize("Attack");
           const damageLabel = damageTypeLabel(finalDamageType);
           const details = [
-            ...(finalTarget ? [{ label: "Alvo", value: finalTarget.name }] : []),
-            { label: "Habilidade", value: preset.label },
-            { label: "Dano", value: `${damage} ${damageLabel}` },
+            ...(finalTarget ? [{ label: localize("Target"), value: finalTarget.name }] : []),
+            { label: localize("Skills"), value: preset.label },
+            { label: localize("Damage"), value: `${damage} ${damageLabel}` },
           ];
-          if (conditionalSkill) details.push({ label: "Condição de dano", value: conditionDamageApplies ? "aplicada" : "não aplicada" });
-          if (preset.note) details.push({ label: "Regra", value: preset.note });
+          if (conditionalSkill) details.push({ label: localize("DamageCondition"), value: localize(conditionDamageApplies ? "AppliedState" : "NotAppliedState") });
+          if (preset.note) details.push({ label: localize("Rule"), value: preset.note });
           if (weapon?.system?.weaponType === "firearm") {
-            details.push({ label: "Munição", value: `${Math.max(0, Number(weapon.system.ammoCurrent ?? 0))}/${weapon.system.ammoMax}` });
+            details.push({ label: localize("AmmoCurrent"), value: `${Math.max(0, Number(weapon.system.ammoCurrent ?? 0))}/${weapon.system.ammoMax}` });
           }
 
+          const actions = success && finalTarget?.uuid && damage > 0 ? [{
+            id: `skill-damage-${Date.now()}`,
+            type: "damage",
+            className: "sr-apply-damage",
+            label: format("ApplyDamage", { damage, type: damageLabel }),
+            targetUuid: finalTarget.uuid,
+            targetName: finalTarget.name,
+            damage,
+            damageType: finalDamageType,
+            sourceType: damageSourceFromWeapon(weapon, mode),
+          }] : [];
           await roll.toMessage({
             speaker: speakerFor(actor),
-            flavor: finalTarget ? `${actor.name} ataca ${finalTarget.name} com ${title}` : `${actor.name} usa ${preset.label}`,
+            flags: damageActionFlags(actions),
+            flavor: finalTarget
+              ? format("AttackTargetFlavor", { actor: actor.name, target: finalTarget.name, attack: title })
+              : format("UseSkillFlavor", { actor: actor.name, skill: preset.label }),
             content: renderRollCard({
               title,
-              subtitle: finalTarget ? `${actor.name} → ${finalTarget.name}` : `${actor.name} → sem alvo`,
+              subtitle: format(finalTarget ? "ActorToTarget" : "ActorWithoutTarget", { actor: actor.name, target: finalTarget?.name }),
               total: roll.total,
               breakdown: [
                 { label: "d6", value: d6 },
                 { label: source.label, value: bonusValue(source.bonus) },
-                ...(preset.testBonus ? [{ label: "Habilidade", value: bonusValue(preset.testBonus) }] : []),
-                ...(num(html, "#srExtraTest", 0) ? [{ label: "Ajuste", value: bonusValue(num(html, "#srExtraTest", 0)) }] : []),
+                ...(preset.testBonus ? [{ label: localize("Skills"), value: bonusValue(preset.testBonus) }] : []),
+                ...(num(html, "#srExtraTest", 0) ? [{ label: localize("Adjustment"), value: bonusValue(num(html, "#srExtraTest", 0)) }] : []),
               ],
-              verdict: autoFail ? "Falha automática (1)" : success ? (finalTarget ? `ACERTOU (Defesa ${threshold})` : "Sucesso") : (finalTarget ? `ERROU (Defesa ${threshold})` : "Fracasso"),
+              verdict: autoFail
+                ? localize("AutoFailure")
+                : success
+                  ? (finalTarget ? format("HitDefense", { defense: threshold }) : localize("Success"))
+                  : (finalTarget ? format("MissDefense", { defense: threshold }) : localize("Failure")),
               success,
               details,
-              actions: success && finalTarget?.uuid && damage > 0 ? [{
-                id: `skill-damage-${Date.now()}`,
-                type: "damage",
-                className: "sr-apply-damage",
-                label: `Aplicar ${damage} ${damageLabel}`,
-                targetUuid: finalTarget.uuid,
-                targetName: finalTarget.name,
-                damage,
-                damageType: finalDamageType,
-                sourceType: damageSourceFromWeapon(weapon, mode),
-              }] : [],
+              actions,
               extraClass: "weapon-roll",
             }),
           });
         },
       },
-      cancel: { label: "Cancelar" },
+      cancel: { label: localize("Cancel") },
     },
     default: "ok",
   }).render(true);
@@ -341,83 +351,83 @@ export async function runSkillAttackMacro() {
 
 export async function runGatilhoFuriosoMacro() {
   const actor = selectedActor();
-  if (!actor) return ui.notifications.warn("Selecione o token atacante.");
+  if (!actor) return ui.notifications.warn(localize("SelectAttacker"));
   const firearms = Array.from(actor.items.values()).filter(item => item.type === "weapon" && item.system?.weaponType === "firearm" && isRevolverWeapon(item));
-  if (!firearms.length) return ui.notifications.warn(`${actor.name} não possui revólver para Gatilho Furioso.`);
+  if (!firearms.length) return ui.notifications.warn(format("FuriousTriggerNoRevolver", { name: actor.name }));
   const equipped = firearms.find(item => item.system?.equipped) ?? firearms[0];
 
-  new Dialog({
-    title: "Sacramento - Gatilho Furioso",
+  new DialogV1({
+    title: localize("FuriousTriggerDialog"),
     content: `
       <form>
         <div class="form-group">
-          <label>Arma</label>
+          <label>${localize("Weapon")}</label>
           <select id="srWeapon">${firearms.map(item => `<option value="${esc(item.id)}" ${item.id === equipped.id ? "selected" : ""}>${esc(item.name)} (${item.system.ammoCurrent}/${item.system.ammoMax})</option>`).join("")}</select>
         </div>
-        <div class="form-group"><label>Tiros</label><input id="srShots" type="number" value="2" min="2" step="1" /></div>
-        <p class="notes">Gasta 1 Ação de Combate e 1 Movimento. Use apenas com revólver; cada tiro gera seu próprio card com botão de dano.</p>
+        <div class="form-group"><label>${localize("Shots")}</label><input id="srShots" type="number" value="2" min="2" step="1" /></div>
+        <p class="notes">${localize("FuriousTriggerHint")}</p>
       </form>
     `,
     buttons: {
       ok: {
-        label: "Disparar",
+        label: localize("Shoot"),
         callback: async html => {
           const weapon = actor.items.get(str(html, "#srWeapon")) ?? equipped;
           const shots = Math.max(2, Math.floor(num(html, "#srShots", 2)));
           const ammo = Number(weapon.system?.ammoCurrent ?? 0);
-          if (ammo < shots) return ui.notifications.warn(`${weapon.name} não tem munição suficiente para ${shots} tiros.`);
+          if (ammo < shots) return ui.notifications.warn(format("WeaponNotEnoughAmmo", { name: weapon.name, shots }));
           await postSimpleCard(actor, {
-            title: "Gatilho Furioso",
+            title: localize("FuriousTrigger"),
             subtitle: actor.name,
             total: shots,
-            verdict: `${shots} tiros com ${weapon.name}`,
-            details: [{ label: "Custo", value: "1 Ação de Combate + 1 Movimento" }],
+            verdict: format("FuriousTriggerVerdict", { shots, weapon: weapon.name }),
+            details: [{ label: localize("Cost"), value: localize("CombatActionMoveCost") }],
             extraClass: "sr-compact-card",
           });
           for (let i = 0; i < shots; i++) await weapon.roll();
         },
       },
-      cancel: { label: "Cancelar" },
+      cancel: { label: localize("Cancel") },
     },
     default: "ok",
   }).render(true);
 }
 
 const BEST_OF_TWO = {
-  asNaManga: ["Às na Manga", "manual", "Jogos de cartas: role 2d6 e use o melhor."],
-  bocaNaBotija: ["Boca na Botija", "antecedente.atencao", "Atenção: surpresa não reduz sua Defesa."],
-  chamego: ["Chamego", "manual", "Laço: alvo sofre -1 para escapar."],
-  fogoNoCeu: ["Fogo no Céu", "antecedente.tradicao", "Explosivos: falha crítica não explode na própria mão."],
-  fumacaNaAgua: ["Fumaça na Água", "antecedente.roubo", "Furtar, esconder-se ou agir em silêncio."],
-  galopeCerteiro: ["Galope Certeiro", "antecedente.montaria", "Teste de Montaria no próprio animal."],
-  naoVaiDoer: ["Não Vai Doer Nadinha", "antecedente.medicina", "Medicina: cura adicional por nível deve ser somada na macro de cura."],
-  naturalNatureza: ["Natural da Natureza", "antecedente.suor", "Suor: abrigo, plantas e comida em ermos podem dispensar teste."],
-  sabiaImperatriz: ["Sabiá Imperatriz", "antecedente.negocios", "Negócios."],
-  salveSeQuemPuder: ["Salve-se Quem Puder", "manual", "Fuga: +1 Movimento apenas para escapar."],
-  zoiCoruja: ["Zói de Coruja", "antecedente.tradicao", "Tradição para lembrar conhecimento."],
+  asNaManga: ["BestSkillAsNaManga", "manual", "BestRuleAsNaManga"],
+  bocaNaBotija: ["BestSkillBocaNaBotija", "antecedente.atencao", "BestRuleBocaNaBotija"],
+  chamego: ["BestSkillChamego", "manual", "BestRuleChamego"],
+  fogoNoCeu: ["BestSkillFogoNoCeu", "antecedente.tradicao", "BestRuleFogoNoCeu"],
+  fumacaNaAgua: ["BestSkillFumacaNaAgua", "antecedente.roubo", "BestRuleFumacaNaAgua"],
+  galopeCerteiro: ["BestSkillGalopeCerteiro", "antecedente.montaria", "BestRuleGalopeCerteiro"],
+  naoVaiDoer: ["BestSkillNaoVaiDoer", "antecedente.medicina", "BestRuleNaoVaiDoer"],
+  naturalNatureza: ["BestSkillNaturalNatureza", "antecedente.suor", "BestRuleNaturalNatureza"],
+  sabiaImperatriz: ["BestSkillSabiaImperatriz", "antecedente.negocios", "BestRuleSabiaImperatriz"],
+  salveSeQuemPuder: ["BestSkillSalveSe", "manual", "BestRuleSalveSe"],
+  zoiCoruja: ["BestSkillZoiCoruja", "antecedente.tradicao", "BestRuleZoiCoruja"],
 };
 
 export async function runBestOfTwoTestMacro() {
   const actor = selectedActor();
-  if (!actor) return ui.notifications.warn("Selecione um token ou configure um personagem do usuário.");
+  if (!actor) return ui.notifications.warn(localize("SelectUserActor"));
 
-  new Dialog({
-    title: "Sacramento - Habilidade 2d6 melhor",
+  new DialogV1({
+    title: localize("Best2d6Dialog"),
     content: `
       <form>
         <div class="form-group">
-          <label>Habilidade</label>
+          <label>${localize("Skill")}</label>
           <select id="srAbility">
-            ${Object.entries(BEST_OF_TWO).map(([key, value]) => `<option value="${key}">${esc(value[0])}</option>`).join("")}
+            ${Object.entries(BEST_OF_TWO).map(([key, value]) => `<option value="${key}">${esc(localize(value[0]))}</option>`).join("")}
           </select>
         </div>
-        <div class="form-group"><label>Bônus manual/extra</label><input id="srExtra" type="number" value="0" step="1" /></div>
+        <div class="form-group"><label>${localize("ManualExtraBonus")}</label><input id="srExtra" type="number" value="0" step="1" /></div>
         <div class="form-group"><label>NA</label><input id="srNa" type="number" value="6" min="2" step="1" /></div>
       </form>
     `,
     buttons: {
       ok: {
-        label: "Rolar",
+        label: localize("Roll"),
         callback: async html => {
           const ability = BEST_OF_TWO[str(html, "#srAbility")] ?? BEST_OF_TWO.asNaManga;
           const source = bonusSource(actor, ability[1]);
@@ -432,83 +442,83 @@ export async function runBestOfTwoTestMacro() {
 
           await ChatMessage.create({
             speaker: speakerFor(actor),
-            flavor: `${actor.name} — ${ability[0]}`,
+            flavor: `${actor.name} — ${localize(ability[0])}`,
             content: renderRollCard({
-              title: ability[0],
-              subtitle: "2d6, usa o melhor",
+              title: localize(ability[0]),
+              subtitle: localize("Best2d6"),
               total,
               breakdown: [
-                { label: "dado 1", value: dice[0] },
-                { label: "dado 2", value: dice[1] },
-                { label: "melhor", value: best },
+                { label: localize("DieOne"), value: dice[0] },
+                { label: localize("DieTwo"), value: dice[1] },
+                { label: localize("Best"), value: best },
                 { label: source.label, value: bonusValue(source.bonus) },
-                ...(extra ? [{ label: "Ajuste", value: bonusValue(extra) }] : []),
+                ...(extra ? [{ label: localize("Adjustment"), value: bonusValue(extra) }] : []),
               ],
-              verdict: success ? "Sucesso" : "Fracasso",
+              verdict: localize(success ? "Success" : "Failure"),
               success,
-              details: [{ label: "NA", value: na }, { label: "Regra", value: ability[2] }],
+              details: [{ label: "NA", value: na }, { label: localize("Rule"), value: localize(ability[2]) }],
               extraClass: "sr-compact-card",
             }),
           });
         },
       },
-      cancel: { label: "Cancelar" },
+      cancel: { label: localize("Cancel") },
     },
     default: "ok",
   }).render(true);
 }
 
 const SUITS = {
-  hearts: { label: "Copas", effect: "+2 Ações de Combate", changes: [{ key: "system.conditions.acoes.bonus", value: "2" }] },
-  diamonds: { label: "Ouros", effect: "+2 Movimentos", changes: [{ key: "system.conditions.movimento.bonus", value: "2" }] },
-  clubs: { label: "Paus", effect: "+1 em Violência", changes: [{ key: "system.antecedentes.violencia.value", value: "1" }] },
-  spades: { label: "Espadas", effect: "+2 Vida temporária", changes: [{ key: "system.conditions.vida.bonus", value: "2" }], tempVida: 2 },
+  hearts: { labelKey: "SuitHearts", effectKey: "SuitEffectHearts", changes: [{ key: "system.conditions.acoes.bonus", value: "2" }] },
+  diamonds: { labelKey: "SuitDiamonds", effectKey: "SuitEffectDiamonds", changes: [{ key: "system.conditions.movimento.bonus", value: "2" }] },
+  clubs: { labelKey: "SuitClubs", effectKey: "SuitEffectClubs", changes: [{ key: "system.antecedentes.violencia.value", value: "1" }] },
+  spades: { labelKey: "SuitSpades", effectKey: "SuitEffectSpades", changes: [{ key: "system.conditions.vida.bonus", value: "2" }], tempVida: 2 },
 };
 
 export async function runSuitBenefitMacro() {
   const actor = selectedActor();
-  if (!actor) return ui.notifications.warn("Selecione o token do personagem.");
+  if (!actor) return ui.notifications.warn(localize("SelectCharacterToken"));
   const level = actorLevel(actor);
   const access = cancaoBenefitAccess(level);
 
-  new Dialog({
-    title: "Sacramento - Sorte/Canção",
+  new DialogV1({
+    title: localize("SuitBenefitDialog"),
     content: `
       <form>
         <div class="form-group">
-          <label>Modo</label>
+          <label>${localize("Mode")}</label>
           <select id="srMode">
-            <option value="sorte">Sorte dos Covardes</option>
-            <option value="cancao">Canção da Emoção</option>
+            <option value="sorte">${localize("SkillSorteCovardes")}</option>
+            <option value="cancao">${localize("SkillCancaoEmocao")}</option>
           </select>
         </div>
         <div class="form-group">
-          <label>Naipe (Sorte)</label>
+          <label>${localize("SuitLuck")}</label>
           <select id="srSuit">
-            <option value="random">Sortear 1d4</option>
-            ${Object.entries(SUITS).map(([key, suit]) => `<option value="${key}">${suit.label} - ${suit.effect}</option>`).join("")}
+            <option value="random">${localize("Draw1d4")}</option>
+            ${Object.entries(SUITS).map(([key, suit]) => `<option value="${key}">${localize(suit.labelKey)} - ${localize(suit.effectKey)}</option>`).join("")}
           </select>
         </div>
         <fieldset>
-          <legend>Benefícios da Canção (nível ${level})</legend>
-          <label><input type="checkbox" id="srMove" ${access.move ? "" : "disabled"} /> +1 Movimento (nível 1)</label>
-          <label><input type="checkbox" id="srAction" ${access.action ? "" : "disabled"} /> +1 Ação de Combate (nível 3)</label>
-          <label><input type="checkbox" id="srViolence" ${access.violence ? "" : "disabled"} /> +1 Violência (nível 4)</label>
-          <label><input type="checkbox" id="srVida" ${access.vida ? "" : "disabled"} /> +3 Vida temporária (nível 6)</label>
+          <legend>${format("SongBenefits", { level })}</legend>
+          <label><input type="checkbox" id="srMove" ${access.move ? "" : "disabled"} /> ${localize("SongBenefitMove")}</label>
+          <label><input type="checkbox" id="srAction" ${access.action ? "" : "disabled"} /> ${localize("SongBenefitAction")}</label>
+          <label><input type="checkbox" id="srViolence" ${access.violence ? "" : "disabled"} /> ${localize("SongBenefitViolence")}</label>
+          <label><input type="checkbox" id="srVida" ${access.vida ? "" : "disabled"} /> ${localize("SongBenefitLife")}</label>
         </fieldset>
-        <div class="form-group"><label>Duração em rodadas</label><input id="srRounds" type="number" value="10" min="0" step="1" /></div>
-        <p class="notes">Canção aplica nos alvos marcados; se não houver alvo, aplica no token selecionado.</p>
+        <div class="form-group"><label>${localize("DurationRounds")}</label><input id="srRounds" type="number" value="10" min="0" step="1" /></div>
+        <p class="notes">${localize("SongTargetHint")}</p>
       </form>
     `,
     buttons: {
       ok: {
-        label: "Aplicar",
+        label: localize("Apply"),
         callback: async html => {
           const mode = str(html, "#srMode", "sorte");
           const rounds = Math.max(0, Math.floor(num(html, "#srRounds", 10)));
 
           if (mode === "sorte") {
-            if (!canUseSorteDosCovardes(actor)) return ui.notifications.warn("Sorte dos Covardes exige Intelecto no máximo 1 e Violência no máximo 2.");
+            if (!canUseSorteDosCovardes(actor)) return ui.notifications.warn(localize("CowardLuckRequirement"));
             let suitKey = str(html, "#srSuit", "random");
             let roll = null;
             const keys = Object.keys(SUITS);
@@ -524,14 +534,19 @@ export async function runSuitBenefitMacro() {
               value: change.value,
               priority: 20,
             }));
-            await createTemporaryEffect(actor, `Sorte dos Covardes - ${suit.label}`, changes, { rounds, icon: "icons/svg/card-joker.svg" });
+            const suitLabel = localize(suit.labelKey);
+            const suitEffect = localize(suit.effectKey);
+            await createTemporaryEffect(actor, `${localize("SkillSorteCovardes")} - ${suitLabel}`, changes, { rounds, icon: "icons/svg/card-joker.svg" });
             if (suit.tempVida) await addTemporaryVida(actor, suit.tempVida);
             return postSimpleCard(actor, {
-              title: "Sorte dos Covardes",
+              title: localize("SkillSorteCovardes"),
               subtitle: actor.name,
-              total: roll?.total ?? suit.label,
-              verdict: `${suit.label}: ${suit.effect}`,
-              details: [{ label: "Duração", value: rounds ? `${rounds} rodadas` : "sem duração automática" }],
+              total: roll?.total ?? suitLabel,
+              verdict: `${suitLabel}: ${suitEffect}`,
+              details: [{
+                label: localize("Duration"),
+                value: rounds ? format("Rounds", { rounds }) : localize("NoAutomaticDuration"),
+              }],
               extraClass: "sr-compact-card",
             });
           }
@@ -541,42 +556,42 @@ export async function runSuitBenefitMacro() {
           const details = [];
           let tempVida = 0;
           if (checked(html, "#srMove")) {
-            if (!access.move) return ui.notifications.warn("Canção da Emoção: +1 Movimento exige nível 1.");
+            if (!access.move) return ui.notifications.warn(localize("SongMoveRequirement"));
             changes.push({ key: "system.conditions.movimento.bonus", mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: "1", priority: 20 });
-            details.push({ label: "Movimento", value: "+1" });
+            details.push({ label: localize("Movimento"), value: "+1" });
           }
           if (checked(html, "#srAction")) {
-            if (!access.action) return ui.notifications.warn("Canção da Emoção: +1 Ação de Combate exige nível 3.");
+            if (!access.action) return ui.notifications.warn(localize("SongActionRequirement"));
             changes.push({ key: "system.conditions.acoes.bonus", mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: "1", priority: 20 });
-            details.push({ label: "Ação", value: "+1" });
+            details.push({ label: localize("Acoes"), value: "+1" });
           }
           if (checked(html, "#srViolence")) {
-            if (!access.violence) return ui.notifications.warn("Canção da Emoção: +1 Violência exige nível 4.");
+            if (!access.violence) return ui.notifications.warn(localize("SongViolenceRequirement"));
             changes.push({ key: "system.antecedentes.violencia.value", mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: "1", priority: 20 });
-            details.push({ label: "Violência", value: "+1" });
+            details.push({ label: localize("Violencia"), value: "+1" });
           }
           if (checked(html, "#srVida")) {
-            if (!access.vida) return ui.notifications.warn("Canção da Emoção: +3 Vida temporária exige nível 6.");
+            if (!access.vida) return ui.notifications.warn(localize("SongLifeRequirement"));
             changes.push({ key: "system.conditions.vida.bonus", mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: "3", priority: 20 });
-            details.push({ label: "Vida temporária", value: "+3" });
+            details.push({ label: localize("Vida"), value: "+3" });
             tempVida = 3;
           }
-          if (!changes.length) return ui.notifications.warn("Escolha pelo menos um benefício.");
+          if (!changes.length) return ui.notifications.warn(localize("ChooseBenefit"));
           for (const recipient of recipients) {
-            await createTemporaryEffect(recipient, "Canção da Emoção", changes, { rounds, icon: "icons/svg/music.svg" });
+            await createTemporaryEffect(recipient, localize("SkillCancaoEmocao"), changes, { rounds, icon: "icons/svg/music.svg" });
             if (tempVida) await addTemporaryVida(recipient, tempVida);
           }
           return postSimpleCard(actor, {
-            title: "Canção da Emoção",
+            title: localize("SkillCancaoEmocao"),
             subtitle: recipients.map(recipient => recipient.name).join(", "),
             total: recipients.length,
-            verdict: "Benefício aplicado",
+            verdict: localize("BenefitApplied"),
             details,
             extraClass: "sr-compact-card",
           });
         },
       },
-      cancel: { label: "Cancelar" },
+      cancel: { label: localize("Cancel") },
     },
     default: "ok",
   }).render(true);
@@ -584,7 +599,7 @@ export async function runSuitBenefitMacro() {
 
 export async function runSpecialInitiativeMacro() {
   const actor = selectedActor();
-  if (!actor) return ui.notifications.warn("Selecione um token.");
+  if (!actor) return ui.notifications.warn(localize("SelectToken"));
   const bonus = actor.type === "npc"
     ? actorBonus(actor, "npc")
     : actor.type === "mount"
@@ -600,30 +615,30 @@ export async function runSpecialInitiativeMacro() {
 
   await ChatMessage.create({
     speaker: speakerFor(actor),
-    flavor: `${actor.name} — iniciativa especial`,
+    flavor: `${actor.name} — ${localize("SpecialInitiative")}`,
     content: renderRollCard({
-      title: "Iniciativa especial",
-      subtitle: "Coldre de Sabão / Redenção",
+      title: localize("SpecialInitiative"),
+      subtitle: localize("SpecialInitiativeSource"),
       total: `${low} / ${high}`,
       breakdown: [
-        { label: "dado 1", value: dice[0] },
-        { label: "dado 2", value: dice[1] },
-        { label: "Bônus", value: bonusValue(bonus) },
+        { label: localize("DieOne"), value: dice[0] },
+        { label: localize("DieTwo"), value: dice[1] },
+        { label: localize("Bonus"), value: bonusValue(bonus) },
       ],
-      verdict: "Escolha menor ou maior conforme a estratégia",
-      details: [{ label: "Menor", value: low }, { label: "Maior", value: high }],
+      verdict: localize("SpecialInitiativeVerdict"),
+      details: [{ label: localize("Lower"), value: low }, { label: localize("Higher"), value: high }],
       extraClass: "sr-compact-card",
     }),
   });
 
   if (!combatant || !game.user.isGM) return;
-  new Dialog({
-    title: "Aplicar iniciativa",
-    content: `<p>Aplicar qual valor no Combat Tracker para <strong>${esc(actor.name)}</strong>?</p>`,
+  new DialogV1({
+    title: localize("ApplyInitiative"),
+    content: `<p>${format("ApplyInitiativePrompt", { name: esc(actor.name) })}</p>`,
     buttons: {
-      low: { label: `Menor (${low})`, callback: () => game.combat.setInitiative(combatant.id, low) },
-      high: { label: `Maior (${high})`, callback: () => game.combat.setInitiative(combatant.id, high) },
-      none: { label: "Só mostrar" },
+      low: { label: `${localize("Lower")} (${low})`, callback: () => game.combat.setInitiative(combatant.id, low) },
+      high: { label: `${localize("Higher")} (${high})`, callback: () => game.combat.setInitiative(combatant.id, high) },
+      none: { label: localize("ShowOnly") },
     },
     default: "high",
   }).render(true);
@@ -631,13 +646,13 @@ export async function runSpecialInitiativeMacro() {
 
 export async function runLivramentoMacro() {
   const actor = selectedActor();
-  if (!actor) return ui.notifications.warn("Selecione o personagem.");
+  if (!actor) return ui.notifications.warn(localize("SelectCharacter"));
   const vida = actor.system?.conditions?.vida;
-  if (!vida) return ui.notifications.warn("Este ator não possui Vida.");
+  if (!vida) return ui.notifications.warn(localize("ActorNoLife"));
 
-  const ok = await Dialog.confirm({
-    title: "Sacramento - Livramento",
-    content: `<p>Aplicar <strong>Livramento</strong> em ${esc(actor.name)}? A Vida recupera 2 e o Teste de Morte é evitado nesta primeira queda.</p>`,
+  const ok = await DialogV1.confirm({
+    title: localize("LivramentoDialog"),
+    content: `<p>${format("LivramentoPrompt", { name: esc(actor.name) })}</p>`,
     yes: () => true,
     no: () => false,
     defaultYes: true,
@@ -648,18 +663,18 @@ export async function runLivramentoMacro() {
   const max = Number(vida.max ?? before) || before;
   const after = Math.min(max, before + 2);
   await actor.update({ "system.conditions.vida.value": after });
-  await createTemporaryEffect(actor, "Livramento usado neste combate", [{
+  await createTemporaryEffect(actor, localize("LivramentoEffect"), [{
     key: "flags.sacramento-rpg.livramentoUsado",
     mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE,
     value: "true",
     priority: 20,
   }], { rounds: 10, icon: "icons/svg/angel.svg" });
   await postSimpleCard(actor, {
-    title: "Livramento",
+    title: localize("SkillLivramento"),
     subtitle: actor.name,
     total: "+2",
-    verdict: "Teste de Morte evitado",
-    details: [{ label: "Vida", value: `${before} → ${after}` }, { label: "Aviso", value: "Se cair de novo no mesmo combate, teste morte normalmente." }],
+    verdict: localize("DeathTestAvoided"),
+    details: [{ label: localize("Vida"), value: `${before} → ${after}` }, { label: localize("Warning"), value: localize("LivramentoWarning") }],
     extraClass: "sr-compact-card",
   });
 }
@@ -667,36 +682,36 @@ export async function runLivramentoMacro() {
 export async function runSkillHealMacro() {
   const healer = selectedActor();
   const recipients = targetActors();
-  if (!healer || !recipients.length) return ui.notifications.warn("Selecione o curandeiro e marque o alvo, ou selecione quem será curado.");
+  if (!healer || !recipients.length) return ui.notifications.warn(localize("SelectHealerAndTarget"));
 
   const level = actorLevel(healer);
   const medicineBonus = levelValue(level, { 1: 1, 3: 2, 6: 3 });
 
-  new Dialog({
-    title: "Sacramento - Cura de habilidade",
+  new DialogV1({
+    title: localize("SkillHealDialog"),
     content: `
       <form>
         <div class="form-group">
-          <label>Fonte</label>
+          <label>${localize("Source")}</label>
           <select id="srSource">
-            <option value="cuspe">Cuspe e Cola</option>
-            <option value="medicina">Não Vai Doer Nadinha</option>
-            <option value="manual">Cura manual</option>
+            <option value="cuspe">${localize("SkillCuspeCola")}</option>
+            <option value="medicina">${localize("BestSkillNaoVaiDoer")}</option>
+            <option value="manual">${localize("ManualHeal")}</option>
           </select>
         </div>
-        <div class="form-group"><label>Cura base</label><input id="srBase" type="number" value="1" min="0" step="1" /></div>
-        <div class="form-group"><label>Bônus extra</label><input id="srExtra" type="number" value="0" min="0" step="1" /></div>
-        <div class="form-group"><label><input id="srMedicineBonus" type="checkbox" /> Somar bônus de Não Vai Doer Nadinha (+${medicineBonus})</label></div>
-        <p class="notes">Alvo(s): ${esc(recipients.map(actor => actor.name).join(", "))}</p>
+        <div class="form-group"><label>${localize("BaseHeal")}</label><input id="srBase" type="number" value="1" min="0" step="1" /></div>
+        <div class="form-group"><label>${localize("ExtraBonus")}</label><input id="srExtra" type="number" value="0" min="0" step="1" /></div>
+        <div class="form-group"><label><input id="srMedicineBonus" type="checkbox" /> ${format("AddMedicineBonus", { bonus: medicineBonus })}</label></div>
+        <p class="notes">${format("TargetsList", { targets: esc(recipients.map(actor => actor.name).join(", ")) })}</p>
       </form>
     `,
     buttons: {
       ok: {
-        label: "Curar",
+        label: localize("Heal"),
         callback: async html => {
           const source = str(html, "#srSource", "cuspe");
           const amount = Math.max(0, Math.floor(num(html, "#srBase", 1) + num(html, "#srExtra", 0) + (checked(html, "#srMedicineBonus") ? medicineBonus : 0)));
-          if (!amount) return ui.notifications.warn("Cura precisa ser maior que 0.");
+          if (!amount) return ui.notifications.warn(localize("HealMustBePositive"));
           const details = [];
           for (const recipient of recipients) {
             const before = recipient.system?.conditions?.vida?.value ?? 0;
@@ -705,16 +720,16 @@ export async function runSkillHealMacro() {
             details.push({ label: recipient.name, value: `${before} → ${after}` });
           }
           await postSimpleCard(healer, {
-            title: source === "cuspe" ? "Cuspe e Cola" : source === "medicina" ? "Não Vai Doer Nadinha" : "Cura",
+            title: source === "cuspe" ? localize("SkillCuspeCola") : source === "medicina" ? localize("BestSkillNaoVaiDoer") : localize("Heal"),
             subtitle: healer.name,
             total: amount,
-            verdict: "Vida recuperada",
+            verdict: localize("LifeRecovered"),
             details,
             extraClass: "sr-compact-card",
           });
         },
       },
-      cancel: { label: "Cancelar" },
+      cancel: { label: localize("Cancel") },
     },
     default: "ok",
   }).render(true);
@@ -723,23 +738,23 @@ export async function runSkillHealMacro() {
 export async function runPoisonMacro() {
   const actor = selectedActor();
   const targets = targetActors({ fallbackToSelected: false });
-  if (!actor || !targets.length) return ui.notifications.warn("Selecione quem aplicou o veneno e marque o alvo.");
+  if (!actor || !targets.length) return ui.notifications.warn(localize("SelectPoisonerAndTarget"));
 
-  new Dialog({
-    title: "Sacramento - Veneno",
+  new DialogV1({
+    title: localize("PoisonDialog"),
     content: `
       <form>
-        <div class="form-group"><label>Dano por ação</label><input id="srDamage" type="number" value="1" min="1" step="1" /></div>
-        <div class="form-group"><label>Ações realizadas pelo alvo</label><input id="srActions" type="number" value="1" min="1" step="1" /></div>
+        <div class="form-group"><label>${localize("DamagePerAction")}</label><input id="srDamage" type="number" value="1" min="1" step="1" /></div>
+        <div class="form-group"><label>${localize("TargetActions")}</label><input id="srActions" type="number" value="1" min="1" step="1" /></div>
         <div class="form-group">
-          <label>Tipo</label>
-          <select id="srType"><option value="dor">Dor</option><option value="vida">Vida</option></select>
+          <label>${localize("Type")}</label>
+          <select id="srType"><option value="dor">${localize("Dor")}</option><option value="vida">${localize("Vida")}</option></select>
         </div>
       </form>
     `,
     buttons: {
       ok: {
-        label: "Aplicar",
+        label: localize("Apply"),
         callback: async html => {
           const amount = Math.max(1, Math.floor(num(html, "#srDamage", 1))) * Math.max(1, Math.floor(num(html, "#srActions", 1)));
           const type = str(html, "#srType", "dor");
@@ -750,11 +765,11 @@ export async function runPoisonMacro() {
             await ChatMessage.create({
               speaker: speakerFor(target),
               content: renderRollCard({
-                title: "Veneno aplicado",
+                title: localize("PoisonApplied"),
                 subtitle: target.name,
                 total: amount,
-                verdict: type === "vida" ? "Vida reduzida" : "Dor marcada",
-                details: [{ label: damageTypeLabel(type), value: `${before} → ${after}` }, { label: "Origem", value: "Sabugos e Peçonhas / veneno" }],
+                verdict: localize(type === "vida" ? "LifeReduced" : "PainMarked"),
+                details: [{ label: damageTypeLabel(type), value: `${before} → ${after}` }, { label: localize("Source"), value: localize("PoisonSource") }],
                 extraClass: "damage-apply-card sr-compact-card",
               }),
             });
@@ -768,7 +783,7 @@ export async function runPoisonMacro() {
           }
         },
       },
-      cancel: { label: "Cancelar" },
+      cancel: { label: localize("Cancel") },
     },
     default: "ok",
   }).render(true);
@@ -776,19 +791,19 @@ export async function runPoisonMacro() {
 
 export async function runParrudezaMacro() {
   const actor = selectedActor();
-  if (!actor) return ui.notifications.warn("Selecione o personagem.");
+  if (!actor) return ui.notifications.warn(localize("SelectCharacter"));
 
-  new Dialog({
-    title: "Sacramento - Parrudeza",
+  new DialogV1({
+    title: localize("ParrudezaDialog"),
     content: `
       <form>
-        <div class="form-group"><label>Vezes escolhida</label><input id="srRanks" type="number" value="1" min="1" step="1" /></div>
-        <div class="form-group"><label><input id="srHealToo" type="checkbox" checked /> Aumentar Vida atual junto</label></div>
+        <div class="form-group"><label>${localize("TimesChosen")}</label><input id="srRanks" type="number" value="1" min="1" step="1" /></div>
+        <div class="form-group"><label><input id="srHealToo" type="checkbox" checked /> ${localize("IncreaseCurrentLife")}</label></div>
       </form>
     `,
     buttons: {
       ok: {
-        label: "Aplicar",
+        label: localize("Apply"),
         callback: async html => {
           const amount = Math.max(1, Math.floor(num(html, "#srRanks", 1))) * 2;
           const beforeBonus = Number(actor.system?.conditions?.vida?.bonus ?? 0) || 0;
@@ -797,16 +812,16 @@ export async function runParrudezaMacro() {
           if (checked(html, "#srHealToo")) update["system.conditions.vida.value"] = beforeVida + amount;
           await actor.update(update);
           await postSimpleCard(actor, {
-            title: "Parrudeza",
+            title: localize("SkillParrudeza"),
             subtitle: actor.name,
             total: `+${amount}`,
-            verdict: "Vida máxima aumentada",
-            details: [{ label: "Bônus de Vida", value: `${beforeBonus} → ${beforeBonus + amount}` }],
+            verdict: localize("MaxLifeIncreased"),
+            details: [{ label: localize("LifeBonusDetail"), value: `${beforeBonus} → ${beforeBonus + amount}` }],
             extraClass: "sr-compact-card",
           });
         },
       },
-      cancel: { label: "Cancelar" },
+      cancel: { label: localize("Cancel") },
     },
     default: "ok",
   }).render(true);
@@ -815,33 +830,33 @@ export async function runParrudezaMacro() {
 export async function runTemporaryEffectMacro() {
   const actor = selectedActor();
   const recipients = targetActors();
-  if (!actor || !recipients.length) return ui.notifications.warn("Selecione um token ou marque alvos.");
+  if (!actor || !recipients.length) return ui.notifications.warn(localize("SelectTokenOrTargets"));
 
-  new Dialog({
-    title: "Sacramento - Ajuste temporário",
+  new DialogV1({
+    title: localize("TemporaryAdjustmentDialog"),
     content: `
       <form>
-        <div class="form-group"><label>Nome</label><input id="srName" type="text" value="Ajuste situacional" /></div>
+        <div class="form-group"><label>${localize("Name")}</label><input id="srName" type="text" value="${localize("SituationalAdjustment")}" /></div>
         <div class="form-group">
-          <label>Ajuste</label>
+          <label>${localize("Adjustment")}</label>
           <select id="srPath">
-            <option value="system.antecedentes.violencia.value">Violência</option>
-            <option value="system.conditions.defesa.coverBonus">Defesa</option>
-            <option value="system.conditions.movimento.bonus">Movimento</option>
-            <option value="system.conditions.acoes.bonus">Ações de Combate</option>
-            <option value="system.conditions.vida.bonus">Vida temporária/máxima</option>
+            <option value="system.antecedentes.violencia.value">${localize("Violencia")}</option>
+            <option value="system.conditions.defesa.coverBonus">${localize("Defesa")}</option>
+            <option value="system.conditions.movimento.bonus">${localize("Movimento")}</option>
+            <option value="system.conditions.acoes.bonus">${localize("Acoes")}</option>
+            <option value="system.conditions.vida.bonus">${localize("TemporaryMaximumLife")}</option>
           </select>
         </div>
-        <div class="form-group"><label>Valor</label><input id="srValue" type="number" value="1" step="1" /></div>
-        <div class="form-group"><label>Duração em rodadas</label><input id="srRounds" type="number" value="10" min="0" step="1" /></div>
-        <div class="form-group"><label><input id="srTempVida" type="checkbox" /> Se for Vida, somar também na Vida atual</label></div>
+        <div class="form-group"><label>${localize("Value")}</label><input id="srValue" type="number" value="1" step="1" /></div>
+        <div class="form-group"><label>${localize("DurationRounds")}</label><input id="srRounds" type="number" value="10" min="0" step="1" /></div>
+        <div class="form-group"><label><input id="srTempVida" type="checkbox" /> ${localize("AddCurrentLifeIfLife")}</label></div>
       </form>
     `,
     buttons: {
       ok: {
-        label: "Aplicar",
+        label: localize("Apply"),
         callback: async html => {
-          const name = str(html, "#srName", "Ajuste situacional");
+          const name = str(html, "#srName", localize("SituationalAdjustment"));
           const path = str(html, "#srPath");
           const value = num(html, "#srValue", 1);
           const rounds = Math.max(0, Math.floor(num(html, "#srRounds", 10)));
@@ -860,50 +875,50 @@ export async function runTemporaryEffectMacro() {
             title: name,
             subtitle: recipients.map(recipient => recipient.name).join(", "),
             total: bonusValue(value),
-            verdict: "Ajuste temporário aplicado",
+            verdict: localize("TemporaryAdjustmentApplied"),
             details,
             extraClass: "sr-compact-card",
           });
         },
       },
-      cancel: { label: "Cancelar" },
+      cancel: { label: localize("Cancel") },
     },
     default: "ok",
   }).render(true);
 }
 
 export async function runCommerceMacro() {
-  new Dialog({
-    title: "Sacramento - Comércio",
+  new DialogV1({
+    title: localize("CommerceDialog"),
     content: `
       <form>
-        <div class="form-group"><label>Preço base ($)</label><input id="srPrice" type="number" value="100" min="0" step="1" /></div>
+        <div class="form-group"><label>${localize("BasePriceCurrency")}</label><input id="srPrice" type="number" value="100" min="0" step="1" /></div>
         <div class="form-group">
-          <label>Operação</label>
-          <select id="srMode"><option value="buy">Compra com 25% desconto</option><option value="sell">Venda com 25% a mais</option></select>
+          <label>${localize("Operation")}</label>
+          <select id="srMode"><option value="buy">${localize("BuyWithDiscount")}</option><option value="sell">${localize("SellWithBonus")}</option></select>
         </div>
       </form>
     `,
     buttons: {
       ok: {
-        label: "Calcular",
+        label: localize("Calculate"),
         callback: async html => {
           const price = Math.max(0, num(html, "#srPrice", 0));
           const mode = str(html, "#srMode", "buy");
           const finalPrice = Math.round(price * (mode === "buy" ? 0.75 : 1.25));
           await ChatMessage.create({
             content: renderRollCard({
-              title: "Sorrisão, Chapéu na Mão",
-              subtitle: mode === "buy" ? "Compra" : "Venda",
+              title: localize("SkillCommerce"),
+              subtitle: localize(mode === "buy" ? "Buy" : "Sell"),
               total: `$${finalPrice}`,
-              verdict: mode === "buy" ? "25% de desconto" : "25% a mais na venda",
-              details: [{ label: "Preço base", value: `$${price}` }, { label: "Preço final", value: `$${finalPrice}` }],
+              verdict: localize(mode === "buy" ? "BuyDiscount" : "SellBonus"),
+              details: [{ label: localize("BasePrice"), value: `$${price}` }, { label: localize("FinalPrice"), value: `$${finalPrice}` }],
               extraClass: "sr-compact-card",
             }),
           });
         },
       },
-      cancel: { label: "Cancelar" },
+      cancel: { label: localize("Cancel") },
     },
     default: "ok",
   }).render(true);

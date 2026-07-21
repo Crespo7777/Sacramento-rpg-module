@@ -1,7 +1,9 @@
-import { getTargetData, renderRollCard } from "../helpers/chat.mjs";
+import { damageActionFlags, escapeHTML, getTargetData, renderRollCard } from "../helpers/chat.mjs";
 import { fitSheetNameInputs } from "../helpers/sheet-text.mjs";
+import { ActorSheetV1, DialogV1 } from "../compat/foundry-v1.mjs";
+import { format, localize } from "../helpers/i18n.mjs";
 
-export class SacramentoNPCSheet extends ActorSheet {
+export class SacramentoNPCSheet extends ActorSheetV1 {
 
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
@@ -141,24 +143,41 @@ export class SacramentoNPCSheet extends ActorSheet {
     const d6 = roll.dice[0].results[0].result;
     const autoFail = d6 === 1;
     const target = getTargetData();
-    let verdict = autoFail ? "Falha automática (1)" : "";
+    let verdict = autoFail ? localize("AutoFailure") : "";
     let success = autoFail ? false : null;
     if (!autoFail && target) {
       success = roll.total >= target.defense;
-      verdict = `${success ? "ACERTOU" : "ERROU"} (Defesa ${target.defense})`;
+      verdict = format(success ? "HitDefense" : "MissDefense", { defense: target.defense });
     }
 
-    const details = [{ label: "Dano", value: `${damage} ${damageType}` }];
-    if (target) details.unshift({ label: "Alvo", value: target.name });
+    const details = [{ label: localize("Damage"), value: `${damage} ${damageType}` }];
+    if (target) details.unshift({ label: localize("Target"), value: target.name });
 
+    const actions = success === true && target?.uuid ? [{
+      id: `damage-main-${this.actor.id}-${Date.now()}`,
+      type: "damage",
+      className: "sr-apply-damage",
+      label: format("ApplyDamage", { damage, type: damageType }),
+      targetUuid: target.uuid,
+      targetName: target.name,
+      damage,
+      damageType: mainAttack.damageType === "dor" ? "dor" : "vida",
+      sourceType: "npc",
+    }] : [];
     const chatData = {
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-      flavor: target
-        ? `${this.actor.name} ataca ${target.name} com ${attackName}`
-        : `${this.actor.name} prepara ${attackName}`,
+      flags: damageActionFlags(actions),
+      flavor: format(target ? "AttackTargetFlavor" : "PrepareAttackFlavor", {
+        actor: this.actor.name,
+        target: target?.name,
+        attack: attackName,
+      }),
       content: renderRollCard({
         title: attackName,
-        subtitle: target ? `${this.actor.name} → ${target.name}` : `${this.actor.name} → sem alvo`,
+        subtitle: format(target ? "ActorToTarget" : "ActorWithoutTarget", {
+          actor: this.actor.name,
+          target: target?.name,
+        }),
         total: roll.total,
         breakdown: [
           { label: "d6", value: d6 },
@@ -167,17 +186,7 @@ export class SacramentoNPCSheet extends ActorSheet {
         verdict,
         success,
         details,
-        actions: success === true && target?.uuid ? [{
-          id: `damage-main-${this.actor.id}-${Date.now()}`,
-          type: "damage",
-          className: "sr-apply-damage",
-          label: `Aplicar ${damage} ${damageType}`,
-          targetUuid: target.uuid,
-          targetName: target.name,
-          damage,
-          damageType: mainAttack.damageType === "dor" ? "dor" : "vida",
-          sourceType: "npc",
-        }] : [],
+        actions,
       }),
     };
     await roll.toMessage(chatData);
@@ -203,9 +212,9 @@ export class SacramentoNPCSheet extends ActorSheet {
     const li = event.currentTarget.closest(".item");
     const item = this.actor.items.get(li.dataset.itemId);
     if (!item) return;
-    const confirmed = await Dialog.confirm({
+    const confirmed = await DialogV1.confirm({
       title: game.i18n.localize("SACRAMENTO.RemoveItem"),
-      content: `<p>${game.i18n.format("SACRAMENTO.RemoveItemConfirm", { name: item.name })}</p>`,
+      content: `<p>${game.i18n.format("SACRAMENTO.RemoveItemConfirm", { name: escapeHTML(item.name) })}</p>`,
     });
     if (confirmed) await item.delete();
   }
@@ -224,12 +233,17 @@ export class SacramentoNPCSheet extends ActorSheet {
     if (!item || item.type !== "weapon") return;
     const { ammoMax, ammoCurrent, reloadActions } = item.system;
     if (ammoCurrent >= ammoMax) {
-      return ui.notifications.info(`${item.name} já está com a munição cheia.`);
+      return ui.notifications.info(format("ItemReloadFull", { name: item.name }));
     }
     await item.update({ "system.ammoCurrent": ammoMax });
     ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-      content: `<div class="sacramento-roll"><strong>${item.name}</strong> recarregada! (${ammoMax}/${ammoMax}) — ${reloadActions} ação(ões) gastas.</div>`,
+      content: `<div class="sacramento-roll">${format("ItemReloaded", {
+        name: `<strong>${escapeHTML(item.name)}</strong>`,
+        current: ammoMax,
+        max: ammoMax,
+        actions: reloadActions,
+      })}</div>`,
     });
   }
 
